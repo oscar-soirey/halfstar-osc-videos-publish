@@ -10,6 +10,7 @@ Refait dans l'identité Halfstar (encre sombre + dégradé signature en touches)
 (bruit fractal précalculé, déformation en 2 passes, bloom, grain fin) : `mesh`, `orb`, `silk`, `bars`, `halo`.
 Le bandit choisit aussi `style`, `font` (site / grotesk), `pace` (normal / fast) pour les vidéos courtes,
 et `style`, `font`, `timer` pour les longues. L001 reste en `mesh` (déjà programmée).
+Ajout d'un mode clair / sombre (dimension `mode`, un seul mode par vidéo) aux couleurs du site.
 - Hypothèses : un fond animé au dégradé Halfstar retient mieux dans les premières secondes ; `grotesk` lit mieux sur mobile ;
   `fast` aide sur TikTok mais peut réduire le temps de visionnage sur YouTube.
 

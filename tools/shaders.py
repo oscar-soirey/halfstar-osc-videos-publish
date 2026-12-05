@@ -120,7 +120,7 @@ def _orb(t, w, h):
     img = img + _grad(np.clip(g, .4, 1)) * halo * .55
     c2x, c2y, r2 = (.12 if port else .06) * ar, (.95 if port else .88), R * .14
     d2 = np.sqrt((X - c2x - .02 * math.sin(t * .5)) ** 2 + (Y - c2y) ** 2) / r2
-    e2 = np.clip((1 - d2) / .05, 0, 1)[..., None] * .8
+    e2 = np.clip((1 - d2) / .05, 0, 1)[..., None] * (.8 if port else 0.0)   # petit orbe : vertical seulement
     img = img * (1 - e2) + _grad(np.full_like(d2, .75)) * (.6 + .4 * np.sqrt(np.clip(1 - d2 * d2, 0, 1)))[..., None] * e2
     return img
 
@@ -223,7 +223,18 @@ def _bloom(arr):
     return arr + b * .6
 
 
-def render(style, t, W, H):
+PAPER = np.array([246, 246, 249], np.float32)     # #f6f6f9, fond du site en mode clair
+
+
+def _to_light(arr):
+    """Passe une image sombre en version claire : le noir devient papier, les lumières deviennent des couleurs
+    posées sur le papier (même dessin, même dégradé Halfstar, en plus doux)."""
+    glow = np.clip((arr - INK).max(axis=2, keepdims=True) / 170.0, 0, 1)
+    col = np.clip(arr * (1.0 / np.maximum(arr.max(axis=2, keepdims=True), 1)) * 255, 0, 255)   # teinte pleine
+    return PAPER * (1 - glow * .62) + col * glow * .62
+
+
+def render(style, t, W, H, mode='dark'):
     fn, div = SHADERS.get(style, SHADERS['mesh'])
     if div == 1:
         base = fn(t, W, H)
@@ -231,6 +242,9 @@ def render(style, t, W, H):
         w, h = max(16, W // div), max(16, H // div)
         low = _bloom(fn(t, w, h))
         base = np.asarray(Image.fromarray(np.clip(low, 0, 255).astype(np.uint8), 'RGB').resize((W, H), Image.BICUBIC), np.float32)
+    if mode == 'light':
+        out = _to_light(base * BRIGHT.get(style, 1.0)) * (.97 + .03 * _vignette(W, H)) + _grain(W, H, int(t * 12) % 4) * .6
+        return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), 'RGB')
     out = base * BRIGHT.get(style, 1.0) * _vignette(W, H) + _grain(W, H, int(t * 12) % 4)
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), 'RGB')
 
@@ -244,3 +258,4 @@ if __name__ == '__main__':
             im = render(st, 2.0 + k * .25, W, H)
         print(st, f'{(time.time() - t0) / 4 * 1000:.0f} ms/frame')
         im.save(f'/tmp/shader_{st}{"_long" if "--long" in sys.argv else ""}.png')
+        render(st, 2.5, W, H, 'light').save(f'/tmp/shader_{st}_light{"_long" if "--long" in sys.argv else ""}.png')

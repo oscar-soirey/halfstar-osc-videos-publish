@@ -30,7 +30,8 @@
     "genre": "hip-hop",
     "slot": "19:00",
     "style": "mesh",
-    "pace": "normal"
+    "pace": "normal",
+    "mode": "dark"
    },
    "why": "lancement, choisi à la main (aucune donnée)",
    "wildcard": "aucune (référence)",
@@ -69,7 +70,8 @@
     "slot": "Sun 18:00",
     "style": "mesh",
     "font": "site",
-    "timer": "8"
+    "timer": "8",
+    "mode": "dark"
    },
    "why": "lancement du format long, choisi à la main (cohérent avec le Short 001 hip-hop)",
    "wildcard": "aucune (référence)",

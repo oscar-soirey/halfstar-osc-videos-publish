@@ -207,12 +207,12 @@ def seg_recap(img, t, sp):
         sub = it['artist']
         draw_text(img, sub, tx + text_w(sub, 34) / 2, y + 32 + (1 - q) * 20, 34, fill=GREY, alpha=q)
     f_ = prog(t, .8 + .18 * n, 1.2 + .18 * n)
-    draw_text(img, f'Rate all {n} on halfstar-app.com, it\u2019s free.', W / 2, 1035, 40, fill=ACCENT, alpha=f_)
+    draw_text(img, f'Rate all {n} on halfstar-app.com, it\u2019s free.', W / 2, 1035, 40, fill=mv.TEXT_ACCENT, alpha=f_)
 
 
 def seg_outro(img, t, sp):
     s = prog(t, 0, .7)
-    logo = asset('logo.png')
+    logo = asset(mv.LOGO)
     if logo is not None:
         paste_asset(img, logo, W / 2, 330, 200, alpha=clamp(s * 3), scale=.85 + .15 * back_out(s))
     p2 = ease_out(prog(t, .6, 1.1))
@@ -256,7 +256,7 @@ def render_seg(k, tl, sp, base=None):
 
 def wordmark(img, t):
     a = 1.0 - prog(t, TL[-1][0] - .2, TL[-1][0] + .2)
-    logo = asset('logo.png')
+    logo = asset(mv.LOGO)
     if a > .01 and logo is not None:
         h = 56
         w = int(logo.width * h / logo.height)
@@ -267,7 +267,7 @@ def frame(t, sp):
     k = max(i for i, s in enumerate(TL) if t >= s[0]) if t < DUR else len(TL) - 1
     a0 = TL[k][0]
     tl = t - a0
-    base = shaders.render(mv.STYLE, t, W, H) if mv.STYLE != 'mesh' else BACKDROP
+    base = shaders.render(mv.STYLE, t, W, H, mv.MODE) if (mv.STYLE != 'mesh' or mv.MODE == 'light') else BACKDROP
     cur = render_seg(k, tl, sp, base)
     if k > 0 and tl < XF:
         pa, pb_ = TL[k - 1][0], TL[k - 1][1]
@@ -327,6 +327,8 @@ def main():
     global BACKDROP, TL, DUR
     sp = json.load(open(sys.argv[1], encoding='utf-8'))
     mv.set_look(sp)
+    # les couleurs importées par nom suivent le mode choisi
+    globals().update({k: getattr(mv, k) for k in ('ACCENT', 'DARK', 'INK', 'GREY', 'LIGHT')})
     TL, DUR = build_timeline(sp)
     BACKDROP = make_backdrop()
     mv.BACKDROP = BACKDROP

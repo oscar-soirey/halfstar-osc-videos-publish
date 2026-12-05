@@ -23,6 +23,7 @@ DIMS = {
     'style': ['mesh', 'orb', 'silk', 'bars', 'halo'],   # fond animé aux couleurs Halfstar (tools/shaders.py)
     'font': ['site', 'grotesk'],                    # site = Palatino/Segoe (rendu Windows du site) ; grotesk = Inter Display
     'pace': ['normal', 'fast'],                     # fast = toute la vidéo accélérée de 20 %
+    'mode': ['dark', 'light'],                      # mode sombre ou clair, pour toute la vidéo
 }
 DIMS_LONG = {
     'theme': ['genre', 'decade', 'anniversary', 'mixed'],   # genre: 10 classiques d'un genre ; decade: une décennie ;
@@ -32,6 +33,7 @@ DIMS_LONG = {
     'style': ['mesh', 'orb', 'silk', 'bars', 'halo'],
     'font': ['site', 'grotesk'],
     'timer': ['6', '8', '10'],                            # secondes pour noter chaque album
+    'mode': ['dark', 'light'],
 }
 EPSILON, UCB_C, MIN_TRIES = 0.20, 0.5, 2
 

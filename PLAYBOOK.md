@@ -41,10 +41,13 @@ Tous les éléments visuels sont des **bras du bandit** : l'apprentissage choisi
   `halo` (grande étoile Halfstar floue et lumineuse qui tourne).
   Sur les fonds colorés, le texte reçoit une ombre portée et les étoiles vides deviennent blanches translucides.
   `python3 tools/shaders.py` (ou `--long`) génère un aperçu de chaque style dans /tmp et mesure le temps de calcul.
+- `mode` : `dark` ou `light`, **un seul mode pour toute la vidéo**. Couleurs du site : sombre = fond #0c0c11, texte #f2f2f6,
+  mots en avant en or ; clair = fond #f6f6f9, texte #131318, gris #686876, mots en avant en violet #8b2ee6, logo officiel noir
+  (`assets/logo-dark.png`), fonds animés en version pastel (mêmes formes, dégradé Halfstar posé sur le papier).
 - `font` : `site` (Palatino/Segoe, rendu Windows du site, équivalents libres) ou `grotesk` (Inter Display ExtraBold, style affiche).
 - `pace` (vidéos courtes) : `normal` ou `fast` (toute la vidéo accélérée de 20 %).
 - `timer` (vidéo longue) : 6, 8 ou 10 s par album.
-Ces valeurs vont **telles quelles dans la spec** (`"style"`, `"font"`, `"pace"`, `"timer"`) et dans `arms` du post.
+Ces valeurs vont **telles quelles dans la spec** (`"style"`, `"font"`, `"pace"`, `"timer"`, `"mode"`) et dans `arms` du post.
 Pour ajouter un nouveau style : une fonction dans `tools/shaders.py` (+ entrée dans `SHADERS` et la luminosité),
 puis le nom dans `DIMS['style']` et `DIMS_LONG['style']` de `tools/learn.py` ; teste-le d'abord en wildcard.
 Garde le fond assez sombre pour que le texte blanc reste lisible (vérifie toujours des images clés).
@@ -107,7 +110,7 @@ La tâche planifiée tourne à 8h (heure de Paris) le mardi et le vendredi.
        "youtube": {"views":…, "likes":…, "comments":…, "shares":…, "saves":0, "avg_watch_s":<average_view_duration>, "new_followers":<subscribers_gained>}}`
      et lance `python3 tools/learn.py metrics <id> fichier.json`. Garde aussi les ids plateforme dans le post.
 3. **Choisir** : `python3 tools/learn.py choose` → `template`, `genre`, `slot`, `style`, `font`, `pace` (+ raison). Respecte ce choix
-   et recopie `style`, `font`, `pace` dans la spec.
+   et recopie `style`, `font`, `pace`, `mode` dans la spec.
 4. **Tester une chose nouvelle (« wildcard »)** à chaque cycle, en plus du bandit : une seule variation
    à la fois (style d'accroche, question vs affirmation, longueur de légende, nombre de hashtags, appel à commenter,
    écran de l'app montré, etc.). Note-la dans le champ `wildcard` du post. Si une wildcard gagne nettement
@@ -135,7 +138,7 @@ La tâche planifiée tourne à 8h (heure de Paris) le mardi et le vendredi.
      `https://halfstar-app.com` en clair (les liens sont cliquables dans la description YouTube).
    - Vérifie que le statut renvoyé est `scheduled` (sinon refais un `edit_post` avec `saveToDraft: false`).
 9. **Mémoriser** : `python3 tools/learn.py add post.json` avec
-   `{"id", "date", "arms": {"template","genre","slot","style","font","pace"}, "why", "wildcard", "spec", "video_url", "duration_s",
+   `{"id", "date", "arms": {"template","genre","slot","style","font","pace","mode"}, "why", "wildcard", "spec", "video_url", "duration_s",
      "hook", "captions": {"instagram","tiktok","youtube"}, "buffer_ids": {"instagram","tiktok","youtube"}}`.
 10. **Journal** : ajoute une entrée datée en haut de `LEARNINGS.md` (mesures du cycle, récompenses,
     `python3 tools/learn.py summary`, hypothèses, choix et wildcard du jour). Commit + push.
@@ -146,7 +149,7 @@ La tâche planifiée tourne à 8h (heure de Paris) le mardi et le vendredi.
 1. **Mesurer** les vidéos longues (`"kind": "long"`) sans `reward` publiées depuis au moins **72 h** : mêmes champs YouTube que
    ci-dessus, fichier `{"youtube": {...}}`, puis `python3 tools/learn.py metrics L00N fichier.json`.
 2. **Choisir** : `python3 tools/learn.py choose --long` → `theme`, `count`, `slot`, `style`, `font`, `timer`. Respecte ce choix
-   (recopie `style`, `font`, `timer` dans la spec). Le rendu prend 6 à 10 min avec un fond animé : lance-le en arrière-plan et attends-le.
+   (recopie `style`, `font`, `timer`, `mode` dans la spec). Le rendu prend 6 à 10 min avec un fond animé : lance-le en arrière-plan et attends-le.
    - `genre` : « Rate these N <genre> classics » (genre différent de la dernière vidéo longue) ;
    - `decade` : « Rate these N albums from the 90s » (ou 70s, 80s, 2000s, 2010s) ;
    - `anniversary` : albums qui ont 10, 20, 30 ou 40 ans l'année en cours (année de sortie exacte, vérifiée) ;
@@ -163,7 +166,7 @@ La tâche planifiée tourne à 8h (heure de Paris) le mardi et le vendredi.
    "categoryId": "10", "privacy": "public", "madeForKids": false, "notifySubscribers": true}`, asset avec `thumbnailOffset: 3000`
    (écran titre), `mode: "customScheduled"`, `dueAt` au prochain samedi/dimanche à l'heure du `slot`, `saveToDraft: false`.
    Description : 1-2 phrases (comment jouer), chapitres, lien halfstar-app.com, « A new list every week. », 3-4 hashtags.
-6. **Mémoriser** : `learn.py add` avec `{"id": "L00N", "kind": "long", "date", "arms": {"theme","count","slot","style","font","timer"}, "why", "wildcard",
+6. **Mémoriser** : `learn.py add` avec `{"id": "L00N", "kind": "long", "date", "arms": {"theme","count","slot","style","font","timer","mode"}, "why", "wildcard",
    "spec", "video_url", "duration_s", "title", "buffer_ids": {"youtube"}, "scheduled_for"}`, et une ligne dans LEARNINGS.md.
 
 ## Formats (`tools/make_video.py`, champ `template`)

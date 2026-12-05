@@ -32,15 +32,28 @@ FONT_SETS = {
 }
 FONTS = dict(FONT_SETS['site'])
 STYLE = 'mesh'          # fond animé (tools/shaders.py)
+MODE = 'dark'           # mode clair / sombre, le même pour toute la vidéo (dimension « mode » du bandit)
+LOGO = 'logo.png'       # logo officiel blanc (mode sombre) ou noir (mode clair : logo-dark.png)
+TEXT_ACCENT = (255, 196, 61)   # couleur des mots mis en avant (or en sombre, violet du site en clair)
+# couleurs des deux modes, reprises du site (variables CSS --bg, --ink, --mute, --accent)
+PALETTES = {
+    'dark': dict(ACCENT=(255, 196, 61), DARK=(14, 14, 18), INK=(245, 245, 247), BG=(11, 11, 15),
+                 GREY=(150, 150, 163), LIGHT=(46, 46, 56), TEXT_ACCENT=(255, 196, 61)),
+    'light': dict(ACCENT=(232, 168, 20), DARK=(246, 246, 249), INK=(19, 19, 24), BG=(246, 246, 249),
+                  GREY=(104, 104, 118), LIGHT=(214, 214, 222), TEXT_ACCENT=(139, 46, 230)),
+}
 SHADOW = 0.0            # ombre portée du texte (0 = aucune), activée sur les fonds colorés
 SPEED = 1.0             # rythme : 1.0 normal, 1.2 rapide (dimension « pace »)
 
 
 def set_look(spec):
     """Applique les choix visuels de la spec (style, font, pace) — ce sont des bras du bandit."""
-    global STYLE, SHADOW, SPEED
+    global STYLE, SHADOW, SPEED, MODE, LOGO
     STYLE = spec.get('style', 'mesh')
-    SHADOW = 0.0 if STYLE == 'mesh' else .6
+    MODE = spec.get('mode', 'dark') if spec.get('mode', 'dark') in PALETTES else 'dark'
+    globals().update(PALETTES[MODE])
+    LOGO = 'logo-dark.png' if MODE == 'light' else 'logo.png'
+    SHADOW = 0.0 if (STYLE == 'mesh' or MODE == 'light') else .6
     FONTS.clear(); FONTS.update(FONT_SETS.get(spec.get('font', 'site'), FONT_SETS['site']))
     font.cache_clear()
     SPEED = {'normal': 1.0, 'fast': 1.2}.get(spec.get('pace', 'normal'), 1.0)
@@ -73,7 +86,7 @@ def grad_color(x):
 
 
 def grad_image(w, h):
-    return Image.new('RGB', (w, h), ACCENT)
+    return Image.new('RGB', (w, h), TEXT_ACCENT)
     return Image.fromarray(np.ascontiguousarray(np.tile(grad_row(w)[None, :, :], (h, 1, 1))), 'RGB')
 
 
@@ -103,9 +116,10 @@ def text_w(txt, size, kind='body'):
     return r - l
 
 
-def draw_text(img, txt, cx, cy, size, fill=INK, grad=False, alpha=1.0, scale=1.0, kind='body'):
+def draw_text(img, txt, cx, cy, size, fill=None, grad=False, alpha=1.0, scale=1.0, kind='body'):
     if alpha <= .01 or scale <= .01:
         return
+    fill = INK if fill is None else fill
     f = font(size, kind)
     l, t, r, b = f.getbbox(txt)
     w, h = r - l + 8, b - t + 8
@@ -429,7 +443,7 @@ def scene4(img, t, sp):
 
 def scene5(img, t, sp):
     s = prog(t, 0, .7)
-    star_img, logo_img = asset('star.png'), asset('logo.png')
+    star_img, logo_img = asset('star.png'), asset(LOGO)
     if logo_img is not None:
         paste_asset(img, logo_img, W / 2, 900, 230, alpha=clamp(s * 3), scale=.85 + .15 * back_out(s))
         ytag = 1110
@@ -541,7 +555,7 @@ def wordmark(img, t):
     a = 1.0 - prog(t, SCENES[-1][0] - .2, SCENES[-1][0] + .2)
     if a <= .01:
         return
-    logo = asset('logo.png')
+    logo = asset(LOGO)
     if logo is not None:
         h = 78
         w = int(logo.width * h / logo.height)
@@ -555,7 +569,7 @@ def frame(t, sp):
     idx = max(i for i, (a, b) in enumerate(SCENES) if t >= a) if t < DUR else len(SCENES) - 1
     a0, _ = SCENES[idx]
     tl = t - a0
-    base = shaders.render(STYLE, t, W, H) if STYLE != 'mesh' else BACKDROP
+    base = shaders.render(STYLE, t, W, H, MODE) if (STYLE != 'mesh' or MODE == 'light') else BACKDROP
     cur = render_scene(idx, tl, sp, base)
     if idx > 0 and tl < .25:
         pa, pb_ = SCENES[idx - 1]
