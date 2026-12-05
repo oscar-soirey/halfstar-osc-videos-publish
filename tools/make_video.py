@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+"""Générateur de vidéos verticales Halfstar (1080x1920, 30 i/s, ~15 s).
+
+Usage : python3 tools/make_video.py spec.json sortie.mp4 [--frame T sortie.png]
+
+spec.json : {"hook": ["Is this", "a perfect", "5/5 album?"], "label": "ALBUM OF THE DAY",
+             "title": "Or Noir", "artist": "Kaaris", "year": "2013",
+             "rating": 5.0, "mention": "Masterpiece", "votes": 2}
+Chaque image est dessinée par du Python (PIL + numpy) puis encodée avec ffmpeg.
+"""
+import json, math, os, subprocess, sys, wave
+from functools import lru_cache
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+W, H, FPS = 1080, 1920, 30
+Y, P, V = (251, 184, 48), (240, 82, 130), (166, 92, 246)
+INK, BG, GREY, LIGHT = (17, 17, 17), (249, 249, 250), (110, 110, 122), (228, 228, 235)
+FONT = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'
+DUR = 15.0
+SCENES = [(0.0, 2.6), (2.6, 6.0), (6.0, 10.0), (10.0, 12.4), (12.4, DUR)]
+
+
+# ---------- utilitaires d'animation ----------
+def clamp(x, a=0.0, b=1.0):
+    return max(a, min(b, x))
+
+
+def prog(t, a, b):
+    return clamp((t - a) / (b - a))
+
+
+def ease_out(x):
+    return 1 - (1 - x) ** 3
+
+
+def back_out(x, s=1.7):
+    x = clamp(x)
+    return 1 + (s + 1) * (x - 1) ** 3 + s * (x - 1) ** 2
+
+
+# ---------- couleurs / dégradé ----------
+@lru_cache(maxsize=None)
+def grad_row(w):
+    xs = np.linspace(0, 1, w, dtype=np.float32)[:, None]
+    a, b, c = (np.array(k, np.float32) for k in (Y, P, V))
+    lo = a + (b - a) * (xs * 2)
+    hi = b + (c - b) * ((xs - .5) * 2)
+    return np.ascontiguousarray(np.where(xs < .5, lo, hi).astype(np.uint8))
+
+
+def grad_color(x):
+    return tuple(int(v) for v in grad_row(256)[int(clamp(x) * 255)])
+
+
+def grad_image(w, h):
+    return Image.fromarray(np.ascontiguousarray(np.tile(grad_row(w)[None, :, :], (h, 1, 1))), 'RGB')
+
+
+# ---------- fond ----------
+def make_backdrop():
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    img = np.ones((H, W, 3), np.float32) * np.array(BG, np.float32)
+    for (cx, cy, s, col, al) in [(930, 160, 520, Y, .16), (110, 1080, 560, P, .11), (900, 1760, 560, V, .13)]:
+        g = np.exp(-((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * s * s))[..., None] * al
+        img = img * (1 - g) + np.array(col, np.float32) * g
+    rng = np.random.default_rng(7)  # trame statique (pas de grain temporel)
+    img += rng.uniform(-.5, .5, (H, W, 1)).astype(np.float32)
+    return Image.fromarray(np.ascontiguousarray(np.clip(np.rint(img), 0, 255).astype(np.uint8)), 'RGB')
+
+
+BACKDROP = None
+
+
+# ---------- texte ----------
+@lru_cache(maxsize=None)
+def font(size):
+    return ImageFont.truetype(FONT, size)
+
+
+def text_w(txt, size):
+    l, t, r, b = font(size).getbbox(txt)
+    return r - l
+
+
+def draw_text(img, txt, cx, cy, size, fill=INK, grad=False, alpha=1.0, scale=1.0):
+    if alpha <= .01 or scale <= .01:
+        return
+    f = font(size)
+    l, t, r, b = f.getbbox(txt)
+    w, h = r - l + 8, b - t + 8
+    m = Image.new('L', (w, h), 0)
+    ImageDraw.Draw(m).text((4 - l, 4 - t), txt, font=f, fill=255)
+    if scale != 1.0:
+        w, h = max(1, int(w * scale)), max(1, int(h * scale))
+        m = m.resize((w, h), Image.LANCZOS)
+    if alpha < 1:
+        m = m.point(lambda v: int(v * alpha))
+    src = grad_image(w, h) if grad else Image.new('RGB', (w, h), fill)
+    img.paste(src, (int(cx - w / 2), int(cy - h / 2)), m)
+
+
+def fit_size(txt, size, maxw):
+    while size > 40 and text_w(txt, size) > maxw:
+        size -= 4
+    return size
+
+
+# ---------- formes ----------
+@lru_cache(maxsize=None)
+def rr_mask(w, h, r):
+    S = 3
+    m = Image.new('L', (w * S, h * S), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, w * S - 1, h * S - 1), r * S, fill=255)
+    return m.resize((w, h), Image.LANCZOS)
+
+
+@lru_cache(maxsize=None)
+def shadow_img(w, h, r):
+    pad = 90
+    m = Image.new('L', (w + 2 * pad, h + 2 * pad), 0)
+    ImageDraw.Draw(m).rounded_rectangle((pad, pad + 24, pad + w, pad + h + 24), r, fill=255)
+    return m.filter(ImageFilter.GaussianBlur(34)).point(lambda v: int(v * .22))
+
+
+def card(img, cx, cy, w, h, r=64, alpha=1.0):
+    sh = shadow_img(w, h, r)
+    pad = 90
+    m = sh.point(lambda v: int(v * alpha))
+    img.paste(Image.new('RGB', sh.size, (60, 40, 90)), (int(cx - w / 2 - pad), int(cy - h / 2 - pad)), m)
+    mk = rr_mask(w, h, r).point(lambda v: int(v * alpha))
+    img.paste(Image.new('RGB', (w, h), (255, 255, 255)), (int(cx - w / 2), int(cy - h / 2)), mk)
+
+
+def pill(img, cx, cy, w, h, label, size, alpha=1.0, scale=1.0, fill_grad=True):
+    if alpha <= .01 or scale <= .01:
+        return
+    W2, H2 = max(2, int(w * scale)), max(2, int(h * scale))
+    mk = rr_mask(W2, H2, H2 // 2).point(lambda v: int(v * alpha))
+    src = grad_image(W2, H2) if fill_grad else Image.new('RGB', (W2, H2), INK)
+    img.paste(src, (int(cx - W2 / 2), int(cy - H2 / 2)), mk)
+    draw_text(img, label, cx, cy, max(10, int(size * scale)), fill=(255, 255, 255), alpha=alpha)
+
+
+def star_mask(R, half=False, rot=0.0):
+    S = 4
+    size = int(2 * R + 8)
+    big = Image.new('L', (size * S, size * S), 0)
+    c = size * S / 2
+    pts = []
+    for i in range(10):
+        ang = -math.pi / 2 + i * math.pi / 5 + rot
+        rr = R * S * (1 if i % 2 == 0 else .46)
+        pts.append((c + rr * math.cos(ang), c + rr * math.sin(ang) + R * S * .06))
+    ImageDraw.Draw(big).polygon(pts, fill=255)
+    # coins arrondis nets : léger flou puis seuil dur sur la version suréchantillonnée
+    big = big.filter(ImageFilter.GaussianBlur(S * R * .03)).point(lambda v: 255 if v > 127 else 0)
+    m = big.resize((size, size), Image.LANCZOS)
+    if half:
+        a = np.array(m)
+        a[:, size // 2:] = 0
+        m = Image.fromarray(a)
+    return m
+
+
+@lru_cache(maxsize=512)
+def star_mask_c(R, half):
+    return star_mask(R, half)
+
+
+def star(img, cx, cy, R, amount, color, scale=1.0, empty=True, alpha=1.0):
+    Rs = max(4, int(R * scale))
+    if empty:
+        m = star_mask_c(Rs, False)
+        if alpha < 1:
+            m = m.point(lambda v: int(v * alpha))
+        img.paste(Image.new('RGB', m.size, LIGHT), (int(cx - m.size[0] / 2), int(cy - m.size[1] / 2)), m)
+    if amount > 0:
+        m = star_mask_c(Rs, amount < 1)
+        if alpha < 1:
+            m = m.point(lambda v: int(v * alpha))
+        img.paste(Image.new('RGB', m.size, color), (int(cx - m.size[0] / 2), int(cy - m.size[1] / 2)), m)
+
+
+def grad_star(img, cx, cy, R, rot=0.0, scale=1.0, alpha=1.0):
+    m = star_mask(max(4, int(R * scale)), False, rot)
+    if alpha < 1:
+        m = m.point(lambda v: int(v * alpha))
+    img.paste(grad_image(*m.size), (int(cx - m.size[0] / 2), int(cy - m.size[1] / 2)), m)
+
+
+# ---------- audio ----------
+PINGS = []
+
+
+def ping_times(spec):
+    out = []
+    for k in range(5):
+        out.append((1.0 + .22 * k, 0 + k))
+    r = float(spec['rating'])
+    n = max(1, int(round(r * 2)))
+    for i in range(n):
+        out.append((6.0 + .4 + (i + 1) / n * 1.6, 5 + i % 5))
+    out.append((6.0 + 2.3, 9))
+    out.append((10.0 + .1, 3))
+    out.append((12.4 + .55, 7))
+    return out
+
+
+def build_audio(path, spec):
+    sr = 44100
+    buf = np.zeros(int(sr * (DUR + .5)), np.float32)
+    scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21]
+    for t, k in ping_times(spec):
+        f = 523.25 * 2 ** (scale[k % len(scale)] / 12)
+        n = int(sr * .35)
+        tt = np.arange(n) / sr
+        s = (np.sin(2 * np.pi * f * tt) + .3 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 9) * .22
+        i = int(t * sr)
+        buf[i:i + n] += s[:max(0, len(buf) - i)][:n]
+    pcm = (np.clip(buf, -1, 1) * 32767).astype('<i2')
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
+
+
+# ---------- scènes ----------
+def scene1(img, t, sp):
+    lines = sp['hook']
+    ys = [640, 810, 980]
+    for i, line in enumerate(lines[:3]):
+        a = 1.0 if i == 0 else prog(t, .12 * i, .12 * i + .22)
+        sc = .9 + .1 * back_out(prog(t, .12 * i, .12 * i + .35))
+        g = (i == len(lines[:3]) - 1)
+        draw_text(img, line, W / 2, ys[i] + (1 - a) * 30, 128, grad=g, alpha=a, scale=sc)
+    for k in range(5):
+        tk = 1.0 + .22 * k
+        bump = back_out(prog(t, tk, tk + .35))
+        pop = 1 + .28 * math.sin(math.pi * prog(t, tk, tk + .3))
+        star(img, W / 2 + (k - 2) * 170, 1250, 72, 1.0 if t >= tk else 0.0, grad_color(k / 4), scale=pop)
+
+
+def scene2(img, t, sp):
+    a = prog(t, 0, .3)
+    pill(img, W / 2, 640 + (1 - ease_out(a)) * 40, 640, 100, sp['label'], 42, alpha=a, scale=.9 + .1 * back_out(prog(t, 0, .4)))
+    title = sp['title']
+    size = fit_size(title, 170, 940)
+    p = ease_out(prog(t, .1, .6))
+    draw_text(img, title, W / 2, 900 + (1 - p) * 80, size, grad=True, alpha=p)
+    p2 = ease_out(prog(t, .45, .9))
+    draw_text(img, f"{sp['artist']}  ·  {sp['year']}", W / 2, 1060 + (1 - p2) * 40, fit_size(f"{sp['artist']}  ·  {sp['year']}", 64, 940), fill=GREY, alpha=p2)
+
+
+def scene3(img, t, sp):
+    r = float(sp['rating'])
+    p_in = ease_out(prog(t, 0, .4))
+    card(img, W / 2, 1000 + (1 - p_in) * 60, 900, 820, alpha=p_in)
+    q = prog(t, .4, 2.0)
+    val = math.floor(q * r * 2 + 1e-6) / 2
+    draw_text(img, 'Community rating', W / 2, 700, 42, fill=GREY, alpha=p_in)
+    draw_text(img, f'{val:.1f}', W / 2, 880, 280, grad=True, alpha=p_in)
+    for k in range(5):
+        amt = clamp(val - k, 0, 1)
+        new = val - k in (.5, 1.0) and 0 < val - k <= 1
+        star(img, W / 2 + (k - 2) * 150, 1110, 62, amt, grad_color(k / 4), alpha=p_in)
+    pb = prog(t, 2.3, 2.8)
+    pill(img, W / 2, 1270, 560, 108, sp['mention'], 52, alpha=clamp(pb * 2), scale=back_out(pb))
+    v = int(sp.get('votes', 0))
+    if v:
+        draw_text(img, f"{v} rating{'s' if v > 1 else ''} so far", W / 2, 1375, 38, fill=GREY, alpha=prog(t, 2.6, 3.0))
+
+
+def scene4(img, t, sp):
+    p = ease_out(prog(t, 0, .45))
+    draw_text(img, 'Your turn.', W / 2, 740 + (1 - p) * 60, 160, grad=True, alpha=p)
+    p2 = ease_out(prog(t, .3, .75))
+    draw_text(img, 'Rate it half a star', W / 2, 950 + (1 - p2) * 40, 78, alpha=p2)
+    draw_text(img, 'at a time.', W / 2, 1050 + (1 - p2) * 40, 78, alpha=p2)
+    pb = back_out(prog(t, .6, 1.1))
+    pulse = 1 + .05 * math.sin(t * 6)
+    star(img, W / 2, 1330, 150, 0.5, Y, scale=pb * pulse)
+
+
+def scene5(img, t, sp):
+    s = prog(t, 0, .7)
+    grad_star(img, W / 2, 700, 190, rot=(1 - ease_out(s)) * -math.pi * 1.2, scale=back_out(s), alpha=clamp(s * 3))
+    p = ease_out(prog(t, .45, .95))
+    draw_text(img, 'Halfstar', W / 2, 1005 + (1 - p) * 40, 160, alpha=p)
+    p2 = ease_out(prog(t, .8, 1.25))
+    draw_text(img, 'Rate albums. Share your taste.', W / 2, 1135, 50, fill=GREY, alpha=p2)
+    pb = prog(t, 1.2, 1.7)
+    pill(img, W / 2, 1320, 720, 124, 'Sign up for free', 54, alpha=clamp(pb * 2), scale=back_out(pb))
+    draw_text(img, 'halfstar-app.com', W / 2, 1480, 56, alpha=prog(t, 1.5, 1.9))
+
+
+FUNCS = [scene1, scene2, scene3, scene4, scene5]
+
+
+def render_scene(i, t, sp):
+    img = BACKDROP.copy()
+    FUNCS[i](img, t, sp)
+    return img
+
+
+def wordmark(img, t):
+    a = 1.0 - prog(t, 12.2, 12.6)
+    if a <= .01:
+        return
+    x = 84
+    wd = text_w('Halfstar', 54)
+    star(img, x + 30, 214, 32, 1.0, Y, empty=False, alpha=a)
+    m = star_mask(32)
+    img.paste(grad_image(*m.size), (x + 30 - m.size[0] // 2, 214 - m.size[1] // 2), m.point(lambda v: int(v * a)))
+    draw_text(img, 'Halfstar', x + 76 + wd / 2, 214, 54, alpha=a)
+
+
+def frame(t, sp):
+    idx = max(i for i, (a, b) in enumerate(SCENES) if t >= a) if t < DUR else len(SCENES) - 1
+    a0, _ = SCENES[idx]
+    tl = t - a0
+    cur = render_scene(idx, tl, sp)
+    if idx > 0 and tl < .25:
+        pa, pb_ = SCENES[idx - 1]
+        prev = render_scene(idx - 1, pb_ - pa + tl, sp)
+        k = ease_out(tl / .25)
+        cur = Image.blend(prev, cur, k)
+    wordmark(cur, t)
+    return cur
+
+
+def main():
+    global BACKDROP
+    spec = json.load(open(sys.argv[1]))
+    BACKDROP = make_backdrop()
+    if '--frame' in sys.argv:
+        i = sys.argv.index('--frame')
+        frame(float(sys.argv[i + 1]), spec).save(sys.argv[i + 2])
+        return
+    out = sys.argv[2]
+    wav = out + '.wav'
+    build_audio(wav, spec)
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
+           '-i', '-', '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p',
+           '-c:a', 'aac', '-b:a', '128k', '-t', str(DUR), '-movflags', '+faststart', out]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for f in range(int(DUR * FPS)):
+        p.stdin.write(np.ascontiguousarray(np.asarray(frame(f / FPS, spec).convert('RGB'))).tobytes())
+    p.stdin.close()
+    p.wait()
+    os.remove(wav)
+
+
+if __name__ == '__main__':
+    main()
