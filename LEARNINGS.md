@@ -7,8 +7,8 @@ Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses
 Oscar : le code ne doit **jamais générer de musique**. Vidéo qui présente un album → extrait de cet album (preview Deezer,
 `tools/fetch_music.py`) ; vidéo sans album → ses musiques génériques (`assets/music/`). Le catalogue Halfstar sert à préciser
 (note des utilisateurs s'il y en a, meilleur morceau), pas à choisir (30 œuvres notées seulement, surtout du rap français).
-- L001 refaite sans nappe générée et repassée en **brouillon** Buffer : l'accès à api.deezer.com est bloqué par le réseau de la
-  session (403 du proxy) ; à republier dès que les extraits sont récupérables. Aucun album de L001 n'est dans le catalogue Halfstar.
+- Oscar a autorisé api.deezer.com et dzcdn.net : `fetch_music.py` fonctionne (10/10 extraits pour L001).
+  L001 refaite avec l'extrait de chaque album (morceau le plus écouté sur Deezer) et reprogrammée le 6/12 à 18:00. Aucun album de L001 n'est dans le catalogue Halfstar.
 - Short 001 : publié avec les seuls effets sonores (programmé avant ce changement).
 
 ## 2026-12-05 (soir) : ajout de YouTube

@@ -1,19 +1,92 @@
 {
  "kind": "long",
  "template": "rate_along",
- "title_lines": ["Rate these", "10 hip-hop classics"],
+ "title_lines": [
+  "Rate these",
+  "10 hip-hop classics"
+ ],
  "theme": "HIP-HOP CLASSICS",
  "timer": 8,
  "items": [
-  {"title": "Illmatic", "artist": "Nas", "year": "1994"},
-  {"title": "The Low End Theory", "artist": "A Tribe Called Quest", "year": "1991"},
-  {"title": "Enter the Wu-Tang (36 Chambers)", "artist": "Wu-Tang Clan", "year": "1993"},
-  {"title": "The Chronic", "artist": "Dr. Dre", "year": "1992"},
-  {"title": "Ready to Die", "artist": "The Notorious B.I.G.", "year": "1994"},
-  {"title": "Aquemini", "artist": "OutKast", "year": "1998"},
-  {"title": "The Miseducation of Lauryn Hill", "artist": "Lauryn Hill", "year": "1998"},
-  {"title": "Madvillainy", "artist": "Madvillain", "year": "2004"},
-  {"title": "My Beautiful Dark Twisted Fantasy", "artist": "Kanye West", "year": "2010"},
-  {"title": "good kid, m.A.A.d city", "artist": "Kendrick Lamar", "year": "2012"}
+  {
+   "title": "Illmatic",
+   "artist": "Nas",
+   "year": "1994",
+   "audio": "music/7654077-77096688.mp3",
+   "track": "N.Y. State of Mind",
+   "deezer_album_id": "7654077"
+  },
+  {
+   "title": "The Low End Theory",
+   "artist": "A Tribe Called Quest",
+   "year": "1991",
+   "audio": "music/242316-2465911.mp3",
+   "track": "Jazz (We've Got)",
+   "deezer_album_id": "242316"
+  },
+  {
+   "title": "Enter the Wu-Tang (36 Chambers)",
+   "artist": "Wu-Tang Clan",
+   "year": "1993",
+   "audio": "music/71652-541322.mp3",
+   "track": "C.R.E.A.M. (Cash Rules Everything Around Me)",
+   "deezer_album_id": "71652"
+  },
+  {
+   "title": "The Chronic",
+   "artist": "Dr. Dre",
+   "year": "1992",
+   "audio": "music/402935287-2132919007.mp3",
+   "track": "Nuthin' But A \"G\" Thang",
+   "deezer_album_id": "402935287"
+  },
+  {
+   "title": "Ready to Die",
+   "artist": "The Notorious B.I.G.",
+   "year": "1994",
+   "audio": "music/271489-2793753.mp3",
+   "track": "Juicy (2005 Remaster)",
+   "deezer_album_id": "271489"
+  },
+  {
+   "title": "Aquemini",
+   "artist": "OutKast",
+   "year": "1998",
+   "audio": "music/107860-962886.mp3",
+   "track": "Rosa Parks",
+   "deezer_album_id": "107860"
+  },
+  {
+   "title": "The Miseducation of Lauryn Hill",
+   "artist": "Lauryn Hill",
+   "year": "1998",
+   "audio": "music/47131362-400418882.mp3",
+   "track": "Ex-Factor",
+   "deezer_album_id": "47131362"
+  },
+  {
+   "title": "Madvillainy",
+   "artist": "Madvillain",
+   "year": "2004",
+   "audio": "music/54307722-446028422.mp3",
+   "track": "All Caps",
+   "deezer_album_id": "54307722"
+  },
+  {
+   "title": "My Beautiful Dark Twisted Fantasy",
+   "artist": "Kanye West",
+   "year": "2010",
+   "audio": "music/707965-7667065.mp3",
+   "track": "Runaway",
+   "deezer_album_id": "707965"
+  },
+  {
+   "title": "good kid, m.A.A.d city",
+   "artist": "Kendrick Lamar",
+   "year": "2012",
+   "audio": "music/10222930-99801626.mp3",
+   "track": "Swimming Pools (Drank) (Extended Version)",
+   "deezer_album_id": "10222930"
+  }
  ]
 }
