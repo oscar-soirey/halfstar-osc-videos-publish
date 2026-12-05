@@ -1,6 +1,6 @@
-# PLAYBOOK : publication automatique Halfstar (Instagram + TikTok)
+# PLAYBOOK : publication automatique Halfstar (Instagram, TikTok, YouTube)
 
-Ce fichier est la mémoire opérationnelle. Chaque exécution de la tâche planifiée (2 fois par semaine)
+Ce fichier est la mémoire opérationnelle. Chaque exécution de la tâche planifiée (mardi et vendredi)
 repart de zéro : lis ce fichier, `LEARNINGS.md` et `state/posts.json` avant toute action.
 
 Objectif : faire grandir les comptes Halfstar (rétention, interactions, abonnés, visites sur halfstar-app.com)
@@ -22,12 +22,21 @@ en testant des formats et en apprenant de leurs résultats (bandit : `tools/lear
 - Buffer : organisation `6b143a317d8758b916894fa9` (« My organization », fuseau Europe/Paris).
   - Instagram `halfstarapp` : canal `6b143a798541f09ecb583bc6`
   - TikTok `halfstarapp` : canal `6b143ac98541f09ecb583f4d`
-  - (YouTube `6b143aaa8541f09ecb583de4` : non utilisé pour l'instant)
+  - YouTube : canal `6b143aaa8541f09ecb583de4` (chaque vidéo courte en Short + 1 vidéo longue par semaine)
   - Plan gratuit : 10 posts programmés max à la fois.
-- Windsor.ai (lecture des stats) : Instagram compte `17841449609746349`, TikTok compte `_000HSaxLBPr27pFr8-mCVLjzaG751aqiraA`.
+- Windsor.ai (lecture des stats) : Instagram compte `17841449609746349`, TikTok compte `_000HSaxLBPr27pFr8-mCVLjzaG751aqiraA`,
+  YouTube compte `157594` (connecteur `youtube`).
 - Hébergement des vidéos : ce dépôt public. URL d'une vidéo :
   `https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/<fichier>.mp4`
   **Ne jamais supprimer ni renommer une vidéo déjà programmée ou publiée** (Buffer la télécharge à l'heure de publication).
+
+## Rythme
+
+- **Chaque cycle (mardi et vendredi)** : une vidéo courte verticale, publiée sur Instagram (reel), TikTok **et YouTube Shorts**.
+- **Une fois par semaine (cycle du vendredi uniquement)** : en plus, une vidéo longue YouTube 16:9 (voir « Vidéo longue hebdo »),
+  programmée pour le samedi ou le dimanche selon le créneau choisi par le bandit.
+- Budget Buffer (plan gratuit, 10 posts programmés à la fois) : 3 posts par cycle court + 1 long, ça passe ; vérifie quand même
+  avec `list_posts` (statut `scheduled`) avant de programmer.
 
 ## Procédure d'un cycle
 
@@ -38,9 +47,12 @@ en testant des formats et en apprenant de leurs résultats (bandit : `tools/lear
    - Windsor `get_data`, avec une plage de dates couvrant la publication :
      - Instagram (`instagram`) : `timestamp, media_id, media_permalink, media_caption, media_views, media_reach, media_like_count, media_comments_count, media_saved, media_shares, media_reel_avg_watch_time` (ms), `media_reel_skip_rate`.
      - TikTok (`tiktok_organic`) : `video_id, video_create_datetime, video_caption, video_duration, video_views_count, video_likes, video_comments, video_shares, video_favorites, video_average_time_watched` (s), `video_full_watched_rate, video_new_followers`.
+     - YouTube (`youtube`, compte `157594`) : `video, video_title, published_at, creator_content_type, views, engaged_views, average_view_duration` (s), `average_view_percentage, likes, comments, shares, subscribers_gained`.
+       Retrouve la vidéo par son titre et sa date. Pour un Short, prends `engaged_views` comme vues s'il est renseigné.
    - Retrouve chaque post par sa date et le début de sa légende, puis écris un fichier JSON
      `{"instagram": {"views":…, "likes":…, "comments":…, "shares":…, "saves":…, "avg_watch_s":…, "new_followers":0},
-       "tiktok": {"views":…, "likes":…, "comments":…, "shares":…, "saves":<favorites>, "avg_watch_s":…, "new_followers":…}}`
+       "tiktok": {"views":…, "likes":…, "comments":…, "shares":…, "saves":<favorites>, "avg_watch_s":…, "new_followers":…},
+       "youtube": {"views":…, "likes":…, "comments":…, "shares":…, "saves":0, "avg_watch_s":<average_view_duration>, "new_followers":<subscribers_gained>}}`
      et lance `python3 tools/learn.py metrics <id> fichier.json`. Garde aussi les ids plateforme dans le post.
 3. **Choisir** : `python3 tools/learn.py choose` → `template`, `genre`, `slot` (+ raison). Respecte ce choix.
 4. **Tester une chose nouvelle (« wildcard »)** à chaque cycle, en plus du bandit : une seule variation
@@ -65,13 +77,40 @@ en testant des formats et en apprenant de leurs résultats (bandit : `tools/lear
    - Asset : `[{"video": {"url": <raw url>, "metadata": {"thumbnailOffset": 1800}}}]`.
    - Instagram : `metadata.instagram = {"type": "reel", "shouldShareToFeed": true}`.
    - TikTok : `metadata.tiktok = {"title": <titre court>}`.
+   - YouTube Shorts : `metadata.youtube = {"type": "short", "title": <titre anglais ≤ 90 caractères finissant par " #shorts">,
+     "categoryId": "10", "privacy": "public", "madeForKids": false, "notifySubscribers": true}` ; légende avec le lien
+     `https://halfstar-app.com` en clair (les liens sont cliquables dans la description YouTube).
    - Vérifie que le statut renvoyé est `scheduled` (sinon refais un `edit_post` avec `saveToDraft: false`).
 9. **Mémoriser** : `python3 tools/learn.py add post.json` avec
    `{"id", "date", "arms": {"template","genre","slot"}, "why", "wildcard", "spec", "video_url", "duration_s",
-     "hook", "captions": {"instagram","tiktok"}, "buffer_ids": {"instagram","tiktok"}}`.
+     "hook", "captions": {"instagram","tiktok","youtube"}, "buffer_ids": {"instagram","tiktok","youtube"}}`.
 10. **Journal** : ajoute une entrée datée en haut de `LEARNINGS.md` (mesures du cycle, récompenses,
     `python3 tools/learn.py summary`, hypothèses, choix et wildcard du jour). Commit + push.
 11. **Compte rendu** : 3-5 lignes (ce qui a été publié et quand, ce qui a été mesuré, ce qu'on retient).
+
+## Vidéo longue hebdo (YouTube, cycle du vendredi)
+
+1. **Mesurer** les vidéos longues (`"kind": "long"`) sans `reward` publiées depuis au moins **72 h** : mêmes champs YouTube que
+   ci-dessus, fichier `{"youtube": {...}}`, puis `python3 tools/learn.py metrics L00N fichier.json`.
+2. **Choisir** : `python3 tools/learn.py choose --long` → `theme`, `count`, `slot`. Respecte ce choix.
+   - `genre` : « Rate these N <genre> classics » (genre différent de la dernière vidéo longue) ;
+   - `decade` : « Rate these N albums from the 90s » (ou 70s, 80s, 2000s, 2010s) ;
+   - `anniversary` : albums qui ont 10, 20, 30 ou 40 ans l'année en cours (année de sortie exacte, vérifiée) ;
+   - `mixed` : N albums cultes de genres variés.
+   `count` = nombre d'albums (10 ou 15) ; le titre à l'écran et sur YouTube doit annoncer ce nombre.
+3. **Contenu** : albums célèbres, **non francophones**, titre / artiste / année exacts (en cas de doute sur une année, prends un autre album),
+   aucun album déjà utilisé dans une vidéo longue précédente. Ordre : alterne époques et styles pour garder du rythme.
+   Une seule wildcard par vidéo longue (durée du minuteur 6/8/10 s, titre en question vs affirmation, ordre chronologique, etc.).
+4. **Vidéo** : `specs/L00N-slug.json` (format ci-dessous), `python3 tools/make_long.py specs/L00N-slug.json videos/L00N-slug.mp4`
+   (≈ 3 min de rendu pour 10 albums). Vérifie `ffprobe` (1920x1080, piste audio) et des images clés
+   (`--frame 3`, un album au milieu, le récapitulatif, la fin) : titres qui débordent, chevauchements dans le récapitulatif.
+   `python3 tools/make_long.py spec.json x --chapters` donne les chapitres à coller dans la description.
+5. **Publier** via Buffer sur le canal YouTube : `metadata.youtube = {"type": "regularVideo", "title": <titre anglais, ≤ 70 caractères>,
+   "categoryId": "10", "privacy": "public", "madeForKids": false, "notifySubscribers": true}`, asset avec `thumbnailOffset: 3000`
+   (écran titre), `mode: "customScheduled"`, `dueAt` au prochain samedi/dimanche à l'heure du `slot`, `saveToDraft: false`.
+   Description : 1-2 phrases (comment jouer), chapitres, lien halfstar-app.com, « A new list every week. », 3-4 hashtags.
+6. **Mémoriser** : `learn.py add` avec `{"id": "L00N", "kind": "long", "date", "arms": {"theme","count","slot"}, "why", "wildcard",
+   "spec", "video_url", "duration_s", "title", "buffer_ids": {"youtube"}, "scheduled_for"}`, et une ligne dans LEARNINGS.md.
 
 ## Formats (`tools/make_video.py`, champ `template`)
 
@@ -85,8 +124,15 @@ en testant des formats et en apprenant de leurs résultats (bandit : `tools/lear
 
 Exemples : `specs/examples/`. La dernière ligne de `hook` est mise en couleur d'accent.
 
+Vidéo longue (`tools/make_long.py`, `"kind": "long"`, `"template": "rate_along"`) :
+`title_lines[2]` (la 2e ligne en couleur d'accent), `theme` (étiquette en majuscules), `timer` (secondes par album, 8 par défaut),
+`items[10-15]{title,artist,year}`. Structure : titre (6 s), règles (6,5 s), un écran par album avec minuteur,
+« Halfway there » au milieu, récapitulatif, écran de fin. Exemple : `specs/L001-rate-10-hiphop-classics.json`.
+
 ## Récompense (`tools/learn.py`)
 
 Par plateforme : 0,45 × rétention (temps moyen / durée) + 0,25 × engagement (interactions / vues × 10, plafonné)
 + 0,15 × portée (log10 des vues / 4) + 0,15 × abonnés gagnés (/3) ; moyenne des plateformes, entre 0 et 1.
 Bandit par dimension : UCB1, au moins 2 essais par bras, 20 % d'exploration aléatoire.
+Les vidéos courtes et longues ont des bandits séparés (`choose` / `choose --long`). Pour une vidéo longue, la rétention
+(temps moyen / durée) pèse lourd : une baisse attendue avec la durée, compare donc les vidéos longues entre elles seulement.

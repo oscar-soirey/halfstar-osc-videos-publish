@@ -47,13 +47,35 @@
    },
    "captions": {
     "instagram": "What would you rate To Pimp a Butterfly? Half stars count. Drop your rating in the comments 👇 ...",
-    "tiktok": "What would you rate To Pimp a Butterfly? Half stars count 👇 ..."
+    "tiktok": "What would you rate To Pimp a Butterfly? Half stars count 👇 ...",
+    "youtube": "What would you rate To Pimp a Butterfly? Half stars count. ... #shorts (titre: What would you rate To Pimp a Butterfly? #shorts)"
    },
    "buffer_ids": {
     "instagram": "6b14442ca0f36ef161f9a780",
-    "tiktok": "6b14442d13cbf224990af9c6"
+    "tiktok": "6b14442d13cbf224990af9c6",
+    "youtube": "6b144707b4760ec00efaba41"
    },
    "scheduled_for": "2026-12-05T19:00:00+01:00"
+  },
+  {
+   "id": "L001",
+   "kind": "long",
+   "date": "2026-12-05",
+   "arms": {
+    "theme": "genre",
+    "count": "10",
+    "slot": "Sun 18:00"
+   },
+   "why": "lancement du format long, choisi à la main (cohérent avec le Short 001 hip-hop)",
+   "wildcard": "aucune (référence)",
+   "spec": "specs/L001-rate-10-hiphop-classics.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/L001-rate-10-hiphop-classics.mp4",
+   "duration_s": 146.8,
+   "title": "Rate These 10 Hip-Hop Classics (0.5 to 5 stars)",
+   "buffer_ids": {
+    "youtube": "6b1449148f3fff7d727004af"
+   },
+   "scheduled_for": "2026-12-06T18:00:00+01:00"
   }
  ]
 }

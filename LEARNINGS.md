@@ -2,6 +2,16 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-05 (soir) : ajout de YouTube
+
+Oscar a demandé YouTube en plus : chaque vidéo courte part aussi en **Short**, et **une vidéo longue par semaine** (cycle du vendredi).
+- Short 001 programmé sur YouTube le 5/12 à 19:00 (même vidéo que Instagram/TikTok).
+- **L001** (vidéo longue, 2 min 27) : « Rate These 10 Hip-Hop Classics », format participatif `rate_along` (minuteur de 8 s par album,
+  le spectateur note puis commente ses notes). Programmée le dimanche 6/12 à 18:00. Bras : theme=genre, count=10, slot=Sun 18:00 (choix manuel).
+- Pourquoi ce format : les données de la communauté Halfstar sont encore trop maigres (32 votes) pour un classement hebdo crédible ;
+  un format participatif provoque des commentaires (signal fort pour YouTube) sans affirmation invérifiable.
+- Hypothèses à tester : 10 vs 15 albums (durée vs rétention), thèmes genre / décennie / anniversaire, créneau du week-end.
+
 ## 2026-12-05 : point de départ
 
 **Référence avant automatisation** (4 vidéos par plateforme, novembre-décembre 2026, contenu « annonce / lancement Product Hunt ») :

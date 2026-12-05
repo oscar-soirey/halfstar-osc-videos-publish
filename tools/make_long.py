@@ -2,6 +2,7 @@
 """Générateur de vidéos longues YouTube Halfstar (1920x1080, 30 i/s, ~3 à 4 min).
 
 Usage : python3 tools/make_long.py spec.json sortie.mp4 [--frame T sortie.png]
+        python3 tools/make_long.py spec.json x --duration | --chapters
 
 Template "rate_along" : le spectateur note une liste d'albums avec un minuteur.
 spec.json :
@@ -278,6 +279,14 @@ def main():
         return
     if '--duration' in sys.argv:
         print(round(DUR, 2)); return
+    if '--chapters' in sys.argv:      # chapitres YouTube prêts à coller dans la description
+        names = {seg_intro: 'How it works', seg_recap: 'Recap: which one gets your 5 stars?'}
+        for a, b, f, arg in TL:
+            if f is seg_how or f is seg_half or f is seg_outro:
+                continue
+            lab = names.get(f) or f"{sp['items'][arg]['title']}, {sp['items'][arg]['artist']} ({sp['items'][arg]['year']})"
+            print(f'{int(a // 60):02d}:{int(a % 60):02d} {lab}')
+        return
     out = sys.argv[2]
     wav = out + '.wav'
     build_audio(wav, sp)
