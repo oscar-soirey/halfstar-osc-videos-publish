@@ -1,7 +1,12 @@
 {
-  "hook": ["What would", "you rate", "this album?"],
-  "label": "RATE THIS ALBUM",
-  "title": "To Pimp a Butterfly",
-  "artist": "Kendrick Lamar",
-  "year": "2015"
+ "hook": [
+  "What would",
+  "you rate",
+  "this album?"
+ ],
+ "label": "RATE THIS ALBUM",
+ "title": "To Pimp a Butterfly",
+ "artist": "Kendrick Lamar",
+ "year": "2015",
+ "template": "rate_this"
 }

@@ -1,0 +1,23 @@
+{
+ "template": "versus",
+ "hook": [
+  "Which album",
+  "is better?",
+  ""
+ ],
+ "a": {
+  "title": "Blonde",
+  "artist": "Frank Ocean",
+  "year": "2016"
+ },
+ "b": {
+  "title": "Channel Orange",
+  "artist": "Frank Ocean",
+  "year": "2012"
+ },
+ "cta1": "A or B?",
+ "cta2": [
+  "Tell me in the",
+  "comments."
+ ]
+}

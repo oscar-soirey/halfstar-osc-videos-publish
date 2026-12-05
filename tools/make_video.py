@@ -3,7 +3,7 @@
 
 Usage : python3 tools/make_video.py spec.json sortie.mp4 [--frame T sortie.png]
 
-spec.json : {"hook": ["Is this", "a perfect", "5/5 album?"], "label": "ALBUM OF THE DAY",
+spec.json : {"template": "rate_this|quick|versus|top3|app_demo", "hook": ["Is this", "a perfect", "5/5 album?"], "label": "ALBUM OF THE DAY",
              "title": "Or Noir", "artist": "Kaaris", "year": "2013",
              "rating": 5.0, "mention": "Masterpiece", "votes": 2}
 Chaque image est dessinée par du Python (PIL + numpy) puis encodée avec ffmpeg.
@@ -21,6 +21,7 @@ ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets'
 FONT = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'
 DUR = 15.0
 SCENES = [(0.0, 2.6), (2.6, 6.0), (6.0, 10.0), (10.0, 12.4), (12.4, DUR)]
+FUNCS = []
 
 
 # ---------- utilitaires d'animation ----------
@@ -162,8 +163,33 @@ def star_mask_c(R, half):
     return star_mask(R, half)
 
 
+@lru_cache(maxsize=256)
+def brand_star(h, half, empty):
+    im = Image.open(os.path.join(ASSETS, 'star.png')).convert('RGBA')
+    im = im.crop(im.getchannel('A').getbbox())
+    w = max(2, int(im.width * h / im.height))
+    im = im.resize((w, h), Image.LANCZOS)
+    if empty:
+        a = im.getchannel('A')
+        im = Image.new('RGBA', im.size, LIGHT + (255,))
+        im.putalpha(a)
+    if half:
+        arr = np.array(im)
+        arr[:, w // 2:, 3] = 0
+        im = Image.fromarray(np.ascontiguousarray(arr), 'RGBA')
+    return im
+
+
 def star(img, cx, cy, R, amount, color, scale=1.0, empty=True, alpha=1.0):
     Rs = max(4, int(R * scale))
+    if os.path.exists(os.path.join(ASSETS, 'star.png')):
+        h = int(Rs * 1.45)
+        layers = ([brand_star(h, False, True)] if empty else []) + ([brand_star(h, amount < 1, False)] if amount > 0 else [])
+        for im in layers:
+            if alpha < 1:
+                im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * alpha)))
+            img.paste(im, (int(cx - im.width / 2), int(cy - im.height / 2)), im)
+        return
     if empty:
         m = star_mask_c(Rs, False)
         if alpha < 1:
@@ -186,8 +212,14 @@ def grad_star(img, cx, cy, R, rot=0.0, scale=1.0, alpha=1.0):
 # ---------- audio ----------
 def ping_times(spec):
     out = [(1.0 + .22 * k, k) for k in range(5)]
-    out += [(6.4 + .2 * i, 2 + i) for i in range(9)]
-    out += [(10.1, 3), (12.4 + .55, 7)]
+    for i, (a0, _b) in enumerate(SCENES):
+        if i == 0:
+            continue
+        if FUNCS[i] is scene3:
+            out += [(a0 + .4 + .2 * j, 2 + j) for j in range(9)]
+        else:
+            out.append((a0 + .1, 3 + i))
+    out.append((SCENES[-1][0] + .55, 7))
     return out
 
 
@@ -230,7 +262,7 @@ def scene1(img, t, sp):
         a = 1.0 if i == 0 else prog(t, .12 * i, .12 * i + .22)
         sc = .9 + .1 * back_out(prog(t, .12 * i, .12 * i + .35))
         g = (i == len(lines[:3]) - 1)
-        draw_text(img, line, W / 2, ys[i] + (1 - a) * 30, 128, grad=g, alpha=a, scale=sc)
+        draw_text(img, line, W / 2, ys[i] + (1 - a) * 30, fit_size(line, 128, 940), grad=g, alpha=a, scale=sc)
     for k in range(5):
         tk = 1.0 + .22 * k
         pop = 1 + .28 * math.sin(math.pi * prog(t, tk, tk + .3))
@@ -268,10 +300,11 @@ def scene3(img, t, sp):
 
 def scene4(img, t, sp):
     p = ease_out(prog(t, 0, .45))
-    draw_text(img, 'Your rating?', W / 2, 740 + (1 - p) * 60, 150, grad=True, alpha=p)
+    draw_text(img, sp.get('cta1', 'Your rating?'), W / 2, 740 + (1 - p) * 60, fit_size(sp.get('cta1', 'Your rating?'), 150, 940), grad=True, alpha=p)
     p2 = ease_out(prog(t, .3, .75))
-    draw_text(img, 'Drop it in the', W / 2, 950 + (1 - p2) * 40, 78, alpha=p2)
-    draw_text(img, 'comments.', W / 2, 1050 + (1 - p2) * 40, 78, alpha=p2)
+    l1, l2 = sp.get('cta2', ['Drop it in the', 'comments.'])
+    draw_text(img, l1, W / 2, 950 + (1 - p2) * 40, 78, alpha=p2)
+    draw_text(img, l2, W / 2, 1050 + (1 - p2) * 40, 78, alpha=p2)
     pb = back_out(prog(t, .6, 1.1))
     star(img, W / 2, 1330, 150, 0.5, ACCENT, scale=pb * (1 + .05 * math.sin(t * 6)))
 
@@ -280,8 +313,8 @@ def scene5(img, t, sp):
     s = prog(t, 0, .7)
     star_img, logo_img = asset('star.png'), asset('logo.png')
     if logo_img is not None:
-        paste_asset(img, logo_img, W / 2, 900, 360, alpha=clamp(s * 3), scale=.85 + .15 * back_out(s))
-        ytag = 1135
+        paste_asset(img, logo_img, W / 2, 900, 230, alpha=clamp(s * 3), scale=.85 + .15 * back_out(s))
+        ytag = 1110
     else:
         if star_img is not None:
             paste_asset(img, star_img, W / 2, 700, 300, alpha=clamp(s * 3), scale=back_out(s))
@@ -295,7 +328,78 @@ def scene5(img, t, sp):
     draw_text(img, 'halfstar-app.com', W / 2, 1480, 56, alpha=prog(t, 1.5, 1.9))
 
 
-FUNCS = [scene1, scene2, scene3, scene4, scene5]
+def scene_versus(img, t, sp):
+    items = [(sp['a'], 'A', 760, .1), (sp['b'], 'B', 1250, 1.0)]
+    for it, tag, y, t0 in items:
+        p = ease_out(prog(t, t0, t0 + .5))
+        draw_text(img, tag, 150, y + (1 - p) * 40, 110, grad=True, alpha=p)
+        size = fit_size(it['title'], 84, 760)
+        draw_text(img, it['title'], 620, y - 30 + (1 - p) * 40, size, alpha=p)
+        sub = f"{it['artist']}  \u00b7  {it['year']}"
+        draw_text(img, sub, 620, y + 60 + (1 - p) * 40, fit_size(sub, 48, 760), fill=GREY, alpha=p)
+    pv = prog(t, .6, 1.0)
+    draw_text(img, 'VS', W / 2, 1005, 120, fill=GREY, alpha=clamp(pv * 2), scale=back_out(pv))
+
+
+def scene_top3(img, t, sp):
+    items = sp['items'][:3]           # rang 1, 2, 3 ; révélés de 3 vers 1
+    for step, idx in enumerate([2, 1, 0]):
+        t0 = .2 + 2.4 * step
+        p = ease_out(prog(t, t0, t0 + .5))
+        y = 640 + 300 * step
+        it = items[idx]
+        draw_text(img, f'#{idx + 1}', 170, y + (1 - p) * 40, 130, grad=True, alpha=p)
+        draw_text(img, it['title'], 650, y - 34 + (1 - p) * 40, fit_size(it['title'], 76, 780), alpha=p)
+        sub = f"{it['artist']}  \u00b7  {it['year']}"
+        draw_text(img, sub, 650, y + 52 + (1 - p) * 40, fit_size(sub, 46, 780), fill=GREY, alpha=p)
+
+
+@lru_cache(maxsize=8)
+def phone_img(name, h):
+    scr = Image.open(os.path.join(ASSETS, 'screens', name + '.jpg')).convert('RGB')
+    bez = 18
+    sw = int(scr.width * (h - 2 * bez) / scr.height)
+    sh = h - 2 * bez
+    scr = scr.resize((sw, sh), Image.LANCZOS)
+    w = sw + 2 * bez
+    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    body = rr_mask(w, h, 70)
+    out.paste(Image.new('RGBA', (w, h), (34, 34, 42, 255)), (0, 0), body)
+    out.paste(scr, (bez, bez), rr_mask(sw, sh, 54))
+    return out
+
+
+def scene_phone(img, t, sp):
+    p = ease_out(prog(t, 0, .6))
+    cap = sp.get('caption', 'Rate every track.')
+    draw_text(img, cap, W / 2, 360 + (1 - p) * 30, fit_size(cap, 84, 940), grad=True, alpha=p)
+    ph = phone_img(sp.get('screen', 'tracks'), 1240)
+    sc = .94 + .06 * ease_out(prog(t, 0, 4.5))
+    im = ph.resize((int(ph.width * sc), int(ph.height * sc)), Image.LANCZOS)
+    if p < 1:
+        im.putalpha(im.getchannel('A').point(lambda v: int(v * p)))
+    sh = shadow_img(im.width, im.height, 70)
+    img.paste(Image.new('RGB', sh.size, (0, 0, 0)), (int(W / 2 - im.width / 2 - 90), int(1120 + (1 - p) * 120 - im.height / 2 - 90)), sh.point(lambda v: int(v * 2 * p)))
+    img.paste(im, (int(W / 2 - im.width / 2), int(1120 + (1 - p) * 120 - im.height / 2)), im)
+
+
+FUNCS_DEF = {
+    'rate_this': ([(0, 2.6), (2.6, 6), (6, 10), (10, 12.4), (12.4, 15)], [scene1, scene2, scene3, scene4, scene5]),
+    'quick': ([(0, 2.4), (2.4, 5.4), (5.4, 8.0)], [scene1, scene2, scene5]),
+    'versus': ([(0, 2.4), (2.4, 7.4), (7.4, 9.8), (9.8, 12.4)], [scene1, scene_versus, scene4, scene5]),
+    'top3': ([(0, 2.4), (2.4, 9.8), (9.8, 12.0), (12.0, 14.6)], [scene1, scene_top3, scene4, scene5]),
+    'app_demo': ([(0, 2.4), (2.4, 7.4), (7.4, 9.8), (9.8, 12.4)], [scene1, scene_phone, scene4, scene5]),
+}
+
+
+def set_template(name):
+    global SCENES, FUNCS, DUR
+    SCENES, FUNCS = FUNCS_DEF[name]
+    SCENES = [(float(a), float(b)) for a, b in SCENES]
+    DUR = SCENES[-1][1]
+
+
+
 
 
 def render_scene(i, t, sp):
@@ -305,16 +409,17 @@ def render_scene(i, t, sp):
 
 
 def wordmark(img, t):
-    a = 1.0 - prog(t, 12.2, 12.6)
+    a = 1.0 - prog(t, SCENES[-1][0] - .2, SCENES[-1][0] + .2)
     if a <= .01:
         return
-    star_img = asset('star.png')
-    x = 84
-    if star_img is not None:
-        paste_asset(img, star_img, x + 28, 214, 56, alpha=a)
-        x += 66
+    logo = asset('logo.png')
+    if logo is not None:
+        h = 78
+        w = int(logo.width * h / logo.height)
+        paste_asset(img, logo, 70 + w / 2, 214, h, alpha=a)
+        return
     wd = text_w('Halfstar', 54)
-    draw_text(img, 'Halfstar', x + wd / 2, 214, 54, alpha=a)
+    draw_text(img, 'Halfstar', 84 + wd / 2, 214, 54, alpha=a)
 
 
 def frame(t, sp):
@@ -334,6 +439,7 @@ def frame(t, sp):
 def main():
     global BACKDROP
     spec = json.load(open(sys.argv[1]))
+    set_template(spec.get('template', 'rate_this'))
     BACKDROP = make_backdrop()
     if '--frame' in sys.argv:
         i = sys.argv.index('--frame')

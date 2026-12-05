@@ -1,0 +1,30 @@
+{
+ "template": "top3",
+ "hook": [
+  "3 albums",
+  "everyone should",
+  "rate once"
+ ],
+ "items": [
+  {
+   "title": "Kind of Blue",
+   "artist": "Miles Davis",
+   "year": "1959"
+  },
+  {
+   "title": "OK Computer",
+   "artist": "Radiohead",
+   "year": "1997"
+  },
+  {
+   "title": "Abbey Road",
+   "artist": "The Beatles",
+   "year": "1969"
+  }
+ ],
+ "cta1": "Agree?",
+ "cta2": [
+  "Rate yours",
+  "on Halfstar."
+ ]
+}

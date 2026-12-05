@@ -1,0 +1,15 @@
+{
+ "template": "app_demo",
+ "hook": [
+  "Spotify won't",
+  "let you rate",
+  "every track."
+ ],
+ "screen": "tracks",
+ "caption": "Rate every track.",
+ "cta1": "Try it free.",
+ "cta2": [
+  "Link in bio.",
+  "It's free."
+ ]
+}

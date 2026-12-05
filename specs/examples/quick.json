@@ -1,0 +1,12 @@
+{
+ "template": "quick",
+ "hook": [
+  "Rate it.",
+  "In one tap.",
+  "5 stars?"
+ ],
+ "label": "QUICK RATING",
+ "title": "Random Access Memories",
+ "artist": "Daft Punk",
+ "year": "2013"
+}
