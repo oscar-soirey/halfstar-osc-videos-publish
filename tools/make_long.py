@@ -17,6 +17,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_video as mv
+import audio as au
 from make_video import (ACCENT, DARK, INK, GREY, LIGHT, clamp, prog, ease_out, back_out,
                         draw_text, fit_size, text_w, pill, star, asset, paste_asset, rr_mask)
 
@@ -107,7 +108,13 @@ def seg_item(img, t, sp, i):
     draw_text(img, sub, W / 2, 510 + (1 - ps) * 30, fit_size(sub, 64, 1600), fill=GREY, alpha=ps)
     t0 = 1.2
     pst = prog(t, .7, 1.1)
-    stars_row(img, 690, 66, 165, alpha=pst)
+    hs = it.get('halfstar') or {}
+    reveal = hs.get('votes') and t >= t0 + T
+    stars_row(img, 690, 66, 165, amount=float(hs['average']) if reveal else 0.0, alpha=pst)
+    if it.get('track'):
+        tr = f"Now playing: {it['track']}"
+        s_ = fit_size(tr, 30, 560)
+        draw_text(img, tr, 60 + text_w(tr, s_) / 2, 1030, s_, fill=GREY, alpha=p)
     # minuteur
     left = T - (t - t0)
     if t >= t0 - .3:
@@ -122,7 +129,13 @@ def seg_item(img, t, sp, i):
             rect(img, W / 2 - 400, 950, max(14, 800 * frac), 14, ACCENT, alpha=a)
         else:
             q = ease_out(prog(t, t0 + T, t0 + T + .35))
-            draw_text(img, 'Locked in. Remember your score.', W / 2, 880, 60, fill=GREY, alpha=q)
+            hs = it.get('halfstar') or {}
+            if hs.get('votes'):
+                n_ = int(hs['votes'])
+                txt = f"Halfstar users: {float(hs['average']):.1f} / 5  \u00b7  {n_} rating{'s' if n_ > 1 else ''}"
+                draw_text(img, txt, W / 2, 880, fit_size(txt, 56, 1500), alpha=q)
+            else:
+                draw_text(img, 'Locked in. Remember your score.', W / 2, 880, 60, fill=GREY, alpha=q)
     # progression en bas
     for k in range(n):
         x = W / 2 + (k - (n - 1) / 2) * 44
@@ -225,30 +238,34 @@ def frame(t, sp):
     return cur
 
 
-# ---------- audio : nappe douce + tics du minuteur ----------
+# ---------- audio : extrait de l'album présenté (aucune musique générée) + petits effets ----------
 def build_audio(path, sp):
-    sr = 44100
+    sr = au.SR
     n = int(sr * (DUR + .5))
-    buf = np.zeros(n, np.float32)
-    tt = np.arange(n) / sr
-    chords = [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [261.63, 329.63, 392.0], [196.0, 246.94, 293.66]]
-    L = 8.0
-    for ci in range(int(DUR / L) + 1):
-        ch = chords[ci % 4]
-        a, b = int(ci * L * sr), min(n, int((ci * L + L + 1.5) * sr))
-        if a >= n:
-            break
-        x = tt[a:b] - ci * L
-        env = np.minimum(1, x / 1.5) * np.minimum(1, np.maximum(0, (L + 1.5 - x) / 1.5))
-        for f in ch:
-            buf[a:b] += (np.sin(2 * np.pi * f * x) + .25 * np.sin(2 * np.pi * f * .5 * x)) * env * .018
-    def ping(t, f, vol, dec):
+    music = np.zeros(n, np.float32)
+    fx = np.zeros(n, np.float32)
+    items = sp['items']
+    clips = [au.load(it.get('audio')) for it in items]
+    have = any(c is not None for c in clips)
+    # extrait joué sous chaque segment : l'album lui-même, le 1er album en ouverture, le dernier pour la fin
+    last_item = 0
+    for k, (a, b, f, arg) in enumerate(TL):
+        if f is seg_item:
+            last_item = arg
+            ci, off, vol = arg, 6.0, .55
+        elif f in (seg_intro, seg_how):
+            ci, off, vol = 0, 0.0 if f is seg_intro else 6.0, .35
+        else:
+            ci, off, vol = last_item, 17.0, .35
+        nxt = TL[k + 1][0] if k + 1 < len(TL) else DUR
+        au.place(music, clips[ci], a, min(nxt + .3, DUR), offset=off, vol=vol, fade_in=.5, fade_out=.8)
+    def ping(t, fr, vol, dec):
         m = int(sr * .4)
         x = np.arange(m) / sr
-        s = (np.sin(2 * np.pi * f * x) + .3 * np.sin(2 * np.pi * 2 * f * x)) * np.exp(-x * dec) * vol
+        s_ = (np.sin(2 * np.pi * fr * x) + .3 * np.sin(2 * np.pi * 2 * fr * x)) * np.exp(-x * dec) * vol
         i = int(t * sr)
         if i < n:
-            buf[i:i + m] += s[:n - i]
+            fx[i:i + m] += s_[:n - i]
     T = float(sp.get('timer', 8))
     for a, b, f, arg in TL:
         if f is seg_item:
@@ -261,7 +278,7 @@ def build_audio(path, sp):
                 ping(a + .8 + .2 * k, 523.25 * 2 ** ([0, 2, 4, 7, 9][k] / 12), .16, 9)
         else:
             ping(a + .1, 659.25, .12, 9)
-    buf *= 2.5   # +8 dB
+    buf = music + fx * (1.2 if have else 2.5)
     pcm = (np.clip(buf, -1, 1) * 32767).astype('<i2')
     with wave.open(path, 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())

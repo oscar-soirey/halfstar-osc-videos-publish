@@ -2,6 +2,15 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-05 (19h) : musique et catalogue
+
+Oscar : le code ne doit **jamais générer de musique**. Vidéo qui présente un album → extrait de cet album (preview Deezer,
+`tools/fetch_music.py`) ; vidéo sans album → ses musiques génériques (`assets/music/`). Le catalogue Halfstar sert à préciser
+(note des utilisateurs s'il y en a, meilleur morceau), pas à choisir (30 œuvres notées seulement, surtout du rap français).
+- L001 refaite sans nappe générée et repassée en **brouillon** Buffer : l'accès à api.deezer.com est bloqué par le réseau de la
+  session (403 du proxy) ; à republier dès que les extraits sont récupérables. Aucun album de L001 n'est dans le catalogue Halfstar.
+- Short 001 : publié avec les seuls effets sonores (programmé avant ce changement).
+
 ## 2026-12-05 (soir) : ajout de YouTube
 
 Oscar a demandé YouTube en plus : chaque vidéo courte part aussi en **Short**, et **une vidéo longue par semaine** (cycle du vendredi).

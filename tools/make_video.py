@@ -9,6 +9,7 @@ spec.json : {"template": "rate_this|quick|versus|top3|app_demo", "hook": ["Is th
 Chaque image est dessinée par du Python (PIL + numpy) puis encodée avec ffmpeg.
 """
 import json, math, os, subprocess, sys, wave
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -223,15 +224,45 @@ def ping_times(spec):
     return out
 
 
+def music_plan(spec):
+    """(fichier audio, début, fin) : l'extrait de l'album à l'écran. Jamais de musique générée."""
+    tpl = spec.get('template', 'rate_this')
+    if tpl in ('rate_this', 'quick'):
+        return [(spec.get('audio'), 0.0, DUR)]
+    if tpl == 'versus':
+        cut = SCENES[1][0] + 2.5
+        return [(spec['a'].get('audio'), 0.0, cut), (spec['b'].get('audio'), cut, DUR)]
+    if tpl == 'top3':
+        it = spec['items'][:3]
+        s0 = SCENES[1][0]
+        t1, t2 = s0 + .2 + 2.4, s0 + .2 + 4.8
+        return [(it[2].get('audio'), 0.0, t1), (it[1].get('audio'), t1, t2), (it[0].get('audio'), t2, DUR)]
+    # vidéo sans album présenté (app_demo...) : musique générique fournie par Oscar (assets/music/)
+    return [(spec.get('music') or GENERIC_MUSIC[0], 0.0, DUR)]
+
+
+GENERIC_MUSIC = ['assets/music/confident-celebration.mp3', 'assets/music/launchpad.mp3', 'assets/music/bright-launch.mp3',
+                 'assets/music/euphoric-groove.mp3', 'assets/music/main-groove.mp3']
+
+
 def build_audio(path, spec):
+    import audio as au
     sr = 44100
     buf = np.zeros(int(sr * (DUR + .5)), np.float32)
+    have = False
+    for rel, a, b in music_plan(spec):
+        clip = au.load(rel)
+        if clip is not None:
+            have = True
+            off = 0.0 if 'assets/music/' in (rel or '') else 6.0     # générique : depuis le début ; extrait : on saute l'intro
+            au.place(buf, clip, a, b + (.3 if b < DUR else 0), offset=off, vol=.6, fade_in=.25, fade_out=.6)
     scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21]
+    fxv = .45 if have else 1.0
     for t, k in ping_times(spec):
         f = 523.25 * 2 ** (scale[k % len(scale)] / 12)
         n = int(sr * .35)
         tt = np.arange(n) / sr
-        s_ = (np.sin(2 * np.pi * f * tt) + .3 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 9) * .22
+        s_ = (np.sin(2 * np.pi * f * tt) + .3 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 9) * .22 * fxv
         i = int(t * sr)
         buf[i:i + n] += s_[:max(0, len(buf) - i)][:n]
     pcm = (np.clip(buf, -1, 1) * 32767).astype('<i2')

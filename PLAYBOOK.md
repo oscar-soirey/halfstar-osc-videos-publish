@@ -14,7 +14,29 @@ en testant des formats et en apprenant de leurs résultats (bandit : `tools/lear
 - **Aucun titre ni artiste francophone** (albums, morceaux) : uniquement des titres internationaux / anglais.
 - Textes à l'écran et légendes en **anglais**.
 - Pas de pochettes d'albums dessinées ou importées ; les captures de l'app (`assets/screens/`) sont autorisées.
-- Ne jamais présenter une note comme « note de la communauté » si elle repose sur moins de 10 votes.
+- **Catalogue Halfstar (MCP Halfstar)** : il sert uniquement à **préciser** les albums choisis, pas à les sélectionner
+  (pas encore assez d'œuvres notées). Pour chaque album : `find_works` (query titre ou artiste, `min_votes: 0`) puis `get_work`.
+  S'il existe et a au moins 1 vote : ajoute `"halfstar": {"average", "votes", "url"}` à l'album dans la spec (affiché dans la vidéo
+  longue après le minuteur : « Halfstar users: 4.5 / 5 · 2 ratings ») et `"halfstar_best_track"` = son morceau le mieux noté
+  (avec des votes), qui servira d'extrait. Toujours afficher le nombre de notes ; jamais « la communauté pense que… ».
+  Sans vote : rien n'est affiché.
+
+## Musique (règle d'Oscar : le code ne génère jamais de musique)
+
+- **Vidéo qui présente un ou plusieurs albums** (rate_this, quick, versus, top3, vidéo longue) : la musique de fond est
+  **un extrait de l'album présenté** (preview Deezer de 30 s). Après avoir écrit la spec :
+  `python3 tools/fetch_music.py specs/<spec>.json` → ajoute `audio`, `track`, `deezer_album_id` à chaque album
+  (cache dans `music/`, ignoré par git). Les générateurs placent l'extrait sous le passage de l'album (vidéo longue : chaque album
+  a son extrait, l'ouverture reprend le 1er, la fin le dernier ; « Now playing: <morceau> » est affiché en bas à gauche).
+  - Si `fetch_music.py` échoue (code 2 : domaine bloqué, album introuvable) : remplace l'album introuvable par un autre ;
+    si c'est le réseau qui bloque, vidéo courte publiée avec les effets sonores seuls (note-le dans LEARNINGS.md),
+    **vidéo longue laissée en brouillon** dans Buffer et signalée dans le compte rendu.
+- **Vidéo sans album** (`app_demo`, annonces) : musique générique fournie par Oscar dans `assets/music/`
+  (`confident-celebration`, `launchpad`, `bright-launch`, `euphoric-groove`, `main-groove`), champ `"music"` de la spec ;
+  fais tourner les pistes (et note laquelle dans `wildcard` si c'est la variable testée).
+- Les petits effets sonores (pings, tic-tac du minuteur) restent, plus bas quand il y a de la musique.
+- Droits : les extraits d'albums peuvent être repérés par Content ID (YouTube) ou coupés (Instagram/TikTok).
+  Note dans LEARNINGS.md toute revendication, vidéo bloquée ou son coupé vus dans Buffer ou les stats.
 - Ne rien affirmer d'invérifiable sur Halfstar (pas de « no ads », pas de chiffres d'utilisateurs).
 
 ## Identifiants
@@ -60,7 +82,7 @@ en testant des formats et en apprenant de leurs résultats (bandit : `tools/lear
    écran de l'app montré, etc.). Note-la dans le champ `wildcard` du post. Si une wildcard gagne nettement
    sur plusieurs posts, propose dans LEARNINGS.md de l'ajouter comme nouveau bras (nouvelle dimension ou valeur
    dans `DIMS` de `tools/learn.py`, ou nouveau template dans `tools/make_video.py`), puis fais-le.
-5. **Contenu** : un album (ou 2 pour `versus`, 3 pour `top3`) du `genre` choisi, connu et **non francophone**,
+5. **Contenu** (puis catalogue Halfstar et `fetch_music.py`, voir plus haut) : un album (ou 2 pour `versus`, 3 pour `top3`) du `genre` choisi, connu et **non francophone**,
    jamais déjà utilisé (vérifie `state/posts.json`). Artiste et année exacts. Accroche de 2 à 3 lignes courtes,
    lisible en moins de 2 s. Les données Halfstar (MCP Halfstar : `get_ranking`, `get_daily_discovery`)
    peuvent inspirer, si elles respectent les règles.
@@ -101,7 +123,7 @@ en testant des formats et en apprenant de leurs résultats (bandit : `tools/lear
 3. **Contenu** : albums célèbres, **non francophones**, titre / artiste / année exacts (en cas de doute sur une année, prends un autre album),
    aucun album déjà utilisé dans une vidéo longue précédente. Ordre : alterne époques et styles pour garder du rythme.
    Une seule wildcard par vidéo longue (durée du minuteur 6/8/10 s, titre en question vs affirmation, ordre chronologique, etc.).
-4. **Vidéo** : `specs/L00N-slug.json` (format ci-dessous), `python3 tools/make_long.py specs/L00N-slug.json videos/L00N-slug.mp4`
+4. **Vidéo** : `specs/L00N-slug.json` (format ci-dessous), données Halfstar et extraits (`fetch_music.py`), puis `python3 tools/make_long.py specs/L00N-slug.json videos/L00N-slug.mp4`
    (≈ 3 min de rendu pour 10 albums). Vérifie `ffprobe` (1920x1080, piste audio) et des images clés
    (`--frame 3`, un album au milieu, le récapitulatif, la fin) : titres qui débordent, chevauchements dans le récapitulatif.
    `python3 tools/make_long.py spec.json x --chapters` donne les chapitres à coller dans la description.
@@ -126,7 +148,7 @@ Exemples : `specs/examples/`. La dernière ligne de `hook` est mise en couleur d
 
 Vidéo longue (`tools/make_long.py`, `"kind": "long"`, `"template": "rate_along"`) :
 `title_lines[2]` (la 2e ligne en couleur d'accent), `theme` (étiquette en majuscules), `timer` (secondes par album, 8 par défaut),
-`items[10-15]{title,artist,year}`. Structure : titre (6 s), règles (6,5 s), un écran par album avec minuteur,
+`items[10-15]{title,artist,year, audio?, track?, halfstar?{average,votes,url}, halfstar_best_track?}`. Structure : titre (6 s), règles (6,5 s), un écran par album avec minuteur,
 « Halfway there » au milieu, récapitulatif, écran de fin. Exemple : `specs/L001-rate-10-hiphop-classics.json`.
 
 ## Récompense (`tools/learn.py`)
