@@ -19,7 +19,10 @@ ACCENT = (255, 196, 61)            # or uni (pas de dégradé)
 DARK = (14, 14, 18)
 INK, BG, GREY, LIGHT = (245, 245, 247), (11, 11, 15), (150, 150, 163), (46, 46, 56)
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
-FONT = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'
+# polices du site sur Windows : titres en Palatino Linotype gras, texte en Segoe UI.
+# Équivalents libres et publiables : TeX Gyre Pagella Bold (clone de Palatino) et Selawik (équivalent de Segoe UI par Microsoft).
+FONTS = {'title': os.path.join(ASSETS, 'fonts', 'title-pagella-bold.otf'),
+         'body': os.path.join(ASSETS, 'fonts', 'body-selawik-bold.ttf')}
 DUR = 15.0
 SCENES = [(0.0, 2.6), (2.6, 6.0), (6.0, 10.0), (10.0, 12.4), (12.4, DUR)]
 FUNCS = []
@@ -70,19 +73,19 @@ BACKDROP = None
 
 # ---------- texte ----------
 @lru_cache(maxsize=None)
-def font(size):
-    return ImageFont.truetype(FONT, size)
+def font(size, kind='body'):
+    return ImageFont.truetype(FONTS[kind], size)
 
 
-def text_w(txt, size):
-    l, t, r, b = font(size).getbbox(txt)
+def text_w(txt, size, kind='body'):
+    l, t, r, b = font(size, kind).getbbox(txt)
     return r - l
 
 
-def draw_text(img, txt, cx, cy, size, fill=INK, grad=False, alpha=1.0, scale=1.0):
+def draw_text(img, txt, cx, cy, size, fill=INK, grad=False, alpha=1.0, scale=1.0, kind='body'):
     if alpha <= .01 or scale <= .01:
         return
-    f = font(size)
+    f = font(size, kind)
     l, t, r, b = f.getbbox(txt)
     w, h = r - l + 8, b - t + 8
     m = Image.new('L', (w, h), 0)
@@ -96,8 +99,8 @@ def draw_text(img, txt, cx, cy, size, fill=INK, grad=False, alpha=1.0, scale=1.0
     img.paste(src, (int(cx - w / 2), int(cy - h / 2)), m)
 
 
-def fit_size(txt, size, maxw):
-    while size > 40 and text_w(txt, size) > maxw:
+def fit_size(txt, size, maxw, kind='body'):
+    while size > 40 and text_w(txt, size, kind) > maxw:
         size -= 4
     return size
 
@@ -285,6 +288,41 @@ def paste_asset(img, im, cx, cy, height, alpha=1.0, scale=1.0):
     img.paste(r, (int(cx - w / 2), int(cy - h / 2)), r)
 
 
+# ---------- pochettes (Deezer, via tools/fetch_music.py) ----------
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+
+
+@lru_cache(maxsize=64)
+def cover_img(rel, size, radius):
+    p = rel if os.path.isabs(rel) else os.path.join(ROOT, rel)
+    if not rel or not os.path.exists(p):
+        return None
+    im = Image.open(p).convert('RGB').resize((size, size), Image.LANCZOS)
+    out = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    out.paste(im, (0, 0), rr_mask(size, size, radius))
+    return out
+
+
+def paste_cover(img, rel, cx, cy, size, alpha=1.0, scale=1.0, radius=None):
+    """Colle la pochette (coins arrondis, ombre douce). Renvoie False si elle manque."""
+    if not rel or alpha <= .01:
+        return bool(rel)
+    s_ = max(8, int(size * scale))
+    im = cover_img(rel, s_, radius if radius is not None else max(6, s_ // 22))
+    if im is None:
+        return False
+    sh = shadow_img(s_, s_, max(6, s_ // 22))
+    img.paste(Image.new('RGB', sh.size, (0, 0, 0)), (int(cx - s_ / 2 - 90), int(cy - s_ / 2 - 90)), sh.point(lambda v: int(v * 2.2 * alpha)))
+    if alpha < 1:
+        im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * alpha)))
+    img.paste(im, (int(cx - s_ / 2), int(cy - s_ / 2)), im)
+    return True
+
+
+def has_cover(rel):
+    return bool(rel) and os.path.exists(rel if os.path.isabs(rel) else os.path.join(ROOT, rel))
+
+
 # ---------- scènes (fond sombre, aplats, étoiles dorées) ----------
 def scene1(img, t, sp):
     lines = sp['hook']
@@ -293,7 +331,7 @@ def scene1(img, t, sp):
         a = 1.0 if i == 0 else prog(t, .12 * i, .12 * i + .22)
         sc = .9 + .1 * back_out(prog(t, .12 * i, .12 * i + .35))
         g = (i == len(lines[:3]) - 1)
-        draw_text(img, line, W / 2, ys[i] + (1 - a) * 30, fit_size(line, 128, 940), grad=g, alpha=a, scale=sc)
+        draw_text(img, line, W / 2, ys[i] + (1 - a) * 30, fit_size(line, 136, 940, 'title'), grad=g, alpha=a, scale=sc, kind='title')
     for k in range(5):
         tk = 1.0 + .22 * k
         pop = 1 + .28 * math.sin(math.pi * prog(t, tk, tk + .3))
@@ -301,12 +339,14 @@ def scene1(img, t, sp):
 
 
 def scene2(img, t, sp):
+    if has_cover(sp.get('cover')):
+        return scene2_cover(img, t, sp)
     a = prog(t, 0, .3)
     pill(img, W / 2, 640 + (1 - ease_out(a)) * 40, 600, 100, sp['label'], 40, alpha=a, scale=.9 + .1 * back_out(prog(t, 0, .4)))
     title = sp['title']
-    size = fit_size(title, 150, 940)
+    size = fit_size(title, 156, 940, 'title')
     p = ease_out(prog(t, .1, .6))
-    draw_text(img, title, W / 2, 900 + (1 - p) * 80, size, alpha=p)
+    draw_text(img, title, W / 2, 900 + (1 - p) * 80, size, alpha=p, kind='title')
     sub = f"{sp['artist']}  \u00b7  {sp['year']}"
     p2 = ease_out(prog(t, .45, .9))
     draw_text(img, sub, W / 2, 1060 + (1 - p2) * 40, fit_size(sub, 64, 940), fill=GREY, alpha=p2)
@@ -315,13 +355,29 @@ def scene2(img, t, sp):
         star(img, W / 2 + (k - 2) * 150, 1280, 60, 0.0, ACCENT, alpha=p3)
 
 
+def scene2_cover(img, t, sp):
+    a = prog(t, 0, .3)
+    pill(img, W / 2, 400 + (1 - ease_out(a)) * 40, 600, 100, sp['label'], 40, alpha=a, scale=.9 + .1 * back_out(prog(t, 0, .4)))
+    pc = ease_out(prog(t, .05, .55))
+    paste_cover(img, sp['cover'], W / 2, 830 + (1 - pc) * 60, 620, alpha=pc, scale=.94 + .06 * back_out(prog(t, .05, .6)))
+    title = sp['title']
+    p = ease_out(prog(t, .3, .8))
+    draw_text(img, title, W / 2, 1250 + (1 - p) * 60, fit_size(title, 120, 960, 'title'), alpha=p, kind='title')
+    sub = f"{sp['artist']}  \u00b7  {sp['year']}"
+    p2 = ease_out(prog(t, .55, 1.0))
+    draw_text(img, sub, W / 2, 1370 + (1 - p2) * 40, fit_size(sub, 58, 940), fill=GREY, alpha=p2)
+    p3 = prog(t, 1.0, 1.5)
+    for k in range(5):
+        star(img, W / 2 + (k - 2) * 150, 1540, 58, 0.0, ACCENT, alpha=p3)
+
+
 def scene3(img, t, sp):
     q = prog(t, .4, 2.4)
     val = math.floor(q * 9 + 1e-6) / 2 + (0.5 if q > 0 else 0)
     val = min(val, 4.5)
     p_in = ease_out(prog(t, 0, .4))
-    draw_text(img, 'Half stars count.', W / 2, 700 + (1 - p_in) * 40, 84, alpha=p_in)
-    draw_text(img, f'{val:.1f}', W / 2, 930, 300, grad=True, alpha=p_in)
+    draw_text(img, 'Half stars count.', W / 2, 700 + (1 - p_in) * 40, 92, alpha=p_in, kind='title')
+    draw_text(img, f'{val:.1f}', W / 2, 930, 300, grad=True, alpha=p_in, kind='title')
     for k in range(5):
         amt = clamp(val - k, 0, 1)
         amt = 1.0 if amt >= 1 else (.5 if amt >= .5 else 0.0)
@@ -331,7 +387,7 @@ def scene3(img, t, sp):
 
 def scene4(img, t, sp):
     p = ease_out(prog(t, 0, .45))
-    draw_text(img, sp.get('cta1', 'Your rating?'), W / 2, 740 + (1 - p) * 60, fit_size(sp.get('cta1', 'Your rating?'), 150, 940), grad=True, alpha=p)
+    draw_text(img, sp.get('cta1', 'Your rating?'), W / 2, 740 + (1 - p) * 60, fit_size(sp.get('cta1', 'Your rating?'), 156, 940, 'title'), grad=True, alpha=p, kind='title')
     p2 = ease_out(prog(t, .3, .75))
     l1, l2 = sp.get('cta2', ['Drop it in the', 'comments.'])
     draw_text(img, l1, W / 2, 950 + (1 - p2) * 40, 78, alpha=p2)
@@ -361,15 +417,22 @@ def scene5(img, t, sp):
 
 def scene_versus(img, t, sp):
     items = [(sp['a'], 'A', 760, .1), (sp['b'], 'B', 1250, 1.0)]
+    covers = all(has_cover(it.get('cover')) for it, _t, _y, _s in items)
     for it, tag, y, t0 in items:
         p = ease_out(prog(t, t0, t0 + .5))
-        draw_text(img, tag, 150, y + (1 - p) * 40, 110, grad=True, alpha=p)
-        size = fit_size(it['title'], 84, 760)
-        draw_text(img, it['title'], 620, y - 30 + (1 - p) * 40, size, alpha=p)
+        if covers:
+            paste_cover(img, it['cover'], 250, y + (1 - p) * 40, 330, alpha=p)
+            tx, tw = 740, 580
+            draw_text(img, tag, tx, y - 130 + (1 - p) * 40, 70, grad=True, alpha=p, kind='title')
+        else:
+            draw_text(img, tag, 150, y + (1 - p) * 40, 120, grad=True, alpha=p, kind='title')
+            tx, tw = 620, 760
+        size = fit_size(it['title'], 92, tw, 'title')
+        draw_text(img, it['title'], tx, y - 30 + (1 - p) * 40, size, alpha=p, kind='title')
         sub = f"{it['artist']}  \u00b7  {it['year']}"
-        draw_text(img, sub, 620, y + 60 + (1 - p) * 40, fit_size(sub, 48, 760), fill=GREY, alpha=p)
+        draw_text(img, sub, tx, y + 60 + (1 - p) * 40, fit_size(sub, 48, tw), fill=GREY, alpha=p)
     pv = prog(t, .6, 1.0)
-    draw_text(img, 'VS', W / 2, 1005, 120, fill=GREY, alpha=clamp(pv * 2), scale=back_out(pv))
+    draw_text(img, 'VS', 250 if covers else W / 2, 1005, 100 if covers else 120, fill=GREY, alpha=clamp(pv * 2), scale=back_out(pv), kind='title')
 
 
 def scene_top3(img, t, sp):
@@ -379,10 +442,14 @@ def scene_top3(img, t, sp):
         p = ease_out(prog(t, t0, t0 + .5))
         y = 640 + 300 * step
         it = items[idx]
-        draw_text(img, f'#{idx + 1}', 170, y + (1 - p) * 40, 130, grad=True, alpha=p)
-        draw_text(img, it['title'], 650, y - 34 + (1 - p) * 40, fit_size(it['title'], 76, 780), alpha=p)
+        cov = has_cover(it.get('cover'))
+        draw_text(img, f'#{idx + 1}', 120 if cov else 170, y + (1 - p) * 40, 110 if cov else 130, grad=True, alpha=p, kind='title')
+        if cov:
+            paste_cover(img, it['cover'], 340, y + (1 - p) * 40, 230, alpha=p)
+        tx, tw = (790, 500) if cov else (650, 780)
+        draw_text(img, it['title'], tx, y - 34 + (1 - p) * 40, fit_size(it['title'], 84, tw, 'title'), alpha=p, kind='title')
         sub = f"{it['artist']}  \u00b7  {it['year']}"
-        draw_text(img, sub, 650, y + 52 + (1 - p) * 40, fit_size(sub, 46, 780), fill=GREY, alpha=p)
+        draw_text(img, sub, tx, y + 52 + (1 - p) * 40, fit_size(sub, 46, tw), fill=GREY, alpha=p)
 
 
 @lru_cache(maxsize=8)
@@ -403,7 +470,7 @@ def phone_img(name, h):
 def scene_phone(img, t, sp):
     p = ease_out(prog(t, 0, .6))
     cap = sp.get('caption', 'Rate every track.')
-    draw_text(img, cap, W / 2, 360 + (1 - p) * 30, fit_size(cap, 84, 940), grad=True, alpha=p)
+    draw_text(img, cap, W / 2, 360 + (1 - p) * 30, fit_size(cap, 92, 940, 'title'), grad=True, alpha=p, kind='title')
     ph = phone_img(sp.get('screen', 'tracks'), 1240)
     sc = .94 + .06 * ease_out(prog(t, 0, 4.5))
     im = ph.resize((int(ph.width * sc), int(ph.height * sc)), Image.LANCZOS)

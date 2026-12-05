@@ -1,1 +1,4 @@
 music/
+covers/
+__pycache__/
+*.wav

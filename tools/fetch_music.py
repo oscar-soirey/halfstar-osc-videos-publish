@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Récupère l'extrait audio (preview Deezer de 30 s) de chaque album d'une spec et l'ajoute à la spec.
+"""Récupère l'extrait audio (preview Deezer de 30 s) et la pochette de chaque album d'une spec, et les ajoute à la spec.
 
 Usage : python3 tools/fetch_music.py specs/NNN-slug.json [--force]
 
@@ -8,7 +8,8 @@ Pour chaque album de la spec (champ racine title/artist, a/b de "versus", ou ite
   2. choisit un morceau : celui du champ "track" s'il existe, sinon le morceau le mieux noté
      par les utilisateurs Halfstar s'il est fourni dans "halfstar_best_track", sinon le plus écouté (rank Deezer) ;
   3. télécharge l'extrait dans music/<album deezer>-<morceau>.mp3 (cache : pas de retéléchargement) ;
-  4. écrit dans la spec : "audio", "track", "deezer_album_id".
+  4. télécharge la pochette (1000x1000) dans covers/<album deezer>.jpg (cache, ignoré par git) ;
+  5. écrit dans la spec : "audio", "track", "deezer_album_id", "cover".
 Aucune musique n'est jamais générée par le code : sans extrait, la vidéo n'a que les effets sonores.
 Les domaines api.deezer.com et *.dzcdn.net doivent être autorisés dans le réseau de la session.
 Code de sortie 2 si au moins un extrait manque.
@@ -17,6 +18,7 @@ import json, os, re, sys, urllib.parse, urllib.request, unicodedata
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 MUSIC = os.path.join(ROOT, 'music')
+COVERS = os.path.join(ROOT, 'covers')
 UA = {'User-Agent': 'halfstar-video-bot/1.0'}
 
 
@@ -56,8 +58,14 @@ def pick_track(album_id, wanted=None):
     return max(tracks, key=lambda t: t.get('rank', 0))
 
 
+def download(url, path):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r, open(path, 'wb') as f:
+        f.write(r.read())
+
+
 def fetch(item, force=False):
-    if item.get('audio') and os.path.exists(os.path.join(ROOT, item['audio'])) and not force:
+    if (item.get('audio') and os.path.exists(os.path.join(ROOT, item['audio'])) and item.get('cover')
+            and os.path.exists(os.path.join(ROOT, item['cover'])) and not force):
         return True
     alb = find_album(item['title'], item['artist'])
     if not alb:
@@ -69,9 +77,15 @@ def fetch(item, force=False):
     rel = f"music/{alb['id']}-{t['id']}.mp3"
     path = os.path.join(ROOT, rel)
     if force or not os.path.exists(path):
-        with urllib.request.urlopen(urllib.request.Request(t['preview'], headers=UA), timeout=30) as r, open(path, 'wb') as f:
-            f.write(r.read())
+        download(t['preview'], path)
     item.update({'audio': rel, 'track': t['title'], 'deezer_album_id': str(alb['id'])})
+    cov = alb.get('cover_xl') or alb.get('cover_big')
+    if cov:
+        os.makedirs(COVERS, exist_ok=True)
+        crel = f"covers/{alb['id']}.jpg"
+        if force or not os.path.exists(os.path.join(ROOT, crel)):
+            download(cov, os.path.join(ROOT, crel))
+        item['cover'] = crel
     print(f"  ok {item['title']} -> {t['title']} ({rel})")
     return True
 

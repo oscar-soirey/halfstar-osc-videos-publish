@@ -16,10 +16,12 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import re
 import make_video as mv
 import audio as au
 from make_video import (ACCENT, DARK, INK, GREY, LIGHT, clamp, prog, ease_out, back_out,
-                        draw_text, fit_size, text_w, pill, star, asset, paste_asset, rr_mask)
+                        draw_text, fit_size, text_w, pill, star, asset, paste_asset, rr_mask,
+                        paste_cover, has_cover)
 
 W, H, FPS = 1920, 1080, 30
 mv.W, mv.H = W, H
@@ -49,7 +51,8 @@ def rect(img, x0, y0, w, h, col, alpha=1.0, r=None):
     img.paste(Image.new('RGB', (w, h), col), (int(x0), int(y0)), m)
 
 
-def stars_row(img, cy, R, gap, amount=0.0, alpha=1.0, fill_t=None):
+def stars_row(img, cy, R, gap, amount=0.0, alpha=1.0, fill_t=None, cx=None):
+    cx = W / 2 if cx is None else cx
     for k in range(5):
         amt = clamp(amount - k, 0, 1)
         amt = 1.0 if amt >= 1 else (.5 if amt >= .5 else 0.0)
@@ -58,21 +61,38 @@ def stars_row(img, cy, R, gap, amount=0.0, alpha=1.0, fill_t=None):
             tk = fill_t[0] + fill_t[1] * k
             amt = 1.0 if fill_t[2] >= tk else 0.0
             sc = 1 + .25 * math.sin(math.pi * prog(fill_t[2], tk, tk + .3))
-        star(img, W / 2 + (k - 2) * gap, cy, R, amt, ACCENT, scale=sc, alpha=alpha)
+        star(img, cx + (k - 2) * gap, cy, R, amt, ACCENT, scale=sc, alpha=alpha)
+
+
+def clean_track(t):
+    """Enlève les mentions techniques des titres Deezer (« (2005 Remaster) », « (Extended Version) »...)."""
+    t = re.sub(r'\s*[\(\[][^\)\]]*(remaster|version|edit|mix|explicit)[^\)\]]*[\)\]]', '', t, flags=re.I)
+    t = re.sub(r'\s*-\s*(\d{4}\s*)?remaster(ed)?.*$', '', t, flags=re.I)
+    return t.strip()
 
 
 # ---------- segments ----------
 def seg_intro(img, t, sp):
     l1, l2 = sp['title_lines'][:2]
     p1 = ease_out(prog(t, 0, .5))
-    draw_text(img, l1, W / 2, 330 + (1 - p1) * 30, fit_size(l1, 150, 1700), alpha=p1, scale=.92 + .08 * back_out(prog(t, 0, .5)))
+    draw_text(img, l1, W / 2, 330 + (1 - p1) * 30, fit_size(l1, 160, 1700, 'title'), kind='title', alpha=p1, scale=.92 + .08 * back_out(prog(t, 0, .5)))
     p2 = ease_out(prog(t, .2, .7))
-    draw_text(img, l2, W / 2, 500 + (1 - p2) * 30, fit_size(l2, 150, 1700), grad=True, alpha=p2, scale=.92 + .08 * back_out(prog(t, .2, .7)))
-    stars_row(img, 700, 70, 170, fill_t=(.8, .2, t))
+    draw_text(img, l2, W / 2, 500 + (1 - p2) * 30, fit_size(l2, 160, 1700, 'title'), kind='title', grad=True, alpha=p2, scale=.92 + .08 * back_out(prog(t, .2, .7)))
+    covs = [it['cover'] for it in sp['items'] if has_cover(it.get('cover'))][:5]
+    if len(covs) >= 3:
+        k_ = len(covs)
+        for j, c in enumerate(covs):
+            tj = .5 + .12 * j
+            q = ease_out(prog(t, tj, tj + .45))
+            paste_cover(img, c, W / 2 + (j - (k_ - 1) / 2) * 300, 720 + (1 - q) * 50, 260, alpha=q, scale=.9 + .1 * back_out(prog(t, tj, tj + .5)))
+        ypill = 940
+    else:
+        stars_row(img, 700, 70, 170, fill_t=(.8, .2, t))
+        ypill = 880
     pb = prog(t, 1.9, 2.4)
     theme = sp.get('theme', '')
     if theme:
-        pill(img, W / 2, 880, text_w(theme, 40) + 110, 92, theme, 40, alpha=clamp(pb * 2), scale=back_out(pb))
+        pill(img, W / 2, ypill, text_w(theme, 40) + 110, 92, theme, 40, alpha=clamp(pb * 2), scale=back_out(pb))
 
 
 def seg_how(img, t, sp):
@@ -88,7 +108,7 @@ def seg_how(img, t, sp):
         t0 = .4 + .7 * i
         q = ease_out(prog(t, t0, t0 + .45))
         y = 400 + 150 * i
-        draw_text(img, str(i + 1), x0 + 25, y + (1 - q) * 30, 96, grad=True, alpha=q)
+        draw_text(img, str(i + 1), x0 + 25, y + (1 - q) * 30, 100, grad=True, alpha=q, kind='title')
         tw = text_w(txt, 62)
         draw_text(img, txt, x0 + 100 + tw / 2, y + (1 - q) * 30, 62, alpha=q)
 
@@ -98,63 +118,74 @@ def seg_item(img, t, sp, i):
     n = len(sp['items'])
     T = float(sp.get('timer', 8))
     p = ease_out(prog(t, 0, .45))
+    cov = has_cover(it.get('cover'))
+    cx, colw = (1330, 880) if cov else (W / 2, 1720)
+    if cov:
+        pc = ease_out(prog(t, 0, .5))
+        paste_cover(img, it['cover'], 520, 500 + (1 - pc) * 40, 660, alpha=pc, scale=.95 + .05 * back_out(prog(t, 0, .55)))
     lab = f'ALBUM {i + 1} OF {n}'
-    pill(img, W / 2, 190, text_w(lab, 36) + 100, 84, lab, 36, alpha=p, scale=.9 + .1 * back_out(prog(t, 0, .4)))
+    pill(img, cx, 190, text_w(lab, 36) + 100, 84, lab, 36, alpha=p, scale=.9 + .1 * back_out(prog(t, 0, .4)))
     title = it['title']
     pt = ease_out(prog(t, .1, .6))
-    draw_text(img, title, W / 2, 380 + (1 - pt) * 50, fit_size(title, 124, 1720), alpha=pt)
-    sub = f"{it['artist']}  ·  {it['year']}"
+    draw_text(img, title, cx, 380 + (1 - pt) * 50, fit_size(title, 124, colw, 'title'), alpha=pt, kind='title')
+    sub = f"{it['artist']}  \u00b7  {it['year']}"
     ps = ease_out(prog(t, .35, .8))
-    draw_text(img, sub, W / 2, 510 + (1 - ps) * 30, fit_size(sub, 64, 1600), fill=GREY, alpha=ps)
+    draw_text(img, sub, cx, 510 + (1 - ps) * 30, fit_size(sub, 60, colw), fill=GREY, alpha=ps)
     t0 = 1.2
     pst = prog(t, .7, 1.1)
     hs = it.get('halfstar') or {}
     reveal = hs.get('votes') and t >= t0 + T
-    stars_row(img, 690, 66, 165, amount=float(hs['average']) if reveal else 0.0, alpha=pst)
+    stars_row(img, 690, 60 if cov else 66, 150 if cov else 165, amount=float(hs['average']) if reveal else 0.0, alpha=pst, cx=cx)
     if it.get('track'):
-        tr = f"Now playing: {it['track']}"
-        s_ = fit_size(tr, 30, 560)
-        draw_text(img, tr, 60 + text_w(tr, s_) / 2, 1030, s_, fill=GREY, alpha=p)
+        tr = f"Now playing from this album: {clean_track(it['track'])}"
+        s_ = fit_size(tr, 30, 640)
+        draw_text(img, tr, 60 + text_w(tr, s_) / 2, 1040, s_, fill=GREY, alpha=p)
+    url = 'halfstar-app.com'
+    draw_text(img, url, W - 60 - text_w(url, 34) / 2, 1040, 34, alpha=p)
+    bw = 640 if cov else 800
     # minuteur
     left = T - (t - t0)
     if t >= t0 - .3:
         a = prog(t, t0 - .3, t0)
         if left > 0:
             sec = int(math.ceil(left - 1e-6))
-            draw_text(img, 'Your rating?', W / 2 - 90, 870, 64, alpha=a)
+            draw_text(img, 'Your rating?', cx - 90, 870, 64, alpha=a)
             pulse = 1 + .12 * (1 - prog((t - t0) % 1.0, 0, .25))
-            draw_text(img, str(sec), W / 2 + 230, 866, 96, grad=True, alpha=a, scale=pulse)
+            draw_text(img, str(sec), cx + 230, 866, 100, grad=True, alpha=a, scale=pulse, kind='title')
             frac = clamp(left / T)
-            rect(img, W / 2 - 400, 950, 800, 14, LIGHT, alpha=a)
-            rect(img, W / 2 - 400, 950, max(14, 800 * frac), 14, ACCENT, alpha=a)
+            rect(img, cx - bw / 2, 950, bw, 14, LIGHT, alpha=a)
+            rect(img, cx - bw / 2, 950, max(14, bw * frac), 14, ACCENT, alpha=a)
         else:
             q = ease_out(prog(t, t0 + T, t0 + T + .35))
             hs = it.get('halfstar') or {}
             if hs.get('votes'):
                 n_ = int(hs['votes'])
                 txt = f"Halfstar users: {float(hs['average']):.1f} / 5  \u00b7  {n_} rating{'s' if n_ > 1 else ''}"
-                draw_text(img, txt, W / 2, 880, fit_size(txt, 56, 1500), alpha=q)
+                draw_text(img, txt, cx, 880, fit_size(txt, 56, colw), alpha=q)
             else:
-                draw_text(img, 'Locked in. Remember your score.', W / 2, 880, 60, fill=GREY, alpha=q)
+                msg = 'Locked in. Rate it for real on halfstar-app.com'
+                draw_text(img, msg, cx, 880, fit_size(msg, 52, colw), fill=GREY, alpha=q)
     # progression en bas
     for k in range(n):
-        x = W / 2 + (k - (n - 1) / 2) * 44
+        x = cx + (k - (n - 1) / 2) * 44
         col = ACCENT if k <= i else LIGHT
-        rect(img, x - 9, 1030, 18, 18, col, alpha=p)
+        rect(img, x - 9, 995, 18, 18, col, alpha=p)
 
 
 def seg_half(img, t, sp):
     p = ease_out(prog(t, 0, .45))
-    draw_text(img, 'Halfway there.', W / 2, 450 + (1 - p) * 40, 140, grad=True, alpha=p)
+    draw_text(img, 'Halfway there.', W / 2, 450 + (1 - p) * 40, 150, grad=True, alpha=p, kind='title')
     q = ease_out(prog(t, .5, 1.0))
     draw_text(img, 'How many 5-star albums so far?', W / 2, 640 + (1 - q) * 30, 70, alpha=q)
     r = ease_out(prog(t, 1.0, 1.5))
     draw_text(img, 'Write your scores in the comments.', W / 2, 750 + (1 - r) * 30, 56, fill=GREY, alpha=r)
+    u = ease_out(prog(t, 1.6, 2.1))
+    pill(img, W / 2, 900 + (1 - u) * 20, 900, 100, 'Keep them all on halfstar-app.com', 44, alpha=u)
 
 
 def seg_recap(img, t, sp):
     p = ease_out(prog(t, 0, .45))
-    draw_text(img, 'Which one gets your 5 stars?', W / 2, 150 + (1 - p) * 30, 84, grad=True, alpha=p)
+    draw_text(img, 'Which one gets your 5 stars?', W / 2, 150 + (1 - p) * 30, 90, grad=True, alpha=p, kind='title')
     items = sp['items']
     n = len(items)
     half = (n + 1) // 2
@@ -164,12 +195,18 @@ def seg_recap(img, t, sp):
         y = 320 + row * (620 / max(1, half - 1) if half > 1 else 0)
         q = ease_out(prog(t, .5 + .18 * k, .9 + .18 * k))
         num = f'{k + 1}'
-        draw_text(img, num, x0 + 40, y + (1 - q) * 20, 64, grad=True, alpha=q)
+        draw_text(img, num, x0 + 30, y + (1 - q) * 20, 64, grad=True, alpha=q, kind='title')
+        tx = x0 + 100
+        if has_cover(it.get('cover')):
+            paste_cover(img, it['cover'], x0 + 148, y + 8 + (1 - q) * 20, 100, alpha=q)
+            tx = x0 + 220
         txt = f"{it['title']}"
-        s = fit_size(txt, 52, 680)
-        draw_text(img, txt, x0 + 110 + text_w(txt, s) / 2, y - 18 + (1 - q) * 20, s, alpha=q)
+        s = fit_size(txt, 52, x0 + 790 - tx, 'title')
+        draw_text(img, txt, tx + text_w(txt, s, 'title') / 2, y - 18 + (1 - q) * 20, s, alpha=q, kind='title')
         sub = it['artist']
-        draw_text(img, sub, x0 + 110 + text_w(sub, 36) / 2, y + 34 + (1 - q) * 20, 36, fill=GREY, alpha=q)
+        draw_text(img, sub, tx + text_w(sub, 34) / 2, y + 32 + (1 - q) * 20, 34, fill=GREY, alpha=q)
+    f_ = prog(t, .8 + .18 * n, 1.2 + .18 * n)
+    draw_text(img, f'Rate all {n} on halfstar-app.com, it\u2019s free.', W / 2, 1035, 40, fill=ACCENT, alpha=f_)
 
 
 def seg_outro(img, t, sp):

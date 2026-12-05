@@ -8,12 +8,20 @@ en testant des formats et en apprenant de leurs résultats (bandit : `tools/lear
 
 ## Règles de marque (demandées par Oscar, non négociables)
 
+- **Polices du site (rendu Windows)** : titres en Palatino Linotype gras → `assets/fonts/title-pagella-bold.otf`
+  (TeX Gyre Pagella, clone libre) ; texte en Segoe UI → `assets/fonts/body-selawik-bold.ttf` (Selawik, équivalent libre
+  publié par Microsoft). Dans le code : `draw_text(..., kind='title')` pour les titres, `kind='body'` (défaut) pour le reste.
+- **Pochettes d'albums** : récupérées sur Deezer par `tools/fetch_music.py` (champ `cover`, cache `covers/` ignoré par git)
+  et affichées dans tous les formats qui présentent un album (grande pochette dans rate_this/quick, vignettes dans versus/top3,
+  pochette à gauche + rangée de pochettes sur l'écran titre + vignettes du récapitulatif dans la vidéo longue).
+- Vidéo longue : rappeler halfstar-app.com (en bas à droite pendant les albums, après chaque minuteur, à mi-parcours,
+  au récapitulatif et à la fin).
 - Fond sombre, couleurs en aplat. **Pas de dégradé rose/jaune dans l'interface** ; le seul dégradé autorisé
   est celui du logo officiel et de l'étoile officielle (`assets/logo.png`, `assets/star.png`).
 - **Toujours les logos officiels**, jamais d'étoile ou de logo redessiné.
 - **Aucun titre ni artiste francophone** (albums, morceaux) : uniquement des titres internationaux / anglais.
 - Textes à l'écran et légendes en **anglais**.
-- Pas de pochettes d'albums dessinées ou importées ; les captures de l'app (`assets/screens/`) sont autorisées.
+- Pas de pochette redessinée : uniquement les vraies pochettes (Deezer). Les captures de l'app (`assets/screens/`) sont autorisées.
 - **Catalogue Halfstar (MCP Halfstar)** : il sert uniquement à **préciser** les albums choisis, pas à les sélectionner
   (pas encore assez d'œuvres notées). Pour chaque album : `find_works` (query titre ou artiste, `min_votes: 0`) puis `get_work`.
   S'il existe et a au moins 1 vote : ajoute `"halfstar": {"average", "votes", "url"}` à l'album dans la spec (affiché dans la vidéo
@@ -25,7 +33,7 @@ en testant des formats et en apprenant de leurs résultats (bandit : `tools/lear
 
 - **Vidéo qui présente un ou plusieurs albums** (rate_this, quick, versus, top3, vidéo longue) : la musique de fond est
   **un extrait de l'album présenté** (preview Deezer de 30 s). Après avoir écrit la spec :
-  `python3 tools/fetch_music.py specs/<spec>.json` → ajoute `audio`, `track`, `deezer_album_id` à chaque album
+  `python3 tools/fetch_music.py specs/<spec>.json` → ajoute `audio`, `track`, `deezer_album_id`, `cover` à chaque album
   (cache dans `music/`, ignoré par git). Les générateurs placent l'extrait sous le passage de l'album (vidéo longue : chaque album
   a son extrait, l'ouverture reprend le 1er, la fin le dernier ; « Now playing: <morceau> » est affiché en bas à gauche).
   - Si `fetch_music.py` échoue (code 2 : domaine bloqué, album introuvable) : remplace l'album introuvable par un autre ;
@@ -61,6 +69,8 @@ en testant des formats et en apprenant de leurs résultats (bandit : `tools/lear
   avec `list_posts` (statut `scheduled`) avant de programmer.
 
 ## Procédure d'un cycle
+
+La tâche planifiée tourne à 8h (heure de Paris) le mardi et le vendredi.
 
 1. **Dépôt** : `add_repo` (accès push) sur `oscar-soirey/halfstar-osc-videos-publish`, clone, `cd`.
    `pip install pillow numpy --break-system-packages` si besoin ; ffmpeg doit être présent.
