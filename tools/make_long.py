@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import re
 import make_video as mv
 import audio as au
+import shaders
 from make_video import (ACCENT, DARK, INK, GREY, LIGHT, clamp, prog, ease_out, back_out,
                         draw_text, fit_size, text_w, pill, star, asset, paste_asset, rr_mask,
                         paste_cover, has_cover)
@@ -243,9 +244,9 @@ def build_timeline(sp):
 TL, DUR = [], 0.0
 
 
-def render_seg(k, tl, sp):
+def render_seg(k, tl, sp, base=None):
     a, b, f, arg = TL[k]
-    img = BACKDROP.copy()
+    img = (base if base is not None else BACKDROP).copy()
     if arg is None:
         f(img, tl, sp)
     else:
@@ -266,10 +267,11 @@ def frame(t, sp):
     k = max(i for i, s in enumerate(TL) if t >= s[0]) if t < DUR else len(TL) - 1
     a0 = TL[k][0]
     tl = t - a0
-    cur = render_seg(k, tl, sp)
+    base = shaders.render(mv.STYLE, t, W, H) if mv.STYLE != 'mesh' else BACKDROP
+    cur = render_seg(k, tl, sp, base)
     if k > 0 and tl < XF:
         pa, pb_ = TL[k - 1][0], TL[k - 1][1]
-        prev = render_seg(k - 1, pb_ - pa + tl, sp)
+        prev = render_seg(k - 1, pb_ - pa + tl, sp, base)
         cur = Image.blend(prev, cur, ease_out(tl / XF))
     wordmark(cur, t)
     return cur
@@ -324,6 +326,7 @@ def build_audio(path, sp):
 def main():
     global BACKDROP, TL, DUR
     sp = json.load(open(sys.argv[1], encoding='utf-8'))
+    mv.set_look(sp)
     TL, DUR = build_timeline(sp)
     BACKDROP = make_backdrop()
     mv.BACKDROP = BACKDROP

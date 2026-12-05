@@ -28,7 +28,9 @@
    "arms": {
     "template": "rate_this",
     "genre": "hip-hop",
-    "slot": "19:00"
+    "slot": "19:00",
+    "style": "mesh",
+    "pace": "normal"
    },
    "why": "lancement, choisi à la main (aucune donnée)",
    "wildcard": "aucune (référence)",
@@ -64,7 +66,10 @@
    "arms": {
     "theme": "genre",
     "count": "10",
-    "slot": "Sun 18:00"
+    "slot": "Sun 18:00",
+    "style": "mesh",
+    "font": "site",
+    "timer": "8"
    },
    "why": "lancement du format long, choisi à la main (cohérent avec le Short 001 hip-hop)",
    "wildcard": "aucune (référence)",

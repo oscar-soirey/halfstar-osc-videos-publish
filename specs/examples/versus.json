@@ -19,5 +19,8 @@
  "cta2": [
   "Tell me in the",
   "comments."
- ]
+ ],
+ "style": "orb",
+ "font": "site",
+ "pace": "normal"
 }

@@ -26,5 +26,8 @@
  "cta2": [
   "Rate yours",
   "on Halfstar."
- ]
+ ],
+ "style": "orb",
+ "font": "site",
+ "pace": "normal"
 }

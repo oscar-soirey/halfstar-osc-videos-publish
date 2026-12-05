@@ -29,6 +29,26 @@ en testant des formats et en apprenant de leurs résultats (bandit : `tools/lear
   (avec des votes), qui servira d'extrait. Toujours afficher le nombre de notes ; jamais « la communauté pense que… ».
   Sans vote : rien n'est affiché.
 
+## Design : identité Halfstar, mise en scène inspirée des bilans musicaux annuels (sans élément de marque d'un tiers)
+
+Identité Halfstar (site/app) : fond encre #0c0c11, cartes #15151d, accent violet #a855f7, dégradé signature
+ambre #fbbf24 → corail #fb7a55 → rose #ec4899 → violet #a855f7 **en touches lumineuses** (jamais en aplat plein écran),
+titres en serif. Le noir domine, le dégradé fait la lumière.
+Tous les éléments visuels sont des **bras du bandit** : l'apprentissage choisit, mesure et garde ce qui marche.
+- `style` (fond animé, `tools/shaders.py`, calculé image par image : bruit fractal, déformation, bloom, grain) :
+  `mesh` (encre + lueurs violettes discrètes, référence), `orb` (grand orbe au dégradé Halfstar, comme le blind test),
+  `silk` (soie liquide satinée aux reflets du dégradé), `bars` (barres en escalier au dégradé Halfstar),
+  `halo` (grande étoile Halfstar floue et lumineuse qui tourne).
+  Sur les fonds colorés, le texte reçoit une ombre portée et les étoiles vides deviennent blanches translucides.
+  `python3 tools/shaders.py` (ou `--long`) génère un aperçu de chaque style dans /tmp et mesure le temps de calcul.
+- `font` : `site` (Palatino/Segoe, rendu Windows du site, équivalents libres) ou `grotesk` (Inter Display ExtraBold, style affiche).
+- `pace` (vidéos courtes) : `normal` ou `fast` (toute la vidéo accélérée de 20 %).
+- `timer` (vidéo longue) : 6, 8 ou 10 s par album.
+Ces valeurs vont **telles quelles dans la spec** (`"style"`, `"font"`, `"pace"`, `"timer"`) et dans `arms` du post.
+Pour ajouter un nouveau style : une fonction dans `tools/shaders.py` (+ entrée dans `SHADERS` et la luminosité),
+puis le nom dans `DIMS['style']` et `DIMS_LONG['style']` de `tools/learn.py` ; teste-le d'abord en wildcard.
+Garde le fond assez sombre pour que le texte blanc reste lisible (vérifie toujours des images clés).
+
 ## Musique (règle d'Oscar : le code ne génère jamais de musique)
 
 - **Vidéo qui présente un ou plusieurs albums** (rate_this, quick, versus, top3, vidéo longue) : la musique de fond est
@@ -86,7 +106,8 @@ La tâche planifiée tourne à 8h (heure de Paris) le mardi et le vendredi.
        "tiktok": {"views":…, "likes":…, "comments":…, "shares":…, "saves":<favorites>, "avg_watch_s":…, "new_followers":…},
        "youtube": {"views":…, "likes":…, "comments":…, "shares":…, "saves":0, "avg_watch_s":<average_view_duration>, "new_followers":<subscribers_gained>}}`
      et lance `python3 tools/learn.py metrics <id> fichier.json`. Garde aussi les ids plateforme dans le post.
-3. **Choisir** : `python3 tools/learn.py choose` → `template`, `genre`, `slot` (+ raison). Respecte ce choix.
+3. **Choisir** : `python3 tools/learn.py choose` → `template`, `genre`, `slot`, `style`, `font`, `pace` (+ raison). Respecte ce choix
+   et recopie `style`, `font`, `pace` dans la spec.
 4. **Tester une chose nouvelle (« wildcard »)** à chaque cycle, en plus du bandit : une seule variation
    à la fois (style d'accroche, question vs affirmation, longueur de légende, nombre de hashtags, appel à commenter,
    écran de l'app montré, etc.). Note-la dans le champ `wildcard` du post. Si une wildcard gagne nettement
@@ -114,7 +135,7 @@ La tâche planifiée tourne à 8h (heure de Paris) le mardi et le vendredi.
      `https://halfstar-app.com` en clair (les liens sont cliquables dans la description YouTube).
    - Vérifie que le statut renvoyé est `scheduled` (sinon refais un `edit_post` avec `saveToDraft: false`).
 9. **Mémoriser** : `python3 tools/learn.py add post.json` avec
-   `{"id", "date", "arms": {"template","genre","slot"}, "why", "wildcard", "spec", "video_url", "duration_s",
+   `{"id", "date", "arms": {"template","genre","slot","style","font","pace"}, "why", "wildcard", "spec", "video_url", "duration_s",
      "hook", "captions": {"instagram","tiktok","youtube"}, "buffer_ids": {"instagram","tiktok","youtube"}}`.
 10. **Journal** : ajoute une entrée datée en haut de `LEARNINGS.md` (mesures du cycle, récompenses,
     `python3 tools/learn.py summary`, hypothèses, choix et wildcard du jour). Commit + push.
@@ -124,7 +145,8 @@ La tâche planifiée tourne à 8h (heure de Paris) le mardi et le vendredi.
 
 1. **Mesurer** les vidéos longues (`"kind": "long"`) sans `reward` publiées depuis au moins **72 h** : mêmes champs YouTube que
    ci-dessus, fichier `{"youtube": {...}}`, puis `python3 tools/learn.py metrics L00N fichier.json`.
-2. **Choisir** : `python3 tools/learn.py choose --long` → `theme`, `count`, `slot`. Respecte ce choix.
+2. **Choisir** : `python3 tools/learn.py choose --long` → `theme`, `count`, `slot`, `style`, `font`, `timer`. Respecte ce choix
+   (recopie `style`, `font`, `timer` dans la spec). Le rendu prend 6 à 10 min avec un fond animé : lance-le en arrière-plan et attends-le.
    - `genre` : « Rate these N <genre> classics » (genre différent de la dernière vidéo longue) ;
    - `decade` : « Rate these N albums from the 90s » (ou 70s, 80s, 2000s, 2010s) ;
    - `anniversary` : albums qui ont 10, 20, 30 ou 40 ans l'année en cours (année de sortie exacte, vérifiée) ;
@@ -132,7 +154,7 @@ La tâche planifiée tourne à 8h (heure de Paris) le mardi et le vendredi.
    `count` = nombre d'albums (10 ou 15) ; le titre à l'écran et sur YouTube doit annoncer ce nombre.
 3. **Contenu** : albums célèbres, **non francophones**, titre / artiste / année exacts (en cas de doute sur une année, prends un autre album),
    aucun album déjà utilisé dans une vidéo longue précédente. Ordre : alterne époques et styles pour garder du rythme.
-   Une seule wildcard par vidéo longue (durée du minuteur 6/8/10 s, titre en question vs affirmation, ordre chronologique, etc.).
+   Une seule wildcard par vidéo longue (titre en question vs affirmation, ordre chronologique, nouveau style de fond, etc.).
 4. **Vidéo** : `specs/L00N-slug.json` (format ci-dessous), données Halfstar et extraits (`fetch_music.py`), puis `python3 tools/make_long.py specs/L00N-slug.json videos/L00N-slug.mp4`
    (≈ 3 min de rendu pour 10 albums). Vérifie `ffprobe` (1920x1080, piste audio) et des images clés
    (`--frame 3`, un album au milieu, le récapitulatif, la fin) : titres qui débordent, chevauchements dans le récapitulatif.
@@ -141,7 +163,7 @@ La tâche planifiée tourne à 8h (heure de Paris) le mardi et le vendredi.
    "categoryId": "10", "privacy": "public", "madeForKids": false, "notifySubscribers": true}`, asset avec `thumbnailOffset: 3000`
    (écran titre), `mode: "customScheduled"`, `dueAt` au prochain samedi/dimanche à l'heure du `slot`, `saveToDraft: false`.
    Description : 1-2 phrases (comment jouer), chapitres, lien halfstar-app.com, « A new list every week. », 3-4 hashtags.
-6. **Mémoriser** : `learn.py add` avec `{"id": "L00N", "kind": "long", "date", "arms": {"theme","count","slot"}, "why", "wildcard",
+6. **Mémoriser** : `learn.py add` avec `{"id": "L00N", "kind": "long", "date", "arms": {"theme","count","slot","style","font","timer"}, "why", "wildcard",
    "spec", "video_url", "duration_s", "title", "buffer_ids": {"youtube"}, "scheduled_for"}`, et une ligne dans LEARNINGS.md.
 
 ## Formats (`tools/make_video.py`, champ `template`)

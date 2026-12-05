@@ -19,12 +19,19 @@ DIMS = {
     'template': ['rate_this', 'quick', 'versus', 'top3', 'app_demo'],
     'genre': ['hip-hop', 'pop', 'rock', 'electronic', 'r&b', 'indie'],
     'slot': ['12:30', '19:00', '21:30'],            # heure de Paris
+    # éléments visuels (voir tools/shaders.py et tools/make_video.py) : la spec reçoit ces valeurs telles quelles
+    'style': ['mesh', 'orb', 'silk', 'bars', 'halo'],   # fond animé aux couleurs Halfstar (tools/shaders.py)
+    'font': ['site', 'grotesk'],                    # site = Palatino/Segoe (rendu Windows du site) ; grotesk = Inter Display
+    'pace': ['normal', 'fast'],                     # fast = toute la vidéo accélérée de 20 %
 }
 DIMS_LONG = {
     'theme': ['genre', 'decade', 'anniversary', 'mixed'],   # genre: 10 classiques d'un genre ; decade: une décennie ;
                                                          # anniversary: albums qui ont 10/20/30 ans cette année ; mixed: tous genres
     'count': ['10', '15'],                                # nombre d'albums dans la liste
     'slot': ['Sat 17:00', 'Sun 11:00', 'Sun 18:00'],      # heure de Paris
+    'style': ['mesh', 'orb', 'silk', 'bars', 'halo'],
+    'font': ['site', 'grotesk'],
+    'timer': ['6', '8', '10'],                            # secondes pour noter chaque album
 }
 EPSILON, UCB_C, MIN_TRIES = 0.20, 0.5, 2
 

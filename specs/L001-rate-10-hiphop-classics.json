@@ -98,5 +98,7 @@
    "deezer_album_id": "10222930",
    "cover": "covers/10222930.jpg"
   }
- ]
+ ],
+ "style": "mesh",
+ "font": "site"
 }

@@ -10,6 +10,7 @@ Chaque image est dessinée par du Python (PIL + numpy) puis encodée avec ffmpeg
 """
 import json, math, os, subprocess, sys, wave
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shaders
 from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -21,8 +22,28 @@ INK, BG, GREY, LIGHT = (245, 245, 247), (11, 11, 15), (150, 150, 163), (46, 46, 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
 # polices du site sur Windows : titres en Palatino Linotype gras, texte en Segoe UI.
 # Équivalents libres et publiables : TeX Gyre Pagella Bold (clone de Palatino) et Selawik (équivalent de Segoe UI par Microsoft).
-FONTS = {'title': os.path.join(ASSETS, 'fonts', 'title-pagella-bold.otf'),
-         'body': os.path.join(ASSETS, 'fonts', 'body-selawik-bold.ttf')}
+FONT_SETS = {
+    # « site » : polices du site sous Windows (Palatino Linotype gras / Segoe UI), équivalents libres
+    'site': {'title': os.path.join(ASSETS, 'fonts', 'title-pagella-bold.otf'),
+             'body': os.path.join(ASSETS, 'fonts', 'body-selawik-bold.ttf')},
+    # « grotesk » : grotesque géométrique très grasse (Inter Display, police d'interface du site), look affiche musicale
+    'grotesk': {'title': os.path.join(ASSETS, 'fonts', 'grotesk-interdisplay-extrabold.otf'),
+                'body': os.path.join(ASSETS, 'fonts', 'grotesk-inter-semibold.otf')},
+}
+FONTS = dict(FONT_SETS['site'])
+STYLE = 'mesh'          # fond animé (tools/shaders.py)
+SHADOW = 0.0            # ombre portée du texte (0 = aucune), activée sur les fonds colorés
+SPEED = 1.0             # rythme : 1.0 normal, 1.2 rapide (dimension « pace »)
+
+
+def set_look(spec):
+    """Applique les choix visuels de la spec (style, font, pace) — ce sont des bras du bandit."""
+    global STYLE, SHADOW, SPEED
+    STYLE = spec.get('style', 'mesh')
+    SHADOW = 0.0 if STYLE == 'mesh' else .6
+    FONTS.clear(); FONTS.update(FONT_SETS.get(spec.get('font', 'site'), FONT_SETS['site']))
+    font.cache_clear()
+    SPEED = {'normal': 1.0, 'fast': 1.2}.get(spec.get('pace', 'normal'), 1.0)
 DUR = 15.0
 SCENES = [(0.0, 2.6), (2.6, 6.0), (6.0, 10.0), (10.0, 12.4), (12.4, DUR)]
 FUNCS = []
@@ -96,6 +117,12 @@ def draw_text(img, txt, cx, cy, size, fill=INK, grad=False, alpha=1.0, scale=1.0
     if alpha < 1:
         m = m.point(lambda v: int(v * alpha))
     src = grad_image(w, h) if grad else Image.new('RGB', (w, h), fill)
+    if SHADOW > 0:
+        pad = max(6, size // 6)
+        sm = Image.new('L', (w + 2 * pad, h + 2 * pad), 0)
+        sm.paste(m, (pad, pad + max(2, size // 30)))
+        sm = sm.filter(ImageFilter.GaussianBlur(max(3, size // 10))).point(lambda v: int(v * SHADOW))
+        img.paste(Image.new('RGB', sm.size, (0, 0, 0)), (int(cx - w / 2) - pad, int(cy - h / 2) - pad), sm)
     img.paste(src, (int(cx - w / 2), int(cy - h / 2)), m)
 
 
@@ -168,15 +195,19 @@ def star_mask_c(R, half):
 
 
 @lru_cache(maxsize=256)
-def brand_star(h, half, empty):
+def brand_star(h, half, empty, glass=False):
     im = Image.open(os.path.join(ASSETS, 'star.png')).convert('RGBA')
     im = im.crop(im.getchannel('A').getbbox())
     w = max(2, int(im.width * h / im.height))
     im = im.resize((w, h), Image.LANCZOS)
     if empty:
         a = im.getchannel('A')
-        im = Image.new('RGBA', im.size, LIGHT + (255,))
-        im.putalpha(a)
+        if glass:   # sur fond coloré : étoile vide en blanc translucide (visible sur toutes les couleurs)
+            im = Image.new('RGBA', im.size, (255, 255, 255, 255))
+            im.putalpha(a.point(lambda v: int(v * .30)))
+        else:
+            im = Image.new('RGBA', im.size, LIGHT + (255,))
+            im.putalpha(a)
     if half:
         arr = np.array(im)
         arr[:, w // 2:, 3] = 0
@@ -188,7 +219,7 @@ def star(img, cx, cy, R, amount, color, scale=1.0, empty=True, alpha=1.0):
     Rs = max(4, int(R * scale))
     if os.path.exists(os.path.join(ASSETS, 'star.png')):
         h = int(Rs * 1.45)
-        layers = ([brand_star(h, False, True)] if empty else []) + ([brand_star(h, amount < 1, False)] if amount > 0 else [])
+        layers = ([brand_star(h, False, True, SHADOW > 0)] if empty else []) + ([brand_star(h, amount < 1, False)] if amount > 0 else [])
         for im in layers:
             if alpha < 1:
                 im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * alpha)))
@@ -258,7 +289,7 @@ def build_audio(path, spec):
         if clip is not None:
             have = True
             off = 0.0 if 'assets/music/' in (rel or '') else 6.0     # générique : depuis le début ; extrait : on saute l'intro
-            au.place(buf, clip, a, b + (.3 if b < DUR else 0), offset=off, vol=.6, fade_in=.25, fade_out=.6)
+            au.place(buf, clip, a / SPEED, (b + (.3 if b < DUR else 0)) / SPEED, offset=off, vol=.6, fade_in=.25, fade_out=.6)
     scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21]
     fxv = .45 if have else 1.0
     for t, k in ping_times(spec):
@@ -266,7 +297,7 @@ def build_audio(path, spec):
         n = int(sr * .35)
         tt = np.arange(n) / sr
         s_ = (np.sin(2 * np.pi * f * tt) + .3 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 9) * .22 * fxv
-        i = int(t * sr)
+        i = int(t / SPEED * sr)
         buf[i:i + n] += s_[:max(0, len(buf) - i)][:n]
     pcm = (np.clip(buf, -1, 1) * 32767).astype('<i2')
     with wave.open(path, 'wb') as w:
@@ -500,8 +531,8 @@ def set_template(name):
 
 
 
-def render_scene(i, t, sp):
-    img = BACKDROP.copy()
+def render_scene(i, t, sp, base=None):
+    img = (base if base is not None else BACKDROP).copy()
     FUNCS[i](img, t, sp)
     return img
 
@@ -524,10 +555,11 @@ def frame(t, sp):
     idx = max(i for i, (a, b) in enumerate(SCENES) if t >= a) if t < DUR else len(SCENES) - 1
     a0, _ = SCENES[idx]
     tl = t - a0
-    cur = render_scene(idx, tl, sp)
+    base = shaders.render(STYLE, t, W, H) if STYLE != 'mesh' else BACKDROP
+    cur = render_scene(idx, tl, sp, base)
     if idx > 0 and tl < .25:
         pa, pb_ = SCENES[idx - 1]
-        prev = render_scene(idx - 1, pb_ - pa + tl, sp)
+        prev = render_scene(idx - 1, pb_ - pa + tl, sp, base)
         k = ease_out(tl / .25)
         cur = Image.blend(prev, cur, k)
     wordmark(cur, t)
@@ -538,6 +570,7 @@ def main():
     global BACKDROP
     spec = json.load(open(sys.argv[1]))
     set_template(spec.get('template', 'rate_this'))
+    set_look(spec)
     BACKDROP = make_backdrop()
     if '--frame' in sys.argv:
         i = sys.argv.index('--frame')
@@ -548,10 +581,10 @@ def main():
     build_audio(wav, spec)
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
            '-i', '-', '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p',
-           '-c:a', 'aac', '-b:a', '128k', '-t', str(DUR), '-movflags', '+faststart', out]
+           '-c:a', 'aac', '-b:a', '128k', '-t', f'{DUR / SPEED:.2f}', '-movflags', '+faststart', out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for f in range(int(DUR * FPS)):
-        p.stdin.write(np.ascontiguousarray(np.asarray(frame(f / FPS, spec).convert('RGB'))).tobytes())
+    for f in range(int(DUR / SPEED * FPS)):
+        p.stdin.write(np.ascontiguousarray(np.asarray(frame(f / FPS * SPEED, spec).convert('RGB'))).tobytes())
     p.stdin.close()
     p.wait()
     os.remove(wav)

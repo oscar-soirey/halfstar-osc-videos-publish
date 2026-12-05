@@ -2,6 +2,17 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-05 (21h30) : design et éléments visuels dans le bandit
+
+Oscar a fourni 4 références de bilans musicaux annuels (grands dégradés, grain, formes liquides, barres, damier).
+Premier essai (palette des références) rejeté : « ça s'éloigne trop du style de Halfstar » et « shaders pas assez qualitatifs ».
+Refait dans l'identité Halfstar (encre sombre + dégradé signature en touches) avec des shaders plus soignés
+(bruit fractal précalculé, déformation en 2 passes, bloom, grain fin) : `mesh`, `orb`, `silk`, `bars`, `halo`.
+Le bandit choisit aussi `style`, `font` (site / grotesk), `pace` (normal / fast) pour les vidéos courtes,
+et `style`, `font`, `timer` pour les longues. L001 reste en `mesh` (déjà programmée).
+- Hypothèses : un fond animé au dégradé Halfstar retient mieux dans les premières secondes ; `grotesk` lit mieux sur mobile ;
+  `fast` aide sur TikTok mais peut réduire le temps de visionnage sur YouTube.
+
 ## 2026-12-05 (19h) : musique et catalogue
 
 Oscar : le code ne doit **jamais générer de musique**. Vidéo qui présente un album → extrait de cet album (preview Deezer,

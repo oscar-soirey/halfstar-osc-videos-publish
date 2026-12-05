@@ -11,5 +11,8 @@
  "cta2": [
   "Link in bio.",
   "It's free."
- ]
+ ],
+ "style": "orb",
+ "font": "site",
+ "pace": "normal"
 }

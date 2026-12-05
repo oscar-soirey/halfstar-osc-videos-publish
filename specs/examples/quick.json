@@ -8,5 +8,8 @@
  "label": "QUICK RATING",
  "title": "Random Access Memories",
  "artist": "Daft Punk",
- "year": "2013"
+ "year": "2013",
+ "style": "orb",
+ "font": "site",
+ "pace": "normal"
 }
