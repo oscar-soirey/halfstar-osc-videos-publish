@@ -1,0 +1,59 @@
+{
+ "dims": {
+  "template": [
+   "rate_this",
+   "quick",
+   "versus",
+   "top3",
+   "app_demo"
+  ],
+  "genre": [
+   "hip-hop",
+   "pop",
+   "rock",
+   "electronic",
+   "r&b",
+   "indie"
+  ],
+  "slot": [
+   "12:30",
+   "19:00",
+   "21:30"
+  ]
+ },
+ "posts": [
+  {
+   "id": "001",
+   "date": "2026-12-05",
+   "arms": {
+    "template": "rate_this",
+    "genre": "hip-hop",
+    "slot": "19:00"
+   },
+   "why": "lancement, choisi à la main (aucune donnée)",
+   "wildcard": "aucune (référence)",
+   "spec": "specs/001-rate-this-album.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/001-rate-this-album.mp4",
+   "duration_s": 15,
+   "hook": [
+    "What would",
+    "you rate",
+    "this album?"
+   ],
+   "album": {
+    "title": "To Pimp a Butterfly",
+    "artist": "Kendrick Lamar",
+    "year": "2015"
+   },
+   "captions": {
+    "instagram": "What would you rate To Pimp a Butterfly? Half stars count. Drop your rating in the comments 👇 ...",
+    "tiktok": "What would you rate To Pimp a Butterfly? Half stars count 👇 ..."
+   },
+   "buffer_ids": {
+    "instagram": "6b14442ca0f36ef161f9a780",
+    "tiktok": "6b14442d13cbf224990af9c6"
+   },
+   "scheduled_for": "2026-12-05T19:00:00+01:00"
+  }
+ ]
+}
