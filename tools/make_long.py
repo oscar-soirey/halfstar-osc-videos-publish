@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""Générateur de vidéos longues YouTube Halfstar (1920x1080, 30 i/s, ~3 à 4 min).
+
+Usage : python3 tools/make_long.py spec.json sortie.mp4 [--frame T sortie.png]
+
+Template "rate_along" : le spectateur note une liste d'albums avec un minuteur.
+spec.json :
+  {"kind": "long", "template": "rate_along",
+   "title_lines": ["Rate these", "10 hip-hop albums"], "theme": "HIP-HOP CLASSICS",
+   "timer": 8, "items": [{"title": "Illmatic", "artist": "Nas", "year": "1994"}, ...]}
+Même charte que tools/make_video.py (fond sombre, aplats, logos officiels de assets/).
+"""
+import json, math, os, subprocess, sys, wave
+import numpy as np
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import make_video as mv
+from make_video import (ACCENT, DARK, INK, GREY, LIGHT, clamp, prog, ease_out, back_out,
+                        draw_text, fit_size, text_w, pill, star, asset, paste_asset, rr_mask)
+
+W, H, FPS = 1920, 1080, 30
+mv.W, mv.H = W, H
+BG = (11, 11, 15)
+XF = .35            # durée des fondus entre segments
+
+
+def make_backdrop():
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    img = np.ones((H, W, 3), np.float32) * np.array(BG, np.float32)
+    for (cx, cy, s, col, al) in [(960, 420, 820, (70, 70, 96), .28), (1700, 1080, 600, (40, 40, 60), .20)]:
+        g = np.exp(-((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * s * s))[..., None] * al
+        img = img * (1 - g) + np.array(col, np.float32) * g
+    rng = np.random.default_rng(7)
+    img += rng.uniform(-.5, .5, (H, W, 1)).astype(np.float32)
+    return Image.fromarray(np.ascontiguousarray(np.clip(np.rint(img), 0, 255).astype(np.uint8)), 'RGB')
+
+
+BACKDROP = None
+
+
+def rect(img, x0, y0, w, h, col, alpha=1.0, r=None):
+    w, h = max(2, int(w)), max(2, int(h))
+    m = rr_mask(w, h, r if r is not None else h // 2)
+    if alpha < 1:
+        m = m.point(lambda v: int(v * alpha))
+    img.paste(Image.new('RGB', (w, h), col), (int(x0), int(y0)), m)
+
+
+def stars_row(img, cy, R, gap, amount=0.0, alpha=1.0, fill_t=None):
+    for k in range(5):
+        amt = clamp(amount - k, 0, 1)
+        amt = 1.0 if amt >= 1 else (.5 if amt >= .5 else 0.0)
+        sc = 1.0
+        if fill_t is not None:
+            tk = fill_t[0] + fill_t[1] * k
+            amt = 1.0 if fill_t[2] >= tk else 0.0
+            sc = 1 + .25 * math.sin(math.pi * prog(fill_t[2], tk, tk + .3))
+        star(img, W / 2 + (k - 2) * gap, cy, R, amt, ACCENT, scale=sc, alpha=alpha)
+
+
+# ---------- segments ----------
+def seg_intro(img, t, sp):
+    l1, l2 = sp['title_lines'][:2]
+    p1 = ease_out(prog(t, 0, .5))
+    draw_text(img, l1, W / 2, 330 + (1 - p1) * 30, fit_size(l1, 150, 1700), alpha=p1, scale=.92 + .08 * back_out(prog(t, 0, .5)))
+    p2 = ease_out(prog(t, .2, .7))
+    draw_text(img, l2, W / 2, 500 + (1 - p2) * 30, fit_size(l2, 150, 1700), grad=True, alpha=p2, scale=.92 + .08 * back_out(prog(t, .2, .7)))
+    stars_row(img, 700, 70, 170, fill_t=(.8, .2, t))
+    pb = prog(t, 1.9, 2.4)
+    theme = sp.get('theme', '')
+    if theme:
+        pill(img, W / 2, 880, text_w(theme, 40) + 110, 92, theme, 40, alpha=clamp(pb * 2), scale=back_out(pb))
+
+
+def seg_how(img, t, sp):
+    p = ease_out(prog(t, 0, .4))
+    pill(img, W / 2, 210, 420, 92, 'HOW IT WORKS', 40, alpha=p, scale=.9 + .1 * back_out(prog(t, 0, .4)))
+    n = len(sp['items'])
+    rows = ['An album appears on screen.',
+            f"Rate it before the {sp.get('timer', 8)}-second timer ends.",
+            'Half stars count: from 0.5 to 5.',
+            'Post your scores in the comments.']
+    x0 = (W - (100 + max(text_w(r, 62) for r in rows))) / 2
+    for i, txt in enumerate(rows):
+        t0 = .4 + .7 * i
+        q = ease_out(prog(t, t0, t0 + .45))
+        y = 400 + 150 * i
+        draw_text(img, str(i + 1), x0 + 25, y + (1 - q) * 30, 96, grad=True, alpha=q)
+        tw = text_w(txt, 62)
+        draw_text(img, txt, x0 + 100 + tw / 2, y + (1 - q) * 30, 62, alpha=q)
+
+
+def seg_item(img, t, sp, i):
+    it = sp['items'][i]
+    n = len(sp['items'])
+    T = float(sp.get('timer', 8))
+    p = ease_out(prog(t, 0, .45))
+    lab = f'ALBUM {i + 1} OF {n}'
+    pill(img, W / 2, 190, text_w(lab, 36) + 100, 84, lab, 36, alpha=p, scale=.9 + .1 * back_out(prog(t, 0, .4)))
+    title = it['title']
+    pt = ease_out(prog(t, .1, .6))
+    draw_text(img, title, W / 2, 380 + (1 - pt) * 50, fit_size(title, 124, 1720), alpha=pt)
+    sub = f"{it['artist']}  ·  {it['year']}"
+    ps = ease_out(prog(t, .35, .8))
+    draw_text(img, sub, W / 2, 510 + (1 - ps) * 30, fit_size(sub, 64, 1600), fill=GREY, alpha=ps)
+    t0 = 1.2
+    pst = prog(t, .7, 1.1)
+    stars_row(img, 690, 66, 165, alpha=pst)
+    # minuteur
+    left = T - (t - t0)
+    if t >= t0 - .3:
+        a = prog(t, t0 - .3, t0)
+        if left > 0:
+            sec = int(math.ceil(left - 1e-6))
+            draw_text(img, 'Your rating?', W / 2 - 90, 870, 64, alpha=a)
+            pulse = 1 + .12 * (1 - prog((t - t0) % 1.0, 0, .25))
+            draw_text(img, str(sec), W / 2 + 230, 866, 96, grad=True, alpha=a, scale=pulse)
+            frac = clamp(left / T)
+            rect(img, W / 2 - 400, 950, 800, 14, LIGHT, alpha=a)
+            rect(img, W / 2 - 400, 950, max(14, 800 * frac), 14, ACCENT, alpha=a)
+        else:
+            q = ease_out(prog(t, t0 + T, t0 + T + .35))
+            draw_text(img, 'Locked in. Remember your score.', W / 2, 880, 60, fill=GREY, alpha=q)
+    # progression en bas
+    for k in range(n):
+        x = W / 2 + (k - (n - 1) / 2) * 44
+        col = ACCENT if k <= i else LIGHT
+        rect(img, x - 9, 1030, 18, 18, col, alpha=p)
+
+
+def seg_half(img, t, sp):
+    p = ease_out(prog(t, 0, .45))
+    draw_text(img, 'Halfway there.', W / 2, 450 + (1 - p) * 40, 140, grad=True, alpha=p)
+    q = ease_out(prog(t, .5, 1.0))
+    draw_text(img, 'How many 5-star albums so far?', W / 2, 640 + (1 - q) * 30, 70, alpha=q)
+    r = ease_out(prog(t, 1.0, 1.5))
+    draw_text(img, 'Write your scores in the comments.', W / 2, 750 + (1 - r) * 30, 56, fill=GREY, alpha=r)
+
+
+def seg_recap(img, t, sp):
+    p = ease_out(prog(t, 0, .45))
+    draw_text(img, 'Which one gets your 5 stars?', W / 2, 150 + (1 - p) * 30, 84, grad=True, alpha=p)
+    items = sp['items']
+    n = len(items)
+    half = (n + 1) // 2
+    for k, it in enumerate(items):
+        col, row = (0, k) if k < half else (1, k - half)
+        x0 = 140 + col * 860
+        y = 320 + row * (620 / max(1, half - 1) if half > 1 else 0)
+        q = ease_out(prog(t, .5 + .18 * k, .9 + .18 * k))
+        num = f'{k + 1}'
+        draw_text(img, num, x0 + 40, y + (1 - q) * 20, 64, grad=True, alpha=q)
+        txt = f"{it['title']}"
+        s = fit_size(txt, 52, 680)
+        draw_text(img, txt, x0 + 110 + text_w(txt, s) / 2, y - 18 + (1 - q) * 20, s, alpha=q)
+        sub = it['artist']
+        draw_text(img, sub, x0 + 110 + text_w(sub, 36) / 2, y + 34 + (1 - q) * 20, 36, fill=GREY, alpha=q)
+
+
+def seg_outro(img, t, sp):
+    s = prog(t, 0, .7)
+    logo = asset('logo.png')
+    if logo is not None:
+        paste_asset(img, logo, W / 2, 330, 200, alpha=clamp(s * 3), scale=.85 + .15 * back_out(s))
+    p2 = ease_out(prog(t, .6, 1.1))
+    draw_text(img, 'Rate every album you listen to.', W / 2, 520 + (1 - p2) * 30, 64, alpha=p2)
+    pb = prog(t, 1.1, 1.6)
+    pill(img, W / 2, 680, 640, 116, 'Sign up for free', 52, alpha=clamp(pb * 2), scale=back_out(pb))
+    draw_text(img, 'halfstar-app.com', W / 2, 820, 56, alpha=prog(t, 1.4, 1.8))
+    draw_text(img, 'A new list every week. Subscribe so you don’t miss it.', W / 2, 960, 44, fill=GREY, alpha=prog(t, 2.2, 2.7))
+
+
+def build_timeline(sp):
+    T = float(sp.get('timer', 8))
+    item_d = 1.2 + T + 1.8
+    segs = [(seg_intro, 6.0, None), (seg_how, 6.5, None)]
+    n = len(sp['items'])
+    for i in range(n):
+        segs.append((seg_item, item_d, i))
+        if i == (n // 2) - 1 and n >= 8:
+            segs.append((seg_half, 5.0, None))
+    segs.append((seg_recap, 1.5 + .18 * n + 7.0, None))
+    segs.append((seg_outro, 9.0, None))
+    out, t = [], 0.0
+    for f, d, arg in segs:
+        out.append((t, t + d, f, arg))
+        t += d
+    return out, t
+
+
+TL, DUR = [], 0.0
+
+
+def render_seg(k, tl, sp):
+    a, b, f, arg = TL[k]
+    img = BACKDROP.copy()
+    if arg is None:
+        f(img, tl, sp)
+    else:
+        f(img, tl, sp, arg)
+    return img
+
+
+def wordmark(img, t):
+    a = 1.0 - prog(t, TL[-1][0] - .2, TL[-1][0] + .2)
+    logo = asset('logo.png')
+    if a > .01 and logo is not None:
+        h = 56
+        w = int(logo.width * h / logo.height)
+        paste_asset(img, logo, 60 + w / 2, 70, h, alpha=a)
+
+
+def frame(t, sp):
+    k = max(i for i, s in enumerate(TL) if t >= s[0]) if t < DUR else len(TL) - 1
+    a0 = TL[k][0]
+    tl = t - a0
+    cur = render_seg(k, tl, sp)
+    if k > 0 and tl < XF:
+        pa, pb_ = TL[k - 1][0], TL[k - 1][1]
+        prev = render_seg(k - 1, pb_ - pa + tl, sp)
+        cur = Image.blend(prev, cur, ease_out(tl / XF))
+    wordmark(cur, t)
+    return cur
+
+
+# ---------- audio : nappe douce + tics du minuteur ----------
+def build_audio(path, sp):
+    sr = 44100
+    n = int(sr * (DUR + .5))
+    buf = np.zeros(n, np.float32)
+    tt = np.arange(n) / sr
+    chords = [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [261.63, 329.63, 392.0], [196.0, 246.94, 293.66]]
+    L = 8.0
+    for ci in range(int(DUR / L) + 1):
+        ch = chords[ci % 4]
+        a, b = int(ci * L * sr), min(n, int((ci * L + L + 1.5) * sr))
+        if a >= n:
+            break
+        x = tt[a:b] - ci * L
+        env = np.minimum(1, x / 1.5) * np.minimum(1, np.maximum(0, (L + 1.5 - x) / 1.5))
+        for f in ch:
+            buf[a:b] += (np.sin(2 * np.pi * f * x) + .25 * np.sin(2 * np.pi * f * .5 * x)) * env * .018
+    def ping(t, f, vol, dec):
+        m = int(sr * .4)
+        x = np.arange(m) / sr
+        s = (np.sin(2 * np.pi * f * x) + .3 * np.sin(2 * np.pi * 2 * f * x)) * np.exp(-x * dec) * vol
+        i = int(t * sr)
+        if i < n:
+            buf[i:i + m] += s[:n - i]
+    T = float(sp.get('timer', 8))
+    for a, b, f, arg in TL:
+        if f is seg_item:
+            ping(a + .1, 783.99, .16, 9)
+            for s_ in range(int(T)):
+                ping(a + 1.2 + s_, 1318.5 if s_ < T - 1 else 1760.0, .06, 30)
+            ping(a + 1.2 + T, 1046.5, .14, 8)
+        elif f is seg_intro:
+            for k in range(5):
+                ping(a + .8 + .2 * k, 523.25 * 2 ** ([0, 2, 4, 7, 9][k] / 12), .16, 9)
+        else:
+            ping(a + .1, 659.25, .12, 9)
+    buf *= 2.5   # +8 dB
+    pcm = (np.clip(buf, -1, 1) * 32767).astype('<i2')
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
+
+
+def main():
+    global BACKDROP, TL, DUR
+    sp = json.load(open(sys.argv[1], encoding='utf-8'))
+    TL, DUR = build_timeline(sp)
+    BACKDROP = make_backdrop()
+    mv.BACKDROP = BACKDROP
+    if '--frame' in sys.argv:
+        i = sys.argv.index('--frame')
+        frame(float(sys.argv[i + 1]), sp).save(sys.argv[i + 2])
+        return
+    if '--duration' in sys.argv:
+        print(round(DUR, 2)); return
+    out = sys.argv[2]
+    wav = out + '.wav'
+    build_audio(wav, sp)
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
+           '-i', '-', '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-tune', 'animation',
+           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-t', f'{DUR:.2f}', '-movflags', '+faststart', out]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for f in range(int(DUR * FPS)):
+        p.stdin.write(np.ascontiguousarray(np.asarray(frame(f / FPS, sp).convert('RGB'))).tobytes())
+    p.stdin.close()
+    p.wait()
+    os.remove(wav)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Moteur d'apprentissage par renforcement (bandit) pour les vidéos Halfstar.
 
-  python3 tools/learn.py choose            -> JSON des choix du prochain post (template, genre, créneau)
+  python3 tools/learn.py choose            -> JSON des choix du prochain post court (template, genre, créneau)
+  python3 tools/learn.py choose --long     -> JSON des choix de la prochaine vidéo longue YouTube (thème, nombre, créneau)
   python3 tools/learn.py add POST.json     -> ajoute un post dans state/posts.json
   python3 tools/learn.py metrics ID FILE   -> enregistre les métriques (JSON) d'un post, calcule la récompense
   python3 tools/learn.py summary           -> tableau des bras (n, récompense moyenne) + posts en attente de mesure
 
-Chaque dimension (template, genre, slot) est un bandit indépendant : UCB1 avec exploration forcée
+Les vidéos courtes (Instagram, TikTok, YouTube Shorts) et les vidéos longues (YouTube, 1 par semaine, champ
+"kind": "long") ont chacune leurs propres bras. Chaque dimension est un bandit indépendant : UCB1 avec exploration forcée
 (au moins 2 essais par bras) et 20 % d'exploration aléatoire pour continuer à tester des choses nouvelles.
 """
 import json, math, os, random, sys, datetime
@@ -18,6 +20,12 @@ DIMS = {
     'genre': ['hip-hop', 'pop', 'rock', 'electronic', 'r&b', 'indie'],
     'slot': ['12:30', '19:00', '21:30'],            # heure de Paris
 }
+DIMS_LONG = {
+    'theme': ['genre', 'decade', 'anniversary', 'mixed'],   # genre: 10 classiques d'un genre ; decade: une décennie ;
+                                                         # anniversary: albums qui ont 10/20/30 ans cette année ; mixed: tous genres
+    'count': ['10', '15'],                                # nombre d'albums dans la liste
+    'slot': ['Sat 17:00', 'Sun 11:00', 'Sun 18:00'],      # heure de Paris
+}
 EPSILON, UCB_C, MIN_TRIES = 0.20, 0.5, 2
 
 
@@ -26,7 +34,16 @@ def load():
         return {'dims': DIMS, 'posts': []}
     d = json.load(open(STATE, encoding='utf-8'))
     d['dims'] = DIMS            # les bras connus viennent du code
+    d['dims_long'] = DIMS_LONG
     return d
+
+
+def dims_for(kind):
+    return DIMS_LONG if kind == 'long' else DIMS
+
+
+def kind_of(p):
+    return p.get('kind', 'short')
 
 
 def save(d):
@@ -56,13 +73,14 @@ def reward(m, duration):
     return round(sum(rs) / len(rs), 4) if rs else None
 
 
-def stats(d):
-    out = {k: {a: [0, 0.0] for a in v} for k, v in DIMS.items()}
+def stats(d, kind='short'):
+    D = dims_for(kind)
+    out = {k: {a: [0, 0.0] for a in v} for k, v in D.items()}
     for p in d['posts']:
         r = p.get('reward')
-        if r is None:
+        if r is None or kind_of(p) != kind:
             continue
-        for k in DIMS:
+        for k in D:
             a = p.get('arms', {}).get(k)
             if a in out[k]:
                 out[k][a][0] += 1
@@ -70,12 +88,13 @@ def stats(d):
     return out
 
 
-def choose(d, rng=random):
-    st = stats(d)
+def choose(d, kind='short', rng=random):
+    st = stats(d, kind)
     pick, why = {}, {}
-    for k, arms in DIMS.items():
+    posts = [p for p in d['posts'] if kind_of(p) == kind]
+    for k, arms in dims_for(kind).items():
         s = st[k]
-        scheduled = {a: sum(1 for p in d['posts'] if p.get('arms', {}).get(k) == a) for a in arms}
+        scheduled = {a: sum(1 for p in posts if p.get('arms', {}).get(k) == a) for a in arms}
         under = [a for a in arms if scheduled[a] < MIN_TRIES]
         if under:
             m = min(scheduled[a] for a in under)
@@ -88,16 +107,16 @@ def choose(d, rng=random):
                 n, tot = s[a]
                 return (tot / n + UCB_C * math.sqrt(math.log(N + 1) / n)) if n else 9
             pick[k] = max(arms, key=score); why[k] = 'UCB (exploitation + incertitude)'
-    return {'choice': pick, 'why': why}
+    return {'kind': kind, 'choice': pick, 'why': why}
 
 
 def summary(d):
-    st = stats(d)
     lines = []
-    for k, arms in st.items():
-        lines.append(f'[{k}]')
+    for kind in ('short', 'long'):
+      for k, arms in stats(d, kind).items():
+        lines.append(f'[{kind} / {k}]')
         for a, (n, tot) in arms.items():
-            lines.append(f'  {a:12s} n={n}  récompense moyenne={(tot / n if n else float("nan")):.3f}')
+          lines.append(f'  {a:12s} n={n}  récompense moyenne={(tot / n if n else float("nan")):.3f}')
     pend = [p['id'] for p in d['posts'] if p.get('reward') is None]
     lines.append('en attente de mesure: ' + (', '.join(pend) or 'aucun'))
     return '\n'.join(lines)
@@ -107,7 +126,7 @@ if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'summary'
     d = load()
     if cmd == 'choose':
-        print(json.dumps(choose(d), indent=1, ensure_ascii=False))
+        print(json.dumps(choose(d, 'long' if '--long' in sys.argv else 'short'), indent=1, ensure_ascii=False))
     elif cmd == 'add':
         post = json.load(open(sys.argv[2], encoding='utf-8'))
         d['posts'] = [p for p in d['posts'] if p['id'] != post['id']] + [post]

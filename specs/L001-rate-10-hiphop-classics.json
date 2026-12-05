@@ -1,0 +1,19 @@
+{
+ "kind": "long",
+ "template": "rate_along",
+ "title_lines": ["Rate these", "10 hip-hop classics"],
+ "theme": "HIP-HOP CLASSICS",
+ "timer": 8,
+ "items": [
+  {"title": "Illmatic", "artist": "Nas", "year": "1994"},
+  {"title": "The Low End Theory", "artist": "A Tribe Called Quest", "year": "1991"},
+  {"title": "Enter the Wu-Tang (36 Chambers)", "artist": "Wu-Tang Clan", "year": "1993"},
+  {"title": "The Chronic", "artist": "Dr. Dre", "year": "1992"},
+  {"title": "Ready to Die", "artist": "The Notorious B.I.G.", "year": "1994"},
+  {"title": "Aquemini", "artist": "OutKast", "year": "1998"},
+  {"title": "The Miseducation of Lauryn Hill", "artist": "Lauryn Hill", "year": "1998"},
+  {"title": "Madvillainy", "artist": "Madvillain", "year": "2004"},
+  {"title": "My Beautiful Dark Twisted Fantasy", "artist": "Kanye West", "year": "2010"},
+  {"title": "good kid, m.A.A.d city", "artist": "Kendrick Lamar", "year": "2012"}
+ ]
+}
