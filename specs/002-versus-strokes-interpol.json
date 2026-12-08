@@ -1,0 +1,35 @@
+{
+ "template": "versus",
+ "hook": [
+  "Only one",
+  "stays in your",
+  "library."
+ ],
+ "a": {
+  "title": "Is This It",
+  "artist": "The Strokes",
+  "year": "2001",
+  "audio": "music/1442557-15615270.mp3",
+  "track": "Last Nite",
+  "deezer_album_id": "1442557",
+  "cover": "covers/1442557.jpg"
+ },
+ "b": {
+  "title": "Turn On the Bright Lights",
+  "artist": "Interpol",
+  "year": "2002",
+  "audio": "music/941125-10291277.mp3",
+  "track": "Obstacle 1",
+  "deezer_album_id": "941125",
+  "cover": "covers/941125.jpg"
+ },
+ "cta1": "A or B?",
+ "cta2": [
+  "Tell me in the",
+  "comments."
+ ],
+ "style": "orb",
+ "font": "grotesk",
+ "pace": "fast",
+ "mode": "light"
+}
