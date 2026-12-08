@@ -19,6 +19,25 @@
    "12:30",
    "19:00",
    "21:30"
+  ],
+  "style": [
+   "mesh",
+   "orb",
+   "silk",
+   "bars",
+   "halo"
+  ],
+  "font": [
+   "site",
+   "grotesk"
+  ],
+  "pace": [
+   "normal",
+   "fast"
+  ],
+  "mode": [
+   "dark",
+   "light"
   ]
  },
  "posts": [
@@ -58,7 +77,50 @@
     "tiktok": "6b14442d13cbf224990af9c6",
     "youtube": "6b144707b4760ec00efaba41"
    },
-   "scheduled_for": "2026-12-05T19:00:00+01:00"
+   "scheduled_for": "2026-12-05T19:00:00+01:00",
+   "metrics": {
+    "instagram": {
+     "views": 121,
+     "likes": 3,
+     "comments": 1,
+     "shares": 0,
+     "saves": 1,
+     "avg_watch_s": 4.909,
+     "new_followers": 0,
+     "reach": 102,
+     "skip_rate": 0.66,
+     "media_id": "18424477822152375"
+    },
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 0,
+     "new_followers": 0,
+     "video_id": "7715881499668630823",
+     "note": "0 vue après 62 h (anomalie : vidéo en revue ou restreinte ?)"
+    },
+    "youtube": {
+     "views": 5,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 12,
+     "new_followers": 0,
+     "raw_views": 8,
+     "video": "dWB6kND0-zs"
+    }
+   },
+   "reward": 0.484,
+   "measured_at": "2026-12-08T07:05:09Z",
+   "platform_ids": {
+    "instagram": "18424477822152375",
+    "tiktok": "7715881499668630823",
+    "youtube": "dWB6kND0-zs"
+   }
   },
   {
    "id": "L001",
@@ -84,6 +146,93 @@
    },
    "scheduled_for": "2026-12-06T18:00:00+01:00",
    "music": "extraits Deezer de chaque album (fetch_music.py)"
+  },
+  {
+   "id": "002",
+   "date": "2026-12-08",
+   "arms": {
+    "template": "versus",
+    "genre": "indie",
+    "slot": "12:30",
+    "style": "orb",
+    "font": "grotesk",
+    "pace": "fast",
+    "mode": "light"
+   },
+   "why": "learn.py choose : exploration forcée sur toutes les dimensions (1 seul post mesuré)",
+   "wildcard": "accroche en affirmation (« Only one stays in your library. ») au lieu d'une question",
+   "spec": "specs/002-versus-strokes-interpol.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/002-versus-strokes-interpol.mp4",
+   "duration_s": 10.33,
+   "hook": [
+    "Only one",
+    "stays in your",
+    "library."
+   ],
+   "albums": [
+    {
+     "title": "Is This It",
+     "artist": "The Strokes",
+     "year": "2001",
+     "track": "Last Nite"
+    },
+    {
+     "title": "Turn On the Bright Lights",
+     "artist": "Interpol",
+     "year": "2002",
+     "track": "Obstacle 1"
+    }
+   ],
+   "music": "extraits Deezer : Last Nite (The Strokes), Obstacle 1 (Interpol)",
+   "sfx": "effets intégrés de make_video.py (pings synthétiques aux transitions) ; bibliothèque assets/sfx/ absente",
+   "captions": {
+    "instagram": "Is This It (The Strokes, 2001) or Turn On the Bright Lights (Interpol, 2002)? Only one stays in your library. A or B 👇 ...",
+    "tiktok": "Is This It or Turn On the Bright Lights? Only one stays in your library. A or B 👇 ...",
+    "youtube": "... (titre : The Strokes or Interpol: only one stays in your library #shorts)"
+   },
+   "buffer_ids": {
+    "instagram": "6b17ac98e9a01f6c1cac530e",
+    "tiktok": "6b17ac99a28b87b0a42404f8",
+    "youtube": "6b17ac9a94f7f1d40f7c6785"
+   },
+   "scheduled_for": "2026-12-08T12:30:00+01:00"
   }
- ]
+ ],
+ "dims_long": {
+  "theme": [
+   "genre",
+   "decade",
+   "anniversary",
+   "mixed"
+  ],
+  "count": [
+   "10",
+   "15"
+  ],
+  "slot": [
+   "Sat 17:00",
+   "Sun 11:00",
+   "Sun 18:00"
+  ],
+  "style": [
+   "mesh",
+   "orb",
+   "silk",
+   "bars",
+   "halo"
+  ],
+  "font": [
+   "site",
+   "grotesk"
+  ],
+  "timer": [
+   "6",
+   "8",
+   "10"
+  ],
+  "mode": [
+   "dark",
+   "light"
+  ]
+ }
 }

@@ -2,6 +2,26 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-08 (mardi, cycle 002)
+
+**Mesure du Short 001** (To Pimp a Butterfly, publié le 5/12 à 19:00, mesuré à +61 h) : récompense **0,484**.
+- Instagram : 121 vues, 102 comptes atteints, 3 j'aime, 1 commentaire, 1 enregistrement, 4,9 s de visionnage moyen (33 %),
+  66 % de skip (contre 83-93 % avant l'automatisation) → récompense plateforme ≈ 0,33. Meilleur reel du compte en portée.
+- YouTube Short : 8 vues (5 engagées), 12 s de visionnage moyen (74 %), 1 j'aime → ≈ 0,64 (petit volume).
+- **TikTok : 0 vue après 62 h** (les 4 vidéos précédentes faisaient 211-238 vues). Buffer indique « sent », sans erreur.
+  Plateforme ignorée dans la récompense (0 vue). Hypothèses : vidéo bloquée en revue / restreinte, ou publiée en privé par l'API.
+  **À vérifier par Oscar dans l'app TikTok.** Si 002 fait aussi 0 vue, le problème vient de la publication via Buffer, pas du contenu.
+- L001 (vidéo longue) : mesure vendredi (≥ 72 h). Aucune revendication Content ID visible dans Buffer.
+
+**Cycle 002** : `learn.py choose` (exploration forcée partout) → `versus` / indie / 12:30 / `orb` / `grotesk` / `fast` / `light`.
+« Is This It » (The Strokes, 2001) contre « Turn On the Bright Lights » (Interpol, 2002), extraits Last Nite et Obstacle 1.
+Aucun des deux albums n'est dans le catalogue Halfstar. Vidéo 10,3 s (rythme rapide), programmée aujourd'hui 12:30 sur les 3 plateformes.
+- **Wildcard** : accroche en affirmation (« Only one stays in your library. ») au lieu d'une question.
+- **Effets sonores** : `assets/sfx/` (bibliothèque Freesound CC0) **absent du dépôt** et pas de clé API Freesound dans le cloud
+  (freesound.org répond 401) → effets intégrés de make_video.py (pings aux transitions). Bibliothèque à remplir par Oscar
+  (sons CC0 + `assets/sfx/CREDITS.md`). `assets/music/` est absent aussi (sans impact tant qu'on ne fait pas d'`app_demo`).
+- Premier test du mode clair : images clés lisibles (texte noir sur pastel, accent violet).
+
 ## 2026-12-05 (21h30) : design et éléments visuels dans le bandit
 
 Oscar a fourni 4 références de bilans musicaux annuels (grands dégradés, grain, formes liquides, barres, damier).
