@@ -1,0 +1,12 @@
+{
+ "template": "app_demo",
+ "hook": ["Think you know", "your pop", "hits?"],
+ "screen": "blindtest",
+ "caption": "Blind test, built in.",
+ "cta1": "Play it free.",
+ "cta2": ["Link in bio.", "It's free."],
+ "style": "halo",
+ "font": "site",
+ "pace": "fast",
+ "mode": "dark"
+}
