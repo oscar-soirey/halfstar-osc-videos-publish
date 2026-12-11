@@ -2,6 +2,40 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-11 (vendredi, cycle 003 + vidéo longue L002)
+
+**Mesure du Short 002** (versus Strokes / Interpol, publié le 8/12 à 12:30, mesuré à +67 h) : récompense **0,481** (001 : 0,484).
+- Instagram : 140 vues, 112 comptes atteints, 8 j'aime, 1 commentaire, 1 partage, 1 enregistrement, 4,2 s de visionnage moyen
+  (41 % de la vidéo, plus court que 001 mais vidéo plus courte), 71 % de skip. Meilleur reel du compte en vues et j'aime.
+- YouTube Short : 75 vues (22 engagées), 10,9 s de visionnage moyen (≈ 100 % : les gens la regardent en entier, voire la revoient).
+- **TikTok : 3 vues après 67 h** (001 : 1 vue). Deuxième post de suite sans distribution → le problème vient de la publication
+  via Buffer / du compte, pas du contenu. Exclu de la récompense. **Oscar doit vérifier dans l'app TikTok** (vidéo privée,
+  « contenu restreint », compte signalé ?). Les 4 vidéos postées à la main avant faisaient 211-238 vues.
+- Le versus en mode clair n'a pas fait mieux que le rate_this sombre : égalité quasi parfaite, pas encore de signal.
+
+**Mesure de L001** (vidéo longue hip-hop, publiée le 6/12 à 18:00, +110 h) : **1 vue** (120 s regardées, 1 j'aime) → récompense 0,629
+(trompeuse : un seul spectateur). La chaîne YouTube n'a quasi pas d'audience pour les vidéos longues ; les Shorts portent la chaîne.
+
+**Cycle 003** : `learn.py choose` (exploration forcée) → `app_demo` / pop / 21:30 / `halo` / `site` / `fast` / `dark`.
+Écran blind test de l'app (morceaux pop visibles : Britney Spears, Adele), accroche « Think you know your pop hits? ».
+- **Wildcard** : accroche défi / quiz liée à une fonctionnalité de l'app (au lieu d'une question de note ou d'un A ou B).
+- **Musique** : `assets/music/` (musiques génériques d'Oscar) **absent** → vidéo avec les seuls pings intégrés (niveau moyen −29 dB).
+  À fournir par Oscar pour les prochains `app_demo`.
+- **Effets sonores** : `assets/sfx/` toujours absent (pas d'accès Freesound dans le cloud) → effets intégrés. Bibliothèque à remplir.
+- Programmé aujourd'hui 21:30 sur Instagram (reel), TikTok et YouTube Shorts.
+
+**Vidéo longue L002** : `choose --long` (exploration forcée) → decade / 15 / Sat 17:00 / `bars` / `grotesk` / timer 6 s / `light`.
+« Rate These 15 Albums From the 80s » : Thriller, Remain in Light, Appetite for Destruction, Hounds of Love, It Takes a Nation of Millions,
+The Joshua Tree, Like a Virgin, Master of Puppets, Graceland, Purple Rain, The Queen Is Dead, Back in Black, Doolittle, Born in the U.S.A.,
+Brothers in Arms. 15/15 extraits Deezer, aucun album dans le catalogue Halfstar. 2 min 53.
+- Correctif : le récapitulatif à 15 albums se chevauchait (titre long dans la 2e colonne) → `seg_recap` réduit tailles et pochettes
+  selon le nombre de lignes et coupe un titre trop long.
+- **Wildcard** : titre YouTube en défi avec le minuteur (« … 6 Seconds Each »).
+- Aucune vidéo longue restée en brouillon (L001 publiée le 6/12).
+
+**Ce qu'on retient** : Instagram progresse (121 → 140 vues, 3 → 8 j'aime) ; YouTube Shorts est le meilleur canal en rétention ;
+TikTok est cassé côté publication. Les écarts de récompense entre bras sont encore du bruit (2 posts).
+
 ## 2026-12-08 (mardi, cycle 002)
 
 **Mesure du Short 001** (To Pimp a Butterfly, publié le 5/12 à 19:00, mesuré à +61 h) : récompense **0,484**.

@@ -145,7 +145,22 @@
     "youtube": "6b1449148f3fff7d727004af"
    },
    "scheduled_for": "2026-12-06T18:00:00+01:00",
-   "music": "extraits Deezer de chaque album (fetch_music.py)"
+   "music": "extraits Deezer de chaque album (fetch_music.py)",
+   "metrics": {
+    "youtube": {
+     "views": 1,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 120,
+     "new_followers": 0,
+     "raw_views": 1,
+     "video": "aUMrZi2MEbc"
+    }
+   },
+   "reward": 0.6291,
+   "measured_at": "2026-12-11T07:08:10Z"
   },
   {
    "id": "002",
@@ -195,7 +210,109 @@
     "tiktok": "6b17ac99a28b87b0a42404f8",
     "youtube": "6b17ac9a94f7f1d40f7c6785"
    },
-   "scheduled_for": "2026-12-08T12:30:00+01:00"
+   "scheduled_for": "2026-12-08T12:30:00+01:00",
+   "metrics": {
+    "instagram": {
+     "views": 140,
+     "likes": 8,
+     "comments": 1,
+     "shares": 1,
+     "saves": 1,
+     "avg_watch_s": 4.202,
+     "new_followers": 0,
+     "reach": 112,
+     "skip_rate": 0.714,
+     "media_id": "18114394556345081"
+    },
+    "tiktok": {
+     "views": 0,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 5.32,
+     "new_followers": 0,
+     "raw_views": 3,
+     "video_id": "7716894133893238055",
+     "note": "3 vues après 67 h : distribution TikTok toujours quasi nulle (2e post de suite), exclu de la récompense"
+    },
+    "youtube": {
+     "views": 22,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 10.909,
+     "new_followers": 0,
+     "raw_views": 75,
+     "video": "AfMlBPIpgRA"
+    }
+   },
+   "reward": 0.4806,
+   "measured_at": "2026-12-11T07:08:10Z"
+  },
+  {
+   "id": "003",
+   "date": "2026-12-11",
+   "arms": {
+    "template": "app_demo",
+    "genre": "pop",
+    "slot": "21:30",
+    "style": "halo",
+    "font": "site",
+    "pace": "fast",
+    "mode": "dark"
+   },
+   "why": "learn.py choose : exploration forcée sur toutes les dimensions",
+   "wildcard": "accroche défi / quiz (« Think you know your pop hits? ») avec l'écran blind test de l'app",
+   "spec": "specs/003-appdemo-blindtest-pop.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/003-appdemo-blindtest-pop.mp4",
+   "duration_s": 10.33,
+   "hook": [
+    "Think you know",
+    "your pop",
+    "hits?"
+   ],
+   "screen": "blindtest",
+   "music": "aucune : assets/music/ (musiques génériques d'Oscar) absent du dépôt",
+   "sfx": "effets intégrés de make_video.py (pings aux transitions) ; bibliothèque assets/sfx/ absente",
+   "captions": {
+    "instagram": "Think you know your pop hits? Halfstar has a blind test built in... How many can you get? 👇 ...",
+    "tiktok": "Think you know your pop hits? Blind test built into Halfstar. How many can you get? 👇 ...",
+    "youtube": "... (titre : Think you know your pop hits? Try this blind test #shorts)"
+   },
+   "buffer_ids": {
+    "instagram": "6b1ba1e8d26164b7b9f102eb",
+    "tiktok": "6b1ba1e9f8a960ad80f3b2d9",
+    "youtube": "6b1ba1e9d26164b7b9f10509"
+   },
+   "scheduled_for": "2026-12-11T21:30:00+01:00"
+  },
+  {
+   "id": "L002",
+   "kind": "long",
+   "date": "2026-12-11",
+   "arms": {
+    "theme": "decade",
+    "count": "15",
+    "slot": "Sat 17:00",
+    "style": "bars",
+    "font": "grotesk",
+    "timer": "6",
+    "mode": "light"
+   },
+   "why": "learn.py choose --long : exploration forcée sur toutes les dimensions",
+   "wildcard": "titre YouTube en défi avec le minuteur (« Rate These 15 Albums From the 80s: 6 Seconds Each »)",
+   "spec": "specs/L002-rate-15-albums-80s.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/L002-rate-15-albums-80s.mp4",
+   "duration_s": 172.7,
+   "title": "Rate These 15 Albums From the 80s: 6 Seconds Each",
+   "music": "extraits Deezer de chaque album (fetch_music.py), 15/15",
+   "sfx": "effets intégrés de make_long.py (tic-tac du minuteur, pings) ; bibliothèque assets/sfx/ absente",
+   "buffer_ids": {
+    "youtube": "6b1ba82df8a960ad80f52a00"
+   },
+   "scheduled_for": "2026-12-12T17:00:00+01:00"
   }
  ],
  "dims_long": {
