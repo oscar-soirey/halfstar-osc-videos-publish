@@ -1,0 +1,150 @@
+{
+ "kind": "long",
+ "template": "rate_along",
+ "title_lines": [
+  "Rate these",
+  "15 albums from the 80s"
+ ],
+ "theme": "THE 80s",
+ "timer": 6,
+ "items": [
+  {
+   "title": "Thriller",
+   "artist": "Michael Jackson",
+   "year": "1982",
+   "audio": "music/96126-831196.mp3",
+   "track": "Human Nature",
+   "deezer_album_id": "96126",
+   "cover": "covers/96126.jpg"
+  },
+  {
+   "title": "Remain in Light",
+   "artist": "Talking Heads",
+   "year": "1980",
+   "audio": "music/1345663-14618309.mp3",
+   "track": "Once in a Lifetime",
+   "deezer_album_id": "1345663",
+   "cover": "covers/1345663.jpg"
+  },
+  {
+   "title": "Appetite for Destruction",
+   "artist": "Guns N' Roses",
+   "year": "1987",
+   "audio": "music/66644272-518458172.mp3",
+   "track": "Sweet Child O' Mine",
+   "deezer_album_id": "66644272",
+   "cover": "covers/66644272.jpg"
+  },
+  {
+   "title": "Hounds of Love",
+   "artist": "Kate Bush",
+   "year": "1985",
+   "audio": "music/413452427-2173954687.mp3",
+   "track": "Running Up That Hill (A Deal With God)",
+   "deezer_album_id": "413452427",
+   "cover": "covers/413452427.jpg"
+  },
+  {
+   "title": "It Takes a Nation of Millions to Hold Us Back",
+   "artist": "Public Enemy",
+   "year": "1988",
+   "audio": "music/70821132-541882812.mp3",
+   "track": "Terminator X To The Edge Of Panic",
+   "deezer_album_id": "70821132",
+   "cover": "covers/70821132.jpg"
+  },
+  {
+   "title": "The Joshua Tree",
+   "artist": "U2",
+   "year": "1987",
+   "audio": "music/104260-925802.mp3",
+   "track": "With Or Without You (Remastered 2007)",
+   "deezer_album_id": "104260",
+   "cover": "covers/104260.jpg"
+  },
+  {
+   "title": "Like a Virgin",
+   "artist": "Madonna",
+   "year": "1984",
+   "audio": "music/81931-678336.mp3",
+   "track": "Like a Virgin",
+   "deezer_album_id": "81931",
+   "cover": "covers/81931.jpg"
+  },
+  {
+   "title": "Master of Puppets",
+   "artist": "Metallica",
+   "year": "1986",
+   "audio": "music/51188172-425695572.mp3",
+   "track": "Master Of Puppets (Remastered)",
+   "deezer_album_id": "51188172",
+   "cover": "covers/51188172.jpg"
+  },
+  {
+   "title": "Graceland",
+   "artist": "Paul Simon",
+   "year": "1986",
+   "audio": "music/3095481-32139721.mp3",
+   "track": "Graceland",
+   "deezer_album_id": "3095481",
+   "cover": "covers/3095481.jpg"
+  },
+  {
+   "title": "Purple Rain",
+   "artist": "Prince & The Revolution",
+   "year": "1984",
+   "audio": "music/587849692-2806039672.mp3",
+   "track": "When Doves Cry",
+   "deezer_album_id": "587849692",
+   "cover": "covers/587849692.jpg"
+  },
+  {
+   "title": "The Queen Is Dead",
+   "artist": "The Smiths",
+   "year": "1986",
+   "audio": "music/1261474-13785967.mp3",
+   "track": "I Know It's Over (2011 Remaster)",
+   "deezer_album_id": "1261474",
+   "cover": "covers/1261474.jpg"
+  },
+  {
+   "title": "Back in Black",
+   "artist": "AC/DC",
+   "year": "1980",
+   "audio": "music/9410100-92720046.mp3",
+   "track": "Back In Black",
+   "deezer_album_id": "9410100",
+   "cover": "covers/9410100.jpg"
+  },
+  {
+   "title": "Doolittle",
+   "artist": "Pixies",
+   "year": "1989",
+   "audio": "music/106387-945411.mp3",
+   "track": "Hey",
+   "deezer_album_id": "106387",
+   "cover": "covers/106387.jpg"
+  },
+  {
+   "title": "Born in the U.S.A.",
+   "artist": "Bruce Springsteen",
+   "year": "1984",
+   "audio": "music/1440805-15586246.mp3",
+   "track": "Dancing In the Dark",
+   "deezer_album_id": "1440805",
+   "cover": "covers/1440805.jpg"
+  },
+  {
+   "title": "Brothers in Arms",
+   "artist": "Dire Straits",
+   "year": "1985",
+   "audio": "music/8558461-84885581.mp3",
+   "track": "Money for Nothing",
+   "deezer_album_id": "8558461",
+   "cover": "covers/8558461.jpg"
+  }
+ ],
+ "style": "bars",
+ "font": "grotesk",
+ "mode": "light"
+}

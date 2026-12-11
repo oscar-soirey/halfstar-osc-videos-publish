@@ -190,22 +190,34 @@ def seg_recap(img, t, sp):
     items = sp['items']
     n = len(items)
     half = (n + 1) // 2
+    gap = 620 / max(1, half - 1) if half > 1 else 120
+    sc = min(1.0, gap / 118)          # 15 albums (8 lignes) : tout est réduit pour que les lignes ne se chevauchent pas
+
+    def fit(txt, size, maxw, kind):
+        size = int(size)
+        while size > 22 and text_w(txt, size, kind) > maxw:
+            size -= 2
+        while text_w(txt, size, kind) > maxw and len(txt) > 4:   # en dernier recours : coupe avec points de suspension
+            txt = txt[:-2].rstrip() + '…'
+        return txt, size
+
     for k, it in enumerate(items):
         col, row = (0, k) if k < half else (1, k - half)
         x0 = 140 + col * 860
-        y = 320 + row * (620 / max(1, half - 1) if half > 1 else 0)
+        y = 320 + row * (gap if half > 1 else 0)
         q = ease_out(prog(t, .5 + .18 * k, .9 + .18 * k))
         num = f'{k + 1}'
-        draw_text(img, num, x0 + 30, y + (1 - q) * 20, 64, grad=True, alpha=q, kind='title')
+        draw_text(img, num, x0 + 30, y + (1 - q) * 20, int(64 * sc), grad=True, alpha=q, kind='title')
         tx = x0 + 100
         if has_cover(it.get('cover')):
-            paste_cover(img, it['cover'], x0 + 148, y + 8 + (1 - q) * 20, 100, alpha=q)
-            tx = x0 + 220
-        txt = f"{it['title']}"
-        s = fit_size(txt, 52, x0 + 790 - tx, 'title')
-        draw_text(img, txt, tx + text_w(txt, s, 'title') / 2, y - 18 + (1 - q) * 20, s, alpha=q, kind='title')
-        sub = it['artist']
-        draw_text(img, sub, tx + text_w(sub, 34) / 2, y + 32 + (1 - q) * 20, 34, fill=GREY, alpha=q)
+            cs = int(100 * sc)
+            paste_cover(img, it['cover'], x0 + 98 + cs / 2, y + 8 * sc + (1 - q) * 20, cs, alpha=q)
+            tx = x0 + 120 + cs
+        maxw = x0 + 790 - tx
+        txt, s = fit(f"{it['title']}", 52 * sc, maxw, 'title')
+        draw_text(img, txt, tx + text_w(txt, s, 'title') / 2, y - 18 * sc + (1 - q) * 20, s, alpha=q, kind='title')
+        sub, s2 = fit(it['artist'], 34 * sc, maxw, 'body')
+        draw_text(img, sub, tx + text_w(sub, s2) / 2, y + 30 * sc + (1 - q) * 20, s2, fill=GREY, alpha=q)
     f_ = prog(t, .8 + .18 * n, 1.2 + .18 * n)
     draw_text(img, f'Rate all {n} on halfstar-app.com, it\u2019s free.', W / 2, 1035, 40, fill=mv.TEXT_ACCENT, alpha=f_)
 
