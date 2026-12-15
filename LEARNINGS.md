@@ -2,6 +2,30 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-15 (mardi, cycle 004)
+
+**Mesure du Short 003** (app_demo blind test pop, publié le 11/12 à 21:30, mesuré à +84 h) : récompense **0,458** (001 : 0,484 ; 002 : 0,481).
+- Instagram : 115 vues, 101 comptes atteints, 2 j'aime, 0 commentaire, 3,9 s de visionnage moyen (37 %), 63 % de skip
+  (meilleur skip des 3 posts, mais moins d'interactions : sans album à noter, rien à répondre).
+- YouTube Short : 6 vues (2 engagées), 79,6 % de la vidéo regardée en moyenne (Windsor renvoie average_view_duration = 0 :
+  temps moyen recalculé = 79,6 % × 10,33 s ≈ 8,2 s).
+- **TikTok : 0 vue après 84 h**, 3e post de suite. Exclu de la récompense. Toujours à vérifier par Oscar dans l'app TikTok
+  (vidéos privées ? compte restreint ?). Les 3 posts via Buffer : 1, 3, 0 vues ; avant (à la main) : 211-239.
+- Pas de musique générique (assets/music/ absent) : l'app_demo sans musique a la plus faible récompense, cohérent.
+- L002 (vidéo longue) : mesure vendredi (≥ 72 h ; pas encore dans les données Windsor YouTube ce matin).
+
+**Cycle 004** : `learn.py choose` (exploration forcée) → `top3` / r&b / 19:00 / `silk` / `site` / `normal` / `light`.
+#1 The Miseducation of Lauryn Hill (1998), #2 Voodoo (D'Angelo, 2000), #3 channel ORANGE (Frank Ocean, 2012) ;
+extraits Ex-Factor, Untitled (How Does It Feel), Lost. Aucun des trois dans le catalogue Halfstar. Vidéo 14,6 s, −18 dB moyen.
+- **Wildcard** : appel à contester le classement (« Wrong order? Fix it in the comments. ») + classement écrit dans la légende.
+- **Effets sonores** : `assets/sfx/` toujours absent → pings intégrés. Bibliothèque Freesound CC0 à remplir par Oscar.
+- Correctif : un titre long (« The Miseducation of Lauryn Hill ») débordait dans le top3 → coupé sur 2 lignes.
+- Note : sur Instagram, « #3 », « #2 », « #1 » dans la légende sont lus comme hashtags ; écrire « No. 3 » la prochaine fois.
+- Programmé aujourd'hui 19:00 sur Instagram (reel), TikTok et YouTube Shorts.
+
+**Ce qu'on retient** : 3 posts, récompenses 0,46-0,48 : encore du bruit. Les formats qui demandent une réponse (note, A ou B)
+font plus d'interactions que la démo de l'app. Instagram stable (115-140 vues) ; le blocage TikTok est le vrai frein.
+
 ## 2026-12-11 (vendredi, cycle 003 + vidéo longue L002)
 
 **Mesure du Short 002** (versus Strokes / Interpol, publié le 8/12 à 12:30, mesuré à +67 h) : récompense **0,481** (001 : 0,484).

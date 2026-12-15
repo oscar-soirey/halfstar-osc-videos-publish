@@ -286,7 +286,47 @@
     "tiktok": "6b1ba1e9f8a960ad80f3b2d9",
     "youtube": "6b1ba1e9d26164b7b9f10509"
    },
-   "scheduled_for": "2026-12-11T21:30:00+01:00"
+   "scheduled_for": "2026-12-11T21:30:00+01:00",
+   "metrics": {
+    "instagram": {
+     "views": 115,
+     "likes": 2,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 3.855,
+     "new_followers": 0,
+     "reach": 101,
+     "skip_rate": 0.631,
+     "media_id": "18014456591988454"
+    },
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 0,
+     "new_followers": 0,
+     "raw_views": 0,
+     "video_id": "7718146634332294439",
+     "note": "0 vue après 84 h : 3e post TikTok de suite sans distribution, exclu de la récompense"
+    },
+    "youtube": {
+     "views": 2,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 8.23,
+     "new_followers": 0,
+     "raw_views": 6,
+     "video": "urKTOymYbFU",
+     "note": "average_view_duration à 0 dans Windsor, avg_watch_s = 79,6 % x 10,33 s"
+    }
+   },
+   "reward": 0.4576,
+   "measured_at": "2026-12-15T07:07:59Z"
   },
   {
    "id": "L002",
@@ -313,6 +353,62 @@
     "youtube": "6b1ba82df8a960ad80f52a00"
    },
    "scheduled_for": "2026-12-12T17:00:00+01:00"
+  },
+  {
+   "id": "004",
+   "date": "2026-12-15",
+   "arms": {
+    "template": "top3",
+    "genre": "r&b",
+    "slot": "19:00",
+    "style": "silk",
+    "font": "site",
+    "pace": "normal",
+    "mode": "light"
+   },
+   "why": "learn.py choose : exploration forcée sur toutes les dimensions",
+   "wildcard": "appel à commenter en contestation du classement (« Wrong order? Fix it in the comments. ») + classement visible dans la légende",
+   "spec": "specs/004-top3-rnb.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/004-top3-rnb.mp4",
+   "duration_s": 14.6,
+   "hook": [
+    "3 R&B albums",
+    "that still",
+    "sound new"
+   ],
+   "albums": [
+    {
+     "title": "The Miseducation of Lauryn Hill",
+     "artist": "Lauryn Hill",
+     "year": "1998",
+     "track": "Ex-Factor"
+    },
+    {
+     "title": "Voodoo",
+     "artist": "D'Angelo",
+     "year": "2000",
+     "track": "Untitled (How Does It Feel)"
+    },
+    {
+     "title": "channel ORANGE",
+     "artist": "Frank Ocean",
+     "year": "2012",
+     "track": "Lost"
+    }
+   ],
+   "music": "extraits Deezer : Lost (Frank Ocean), Untitled (How Does It Feel) (D'Angelo), Ex-Factor (Lauryn Hill)",
+   "sfx": "effets intégrés de make_video.py (pings aux transitions) ; bibliothèque assets/sfx/ toujours absente",
+   "captions": {
+    "instagram": "3 R&B albums that still sound new: #3 channel ORANGE ... Wrong order? Fix it in the comments 👇 ...",
+    "tiktok": "3 R&B albums that still sound new. Wrong order? Fix it in the comments 👇 ...",
+    "youtube": "... (titre : 3 R&B albums that still sound new. Wrong order? #shorts)"
+   },
+   "buffer_ids": {
+    "instagram": "6b20e877ef0a7640d3d63d84",
+    "tiktok": "6b20e87874ffe4dab4621e1e",
+    "youtube": "6b20e878dc6fd2a39f4416bc"
+   },
+   "scheduled_for": "2026-12-15T19:00:00+01:00"
   }
  ],
  "dims_long": {
