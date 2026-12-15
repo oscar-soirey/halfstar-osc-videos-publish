@@ -318,6 +318,29 @@ def build_audio(path, sp):
         if i < n:
             fx[i:i + m] += s_[:n - i]
     T = float(sp.get('timer', 8))
+    if au.have_sfx():                    # effets CC0 de assets/sfx/ (tools/fetch_sfx.py), ~15 dB sous la musique
+        v = .16 if have else .45
+        kw = 0
+        for a, b, f, arg in TL:
+            if f is seg_item:
+                au.hit(fx, au.sfx('whoosh', kw), max(0, a - .12), vol=v, maxdur=.9)
+                au.hit(fx, au.sfx('pop', kw), a + .1, vol=v * .7, maxdur=.5)
+                for s_ in range(int(T)):
+                    au.hit(fx, au.sfx('tick', 0), a + 1.2 + s_, vol=v * (.5 if s_ < T - 1 else .9), maxdur=.3)
+                au.hit(fx, au.sfx('chime', kw), a + 1.2 + T, vol=v, maxdur=1.5)
+                kw += 1
+            elif f is seg_intro:
+                au.hit(fx, au.sfx('riser', 0), a + 1.4, vol=v * .8, lead=1)
+                au.hit(fx, au.sfx('impact', 0), a + 1.4, vol=v, maxdur=1.4)
+            else:
+                au.hit(fx, au.sfx('whoosh', kw), max(0, a - .12), vol=v, maxdur=.9)
+                au.hit(fx, au.sfx('pop', kw + 1), a + .1, vol=v * .7, maxdur=.5)
+                kw += 1
+        buf = music + fx
+        pcm = (np.clip(buf, -1, 1) * 32767).astype('<i2')
+        with wave.open(path, 'wb') as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
+        return
     for a, b, f, arg in TL:
         if f is seg_item:
             ping(a + .1, 783.99, .16, 9)

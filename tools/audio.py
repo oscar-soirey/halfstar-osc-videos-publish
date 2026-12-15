@@ -38,3 +38,47 @@ def place(buf, clip, t0, t1, offset=0.0, vol=.6, fade_in=.4, fade_out=.7):
         env[-fo:] *= np.linspace(1, 0, fo)
     peak = np.max(np.abs(seg)) or 1.0
     buf[a:b] += seg / max(peak, .3) * vol * env
+
+
+# ---------- effets sonores CC0 (assets/sfx/, téléchargés par tools/fetch_sfx.py) ----------
+SFX_DIR = os.path.join(ROOT, 'assets', 'sfx')
+_SFX_CACHE = {}
+
+
+def sfx(prefix, k=0):
+    """Effet sonore <prefix>-<n>.mp3 (le k-ième, en boucle), normalisé à 1,0 de crête ; None si la bibliothèque est absente."""
+    try:
+        files = sorted(f for f in os.listdir(SFX_DIR) if f.startswith(prefix + '-') and f.endswith('.mp3'))
+    except OSError:
+        return None
+    if not files:
+        return None
+    f = files[k % len(files)]
+    if f not in _SFX_CACHE:
+        clip = load(os.path.join(SFX_DIR, f))
+        if clip is not None and len(clip):
+            clip = clip / (np.max(np.abs(clip)) or 1.0)
+        _SFX_CACHE[f] = clip
+    return _SFX_CACHE[f]
+
+
+def have_sfx():
+    return sfx('whoosh') is not None and sfx('pop') is not None
+
+
+def hit(buf, clip, t, vol=.2, maxdur=1.6, lead=0.0):
+    """Mixe l'effet dans buf à t secondes. lead > 0 : l'effet se termine à t (riser qui monte jusqu'à la coupe)."""
+    if clip is None or t < -2:
+        return
+    clip = clip[:int(maxdur * SR)].copy()
+    fo = min(len(clip) // 3, int(.12 * SR))
+    if fo:
+        clip[-fo:] *= np.linspace(1, 0, fo)
+    start = t - len(clip) / SR if lead else t
+    i = int(start * SR)
+    if i < 0:
+        clip = clip[-i:]
+        i = 0
+    n = min(len(clip), len(buf) - i)
+    if n > 0:
+        buf[i:i + n] += clip[:n] * vol

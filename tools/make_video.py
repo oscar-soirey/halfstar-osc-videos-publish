@@ -285,12 +285,36 @@ def music_plan(spec):
         s0 = SCENES[1][0]
         t1, t2 = s0 + .2 + 2.4, s0 + .2 + 4.8
         return [(it[2].get('audio'), 0.0, t1), (it[1].get('audio'), t1, t2), (it[0].get('audio'), t2, DUR)]
-    # vidéo sans album présenté (app_demo...) : musique générique fournie par Oscar (assets/music/)
-    return [(spec.get('music') or GENERIC_MUSIC[0], 0.0, DUR)]
+    # vidéo sans album présenté (app_demo...) : extrait Deezer d'un morceau (music_track) ou musique générique d'Oscar (assets/music/)
+    return [(spec.get('audio') or spec.get('music') or GENERIC_MUSIC[0], 0.0, DUR)]
 
 
 GENERIC_MUSIC = ['assets/music/confident-celebration.mp3', 'assets/music/launchpad.mp3', 'assets/music/bright-launch.mp3',
                  'assets/music/euphoric-groove.mp3', 'assets/music/main-groove.mp3']
+
+
+def sfx_mix(buf, spec, have_music):
+    """Effets CC0 de assets/sfx/ : riser avant l'ouverture, whoosh sur chaque coupe, pops sur les apparitions, impact à la
+    révélation, carillon final. Niveau d'environ -15 dB sous la musique (plus fort s'il n'y a pas de musique)."""
+    import audio as au
+    v = .16 if have_music else .45
+    k = 0
+    au.hit(buf, au.sfx('riser', 0), 1.0 / SPEED + .1, vol=v * .8, lead=1)
+    for t, j in ping_times(spec)[:5]:
+        au.hit(buf, au.sfx('pop', j), t / SPEED, vol=v * .7, maxdur=.5)
+    for i, (a0, _b) in enumerate(SCENES):
+        if i == 0:
+            continue
+        t = a0 / SPEED
+        if FUNCS[i] is scene3:
+            au.hit(buf, au.sfx('impact', 0), t, vol=v * 1.1, maxdur=1.4)
+            for j in range(9):
+                au.hit(buf, au.sfx('click', j), (a0 + .4 + .2 * j) / SPEED, vol=v * .5, maxdur=.4)
+        else:
+            au.hit(buf, au.sfx('whoosh', k), max(0, t - .12), vol=v, maxdur=.9)
+            au.hit(buf, au.sfx('pop', k + 2), t + .1, vol=v * .7, maxdur=.5)
+            k += 1
+    au.hit(buf, au.sfx('chime', 0), (SCENES[-1][0] + .55) / SPEED, vol=v * 1.1, maxdur=1.8)
 
 
 def build_audio(path, spec):
@@ -304,15 +328,18 @@ def build_audio(path, spec):
             have = True
             off = 0.0 if 'assets/music/' in (rel or '') else 6.0     # générique : depuis le début ; extrait : on saute l'intro
             au.place(buf, clip, a / SPEED, (b + (.3 if b < DUR else 0)) / SPEED, offset=off, vol=.6, fade_in=.25, fade_out=.6)
-    scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21]
-    fxv = .45 if have else 1.0
-    for t, k in ping_times(spec):
-        f = 523.25 * 2 ** (scale[k % len(scale)] / 12)
-        n = int(sr * .35)
-        tt = np.arange(n) / sr
-        s_ = (np.sin(2 * np.pi * f * tt) + .3 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 9) * .22 * fxv
-        i = int(t / SPEED * sr)
-        buf[i:i + n] += s_[:max(0, len(buf) - i)][:n]
+    if au.have_sfx():
+        sfx_mix(buf, spec, have)
+    else:                                           # bibliothèque assets/sfx/ absente : pings intégrés
+        scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21]
+        fxv = .45 if have else 1.0
+        for t, k in ping_times(spec):
+            f = 523.25 * 2 ** (scale[k % len(scale)] / 12)
+            n = int(sr * .35)
+            tt = np.arange(n) / sr
+            s_ = (np.sin(2 * np.pi * f * tt) + .3 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 9) * .22 * fxv
+            i = int(t / SPEED * sr)
+            buf[i:i + n] += s_[:max(0, len(buf) - i)][:n]
     pcm = (np.clip(buf, -1, 1) * 32767).astype('<i2')
     with wave.open(path, 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
