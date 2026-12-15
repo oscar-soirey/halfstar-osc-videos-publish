@@ -62,10 +62,18 @@ Garde le fond assez sombre pour que le texte blanc reste lisible (vérifie toujo
   - Si `fetch_music.py` échoue (code 2 : domaine bloqué, album introuvable) : remplace l'album introuvable par un autre ;
     si c'est le réseau qui bloque, vidéo courte publiée avec les effets sonores seuls (note-le dans LEARNINGS.md),
     **vidéo longue laissée en brouillon** dans Buffer et signalée dans le compte rendu.
-- **Vidéo sans album** (`app_demo`, annonces) : musique générique fournie par Oscar dans `assets/music/`
-  (`confident-celebration`, `launchpad`, `bright-launch`, `euphoric-groove`, `main-groove`), champ `"music"` de la spec ;
-  fais tourner les pistes (et note laquelle dans `wildcard` si c'est la variable testée).
-- Les petits effets sonores (pings, tic-tac du minuteur) restent, plus bas quand il y a de la musique.
+- **Vidéo sans album** (`app_demo`, annonces) : extrait Deezer d'un morceau connu, non francophone, lié au contenu de l'écran
+  (ex. morceau pop affiché dans le blind test). Ajoute à la spec `"music_track": {"artist": "...", "track": "..."}` :
+  `fetch_music.py` le télécharge (champ `audio`). Si Oscar a mis des musiques génériques dans `assets/music/`
+  (`confident-celebration`, `launchpad`, `bright-launch`, `euphoric-groove`, `main-groove`), le champ `"music"` de la spec
+  les utilise à la place. Sans rien de tout ça, la vidéo n'aurait que des effets : ne publie pas sans musique, prends un `music_track`.
+- **Effets sonores** : bibliothèque CC0 dans `assets/sfx/` (versionnée dans git, crédits dans `assets/sfx/CREDITS.md`),
+  remplie par `python3 tools/fetch_sfx.py` (Openverse -> Freesound, CC0 uniquement, domaines api.openverse.org et cdn.freesound.org).
+  Si le dossier est vide ou incomplet, lance `fetch_sfx.py` avant de générer la vidéo (Openverse limite le débit : le script attend
+  et réessaie tout seul). `make_video.py` / `make_long.py` les mixent automatiquement (~15 dB sous la musique) : riser avant l'ouverture,
+  whoosh sur chaque coupe, pops à l'apparition, impact à la révélation, tic-tac du minuteur, carillon final. Les pings intégrés ne servent
+  plus que de secours si `assets/sfx/` est absent. Pour ajouter une catégorie : `python3 tools/fetch_sfx.py --add "requête" nom`
+  puis l'utiliser avec `audio.sfx('nom', k)` / `audio.hit(...)`.
 - Droits : les extraits d'albums peuvent être repérés par Content ID (YouTube) ou coupés (Instagram/TikTok).
   Note dans LEARNINGS.md toute revendication, vidéo bloquée ou son coupé vus dans Buffer ou les stats.
 - Ne rien affirmer d'invérifiable sur Halfstar (pas de « no ads », pas de chiffres d'utilisateurs).
