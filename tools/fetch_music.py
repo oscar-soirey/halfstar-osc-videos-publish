@@ -10,6 +10,7 @@ Pour chaque album de la spec (champ racine title/artist, a/b de "versus", ou ite
   3. télécharge l'extrait dans music/<album deezer>-<morceau>.mp3 (cache : pas de retéléchargement) ;
   4. télécharge la pochette (1000x1000) dans covers/<album deezer>.jpg (cache, ignoré par git) ;
   5. écrit dans la spec : "audio", "track", "deezer_album_id", "cover".
+Vidéo sans album : champ "music_track" {artist, track} -> extrait Deezer de ce morceau (champ "audio").
 Aucune musique n'est jamais générée par le code : sans extrait, la vidéo n'a que les effets sonores.
 Les domaines api.deezer.com et *.dzcdn.net doivent être autorisés dans le réseau de la session.
 Code de sortie 2 si au moins un extrait manque.
@@ -98,6 +99,29 @@ def albums(spec):
     return [spec] if spec.get('title') else []
 
 
+def fetch_track(spec, force=False):
+    """Vidéo sans album (app_demo...) : spec["music_track"] = {"artist": ..., "track": ...} -> extrait Deezer du morceau, écrit "audio"."""
+    mt = spec.get('music_track')
+    if not mt:
+        return True
+    if spec.get('audio') and os.path.exists(os.path.join(ROOT, spec['audio'])) and not force:
+        return True
+    q = f'artist:"{mt["artist"]}" track:"{mt["track"]}"'
+    res = get_json('https://api.deezer.com/search/track?limit=10&q=' + urllib.parse.quote(q)).get('data', [])
+    res = [t for t in res if t.get('preview') and norm(t['title']).startswith(norm(mt['track']))
+           and norm(mt['artist']) in norm(t['artist']['name'])]
+    if not res:
+        print('  morceau introuvable sur Deezer :', mt); return False
+    t = max(res, key=lambda t: t.get('rank', 0))
+    os.makedirs(MUSIC, exist_ok=True)
+    rel = f"music/track-{t['id']}.mp3"
+    if force or not os.path.exists(os.path.join(ROOT, rel)):
+        download(t['preview'], os.path.join(ROOT, rel))
+    spec.update({'audio': rel, 'track': t['title']})
+    print(f"  ok musique {mt['artist']} - {t['title']} ({rel})")
+    return True
+
+
 if __name__ == '__main__':
     p = sys.argv[1]
     spec = json.load(open(p, encoding='utf-8'))
@@ -107,5 +131,9 @@ if __name__ == '__main__':
             ok &= fetch(it, '--force' in sys.argv)
         except Exception as e:          # réseau refusé, API indisponible...
             print('  échec', it.get('title'), ':', e); ok = False
+    try:
+        ok &= fetch_track(spec, '--force' in sys.argv)
+    except Exception as e:
+        print('  échec musique :', e); ok = False
     json.dump(spec, open(p, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     sys.exit(0 if ok else 2)
