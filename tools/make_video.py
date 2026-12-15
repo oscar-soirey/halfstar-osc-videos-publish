@@ -492,9 +492,22 @@ def scene_top3(img, t, sp):
         if cov:
             paste_cover(img, it['cover'], 340, y + (1 - p) * 40, 230, alpha=p)
         tx, tw = (790, 500) if cov else (650, 780)
-        draw_text(img, it['title'], tx, y - 34 + (1 - p) * 40, fit_size(it['title'], 84, tw, 'title'), alpha=p, kind='title')
+        title, dy = it['title'], (1 - p) * 40
+        ts = fit_size(title, 84, tw, 'title')
+        sub_y = y + 52
+        if text_w(title, ts, 'title') > tw and ' ' in title:
+            # titre trop long m\u00eame en petit : coup\u00e9 en 2 lignes au mot le plus proche du milieu
+            words = title.split()
+            cut = min(range(1, len(words)), key=lambda k: abs(len(' '.join(words[:k])) - len(title) / 2))
+            l1, l2 = ' '.join(words[:cut]), ' '.join(words[cut:])
+            ts = min(fit_size(l1, 64, tw, 'title'), fit_size(l2, 64, tw, 'title'))
+            draw_text(img, l1, tx, y - 62 + dy, ts, alpha=p, kind='title')
+            draw_text(img, l2, tx, y - 62 + ts + 4 + dy, ts, alpha=p, kind='title')
+            sub_y = y - 62 + 2 * ts + 34
+        else:
+            draw_text(img, title, tx, y - 34 + dy, ts, alpha=p, kind='title')
         sub = f"{it['artist']}  \u00b7  {it['year']}"
-        draw_text(img, sub, tx, y + 52 + (1 - p) * 40, fit_size(sub, 46, tw), fill=GREY, alpha=p)
+        draw_text(img, sub, tx, sub_y + dy, fit_size(sub, 46, tw), fill=GREY, alpha=p)
 
 
 @lru_cache(maxsize=8)

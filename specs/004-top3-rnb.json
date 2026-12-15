@@ -1,0 +1,46 @@
+{
+ "template": "top3",
+ "hook": [
+  "3 R&B albums",
+  "that still",
+  "sound new"
+ ],
+ "items": [
+  {
+   "title": "The Miseducation of Lauryn Hill",
+   "artist": "Lauryn Hill",
+   "year": "1998",
+   "audio": "music/47131362-400418882.mp3",
+   "track": "Ex-Factor",
+   "deezer_album_id": "47131362",
+   "cover": "covers/47131362.jpg"
+  },
+  {
+   "title": "Voodoo",
+   "artist": "D'Angelo",
+   "year": "2000",
+   "audio": "music/14949665-139102925.mp3",
+   "track": "Untitled (How Does It Feel)",
+   "deezer_album_id": "14949665",
+   "cover": "covers/14949665.jpg"
+  },
+  {
+   "title": "channel ORANGE",
+   "artist": "Frank Ocean",
+   "year": "2012",
+   "audio": "music/9908666-97328580.mp3",
+   "track": "Lost",
+   "deezer_album_id": "9908666",
+   "cover": "covers/9908666.jpg"
+  }
+ ],
+ "cta1": "Wrong order?",
+ "cta2": [
+  "Fix it in the",
+  "comments."
+ ],
+ "style": "silk",
+ "font": "site",
+ "pace": "normal",
+ "mode": "light"
+}
