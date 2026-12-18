@@ -2,6 +2,42 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-18 (vendredi, cycle 005 + vidéo longue L003)
+
+**Mesure du Short 004** (top3 R&B, publié le 15/12 à 19:00, mesuré à +61 h) : récompense **0,539**, la meilleure à ce jour
+(001 : 0,484 ; 002 : 0,481 ; 003 : 0,458), calculée sur Instagram seul.
+- Instagram : 77 vues, 65 comptes atteints, 4 j'aime, 0 commentaire, **11,0 s de visionnage moyen (75 % de la vidéo, record)**,
+  75 % de skip. Moins de portée que 002/003 mais ceux qui restent regardent jusqu'au bout (3 pochettes révélées une à une).
+  Le « Wrong order? » n'a déclenché aucun commentaire.
+- YouTube Short : quota YouTube de Windsor épuisé à 8h, puis aucune ligne pour of4BjhQ6YPg à 9h (retard de YouTube Analytics) ;
+  Buffer indique 0 vue au 17/12. **À remesurer mardi** (champ `remeasure_youtube` dans state/posts.json).
+- **TikTok : 0 vue pour le post Buffer (4e de suite).** Oscar a republié à la main 001 à 004 les 16 et 17/12 : 224 à 233 vues chacune,
+  1,3 à 2,3 s de visionnage moyen (rate_this TPAB le mieux retenu : 2,27 s, 3,3 % complets). Ça confirme que **le problème vient
+  de la publication via Buffer**, pas du contenu ni du compte. Les republications manuelles ne sont pas comptées dans les récompenses.
+- **L002** (vidéo longue 80s, publiée le 12/12) : aucune ligne Windsor non plus (même retard), Buffer indique 1 vue. Mesure reportée à vendredi prochain.
+
+**Cycle 005** : `learn.py choose` → `quick` / electronic / 12:30 / `bars` / `grotesk` / `normal` / `light`
+(exploration forcée sauf pace et mode, en UCB). « The Fat of the Land » (The Prodigy, 1997), extrait Breathe. Pas dans le catalogue Halfstar.
+Accroche « 1997 called. / It wants / a rating. ». Vidéo 8 s.
+- **Wildcard** : légende ultra-courte (une question + 3 hashtags, pas de phrase sur Halfstar ; lien gardé sur YouTube).
+- **Effets sonores** : première vidéo avec la bibliothèque CC0 `assets/sfx/` (15 sons Freesound, tous CC0 dans CREDITS.md) :
+  riser, pops, impact, clics, whoosh, chime. Niveau mesuré −15,5 dB (Breathe est très compressé) → baissé de 4 dB : **−19,5 dB moyen**, pas de silence.
+- Programmé aujourd'hui 12:30 sur Instagram (reel), TikTok et YouTube Shorts (statut scheduled).
+
+**Vidéo longue L003** : `choose --long` (exploration forcée) → anniversary / 15 / Sun 11:00 / `halo` / `site` / timer 10 s / `dark`.
+15 albums qui ont 10, 20, 30 ou 40 ans en 2026, en alternant 2006 / 1986 / 2016 / 1996 : Back to Black, Licensed to Ill, Blonde, The Score,
+The Black Parade, So, Blackstar, Endtroducing....., FutureSex/LoveSounds, Raising Hell, Lemonade, Odelay, Stadium Arcadium,
+A Moon Shaped Pool, Slippery When Wet. 15/15 extraits Deezer, aucun dans le catalogue Halfstar. 3 min 53, −18,2 dB moyen, effets CC0
+(whoosh, pops, tic-tac, chime, riser + impact à mi-parcours). Récapitulatif à 15 lignes lisible.
+- **Wildcard** : titre YouTube en question (« Which of These 15 Albums Turning 10 to 40 Gets Your 5 Stars? »).
+- Programmée dimanche 20/12 à 11:00 (regularVideo). Aucune vidéo longue en brouillon (les 2 brouillons Buffer restants sont les anciens
+  posts « Or Noir » d'avant l'automatisation, laissés tels quels).
+
+**Ce qu'on retient** : le top3 retient le mieux sur Instagram (révélation progressive = raison de rester). Les vidéos longues
+n'ont quasi pas d'audience (1 vue chacune) : les Shorts portent la chaîne. TikTok via Buffer reste à 0 vue alors que les mêmes vidéos
+postées à la main font ~230 vues : **à régler côté Buffer/TikTok** (réglage de confidentialité par défaut de l'intégration ?).
+Note : Buffer renvoie `notifySubscribers: false` sur les vidéos YouTube passées même quand on envoie true.
+
 ## 2026-12-15 (mardi, cycle 004)
 
 **Mesure du Short 003** (app_demo blind test pop, publié le 11/12 à 21:30, mesuré à +84 h) : récompense **0,458** (001 : 0,484 ; 002 : 0,481).

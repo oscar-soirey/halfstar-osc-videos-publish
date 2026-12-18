@@ -352,7 +352,10 @@
    "buffer_ids": {
     "youtube": "6b1ba82df8a960ad80f52a00"
    },
-   "scheduled_for": "2026-12-12T17:00:00+01:00"
+   "scheduled_for": "2026-12-12T17:00:00+01:00",
+   "platform_ids": {
+    "youtube": "9chKKEIfR8s"
+   }
   },
   {
    "id": "004",
@@ -408,7 +411,119 @@
     "tiktok": "6b20e87874ffe4dab4621e1e",
     "youtube": "6b20e878dc6fd2a39f4416bc"
    },
-   "scheduled_for": "2026-12-15T19:00:00+01:00"
+   "scheduled_for": "2026-12-15T19:00:00+01:00",
+   "metrics": {
+    "instagram": {
+     "views": 77,
+     "likes": 4,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 10.966,
+     "new_followers": 0,
+     "reach": 65,
+     "skip_rate": 0.746,
+     "media_id": "17986365174128857"
+    },
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 0,
+     "new_followers": 0,
+     "video_id": "7719593120245009697",
+     "note": "post Buffer : 0 vue après 61 h (4e de suite). Republication manuelle d'Oscar le 16/12 (7720015115055222019) : 233 vues, 1,3 s de visionnage moyen, 1,2 % complet ; non comptée (autre post, < 48 h)"
+    },
+    "youtube": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 0,
+     "new_followers": 0,
+     "video": "of4BjhQ6YPg",
+     "note": "Windsor : pas encore de ligne pour ce Short (quota épuisé puis données YouTube Analytics en retard) ; Buffer indique 0 vue au 17/12. À remesurer mardi."
+    }
+   },
+   "reward": 0.5388,
+   "measured_at": "2026-12-18T08:00:50Z",
+   "platform_ids": {
+    "instagram": "17986365174128857",
+    "tiktok": "7719593120245009697",
+    "youtube": "of4BjhQ6YPg"
+   },
+   "remeasure_youtube": true
+  },
+  {
+   "id": "005",
+   "date": "2026-12-18",
+   "arms": {
+    "template": "quick",
+    "genre": "electronic",
+    "slot": "12:30",
+    "style": "bars",
+    "font": "grotesk",
+    "pace": "normal",
+    "mode": "light"
+   },
+   "why": "learn.py choose : exploration forcée (template, genre, slot, style, font) ; UCB pour pace et mode",
+   "wildcard": "légende ultra-courte : une seule question + 3 hashtags, sans phrase sur Halfstar (lien gardé seulement sur YouTube) ; accroche « 1997 called. It wants a rating. »",
+   "spec": "specs/005-quick-prodigy.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/005-quick-prodigy.mp4",
+   "duration_s": 8.0,
+   "hook": [
+    "1997 called.",
+    "It wants",
+    "a rating."
+   ],
+   "album": {
+    "title": "The Fat of the Land",
+    "artist": "The Prodigy",
+    "year": "1997",
+    "track": "Breathe"
+   },
+   "music": "extrait Deezer : Breathe (The Prodigy)",
+   "sfx": "bibliothèque assets/sfx/ CC0 (première utilisation) : riser, pops, impact, clics, whoosh, chime ; niveau moyen −19,5 dB après −4 dB de gain",
+   "captions": {
+    "instagram": "1997 called. Your rating for The Fat of the Land, from 0.5 to 5? 👇 #theprodigy #electronicmusic #albumreview",
+    "tiktok": "1997 called. Your rating for The Fat of the Land, from 0.5 to 5? 👇 #theprodigy #electronicmusic #musictok",
+    "youtube": "... + https://halfstar-app.com (titre : 1997 called. Rate The Fat of the Land by The Prodigy #shorts)"
+   },
+   "buffer_ids": {
+    "instagram": "6b24dc7253ff05cb290b5767",
+    "tiktok": "6b24dc7353ff05cb290b576a",
+    "youtube": "6b24dc7393eccca857bc48df"
+   },
+   "scheduled_for": "2026-12-18T12:30:00+01:00"
+  },
+  {
+   "id": "L003",
+   "kind": "long",
+   "date": "2026-12-18",
+   "arms": {
+    "theme": "anniversary",
+    "count": "15",
+    "slot": "Sun 11:00",
+    "style": "halo",
+    "font": "site",
+    "timer": "10",
+    "mode": "dark"
+   },
+   "why": "learn.py choose --long : exploration forcée sur toutes les dimensions",
+   "wildcard": "titre YouTube en question (« Which of These 15 Albums Turning 10 to 40 Gets Your 5 Stars? ») au lieu d'une affirmation",
+   "spec": "specs/L003-rate-15-anniversary-albums.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/L003-rate-15-anniversary-albums.mp4",
+   "duration_s": 232.7,
+   "title": "Which of These 15 Albums Turning 10 to 40 Gets Your 5 Stars?",
+   "music": "extraits Deezer de chaque album (fetch_music.py), 15/15",
+   "sfx": "bibliothèque assets/sfx/ CC0 : riser, whoosh, pops, impact, tic-tac, chime ; niveau moyen −18,2 dB",
+   "buffer_ids": {
+    "youtube": "6b24defb4242b7afb634eab6"
+   },
+   "scheduled_for": "2026-12-20T11:00:00+01:00"
   }
  ],
  "dims_long": {
