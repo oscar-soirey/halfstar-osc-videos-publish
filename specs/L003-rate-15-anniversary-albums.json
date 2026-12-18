@@ -1,0 +1,150 @@
+{
+ "kind": "long",
+ "template": "rate_along",
+ "title_lines": [
+  "Rate these 15 albums",
+  "turning 10, 20, 30, 40"
+ ],
+ "theme": "ANNIVERSARIES 2026",
+ "timer": 10,
+ "items": [
+  {
+   "title": "Back to Black",
+   "artist": "Amy Winehouse",
+   "year": "2006",
+   "audio": "music/217795-2176856.mp3",
+   "track": "Back To Black",
+   "deezer_album_id": "217795",
+   "cover": "covers/217795.jpg"
+  },
+  {
+   "title": "Licensed to Ill",
+   "artist": "Beastie Boys",
+   "year": "1986",
+   "audio": "music/117211-1085497.mp3",
+   "track": "No Sleep Till Brooklyn",
+   "deezer_album_id": "117211",
+   "cover": "covers/117211.jpg"
+  },
+  {
+   "title": "Blonde",
+   "artist": "Frank Ocean",
+   "year": "2016",
+   "audio": "music/344137457-1856864557.mp3",
+   "track": "Nights",
+   "deezer_album_id": "344137457",
+   "cover": "covers/344137457.jpg"
+  },
+  {
+   "title": "The Score",
+   "artist": "Fugees",
+   "year": "1996",
+   "audio": "music/93144412-663019002.mp3",
+   "track": "Killing Me Softly with His Song",
+   "deezer_album_id": "93144412",
+   "cover": "covers/93144412.jpg"
+  },
+  {
+   "title": "The Black Parade",
+   "artist": "My Chemical Romance",
+   "year": "2006",
+   "audio": "music/81797-676573.mp3",
+   "track": "Welcome to the Black Parade",
+   "deezer_album_id": "81797",
+   "cover": "covers/81797.jpg"
+  },
+  {
+   "title": "So",
+   "artist": "Peter Gabriel",
+   "year": "1986",
+   "audio": "music/70207592-538709072.mp3",
+   "track": "Sledgehammer (2012 Remaster)",
+   "deezer_album_id": "70207592",
+   "cover": "covers/70207592.jpg"
+  },
+  {
+   "title": "Blackstar",
+   "artist": "David Bowie",
+   "year": "2016",
+   "audio": "music/415407217-2182347897.mp3",
+   "track": "Lazarus",
+   "deezer_album_id": "415407217",
+   "cover": "covers/415407217.jpg"
+  },
+  {
+   "title": "Endtroducing.....",
+   "artist": "DJ Shadow",
+   "year": "1996",
+   "audio": "music/388025577-2075765167.mp3",
+   "track": "Building Steam With A Grain Of Salt",
+   "deezer_album_id": "388025577",
+   "cover": "covers/388025577.jpg"
+  },
+  {
+   "title": "FutureSex/LoveSounds",
+   "artist": "Justin Timberlake",
+   "year": "2006",
+   "audio": "music/73561-565127.mp3",
+   "track": "SexyBack (feat. Timbaland)",
+   "deezer_album_id": "73561",
+   "cover": "covers/73561.jpg"
+  },
+  {
+   "title": "Raising Hell",
+   "artist": "Run-DMC",
+   "year": "1986",
+   "audio": "music/107638-958803.mp3",
+   "track": "Walk This Way (feat. Aerosmith)",
+   "deezer_album_id": "107638",
+   "cover": "covers/107638.jpg"
+  },
+  {
+   "title": "Lemonade",
+   "artist": "Beyoncé",
+   "year": "2016",
+   "audio": "music/94528282-669486732.mp3",
+   "track": "Formation",
+   "deezer_album_id": "94528282",
+   "cover": "covers/94528282.jpg"
+  },
+  {
+   "title": "Odelay",
+   "artist": "Beck",
+   "year": "1996",
+   "audio": "music/150702902-971422902.mp3",
+   "track": "Where It's At",
+   "deezer_album_id": "150702902",
+   "cover": "covers/150702902.jpg"
+  },
+  {
+   "title": "Stadium Arcadium",
+   "artist": "Red Hot Chili Peppers",
+   "year": "2006",
+   "audio": "music/82107-680518.mp3",
+   "track": "Snow (Hey Oh)",
+   "deezer_album_id": "82107",
+   "cover": "covers/82107.jpg"
+  },
+  {
+   "title": "A Moon Shaped Pool",
+   "artist": "Radiohead",
+   "year": "2016",
+   "audio": "music/14879823-138540791.mp3",
+   "track": "Burn the Witch",
+   "deezer_album_id": "14879823",
+   "cover": "covers/14879823.jpg"
+  },
+  {
+   "title": "Slippery When Wet",
+   "artist": "Bon Jovi",
+   "year": "1986",
+   "audio": "music/70200002-538660022.mp3",
+   "track": "Livin' On A Prayer",
+   "deezer_album_id": "70200002",
+   "cover": "covers/70200002.jpg"
+  }
+ ],
+ "style": "halo",
+ "font": "site",
+ "mode": "dark"
+}
