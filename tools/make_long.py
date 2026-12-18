@@ -3,6 +3,7 @@
 
 Usage : python3 tools/make_long.py spec.json sortie.mp4 [--frame T sortie.png]
         python3 tools/make_long.py spec.json x --duration | --chapters
+        python3 tools/make_long.py spec.json x --thumbnail thumbnails/L00N.jpg   (miniature YouTube 1280x720)
 
 Template "rate_along" : le spectateur note une liste d'albums avec un minuteur.
 spec.json :
@@ -290,6 +291,44 @@ def frame(t, sp):
 
 
 # ---------- audio : extrait de l'album présenté (aucune musique générée) + petits effets ----------
+def thumbnail(sp, out):
+    """Miniature YouTube 1280x720 (JPEG < 2 Mo) : titre court à gauche, éventail de pochettes à droite, logo officiel.
+    Texte : sp["thumb_lines"] (2 lignes courtes, la 2e en accent) sinon ["RATE THESE", "<N> ALBUMS"].
+    Pochettes : sp["thumb_covers"] (indices dans items, 3 max) sinon les 3 premières disponibles."""
+    n = len(sp['items'])
+    base = shaders.render(mv.STYLE, 4.0, W, H, mv.MODE) if (mv.STYLE != 'mesh' or mv.MODE == 'light') else BACKDROP
+    img = base.copy().convert('RGB')
+    # pochettes : la 1re au premier plan, au centre de l'éventail
+    idx = sp.get('thumb_covers') or [k for k, it in enumerate(sp['items']) if has_cover(it.get('cover'))][:3]
+    covs = [sp['items'][k]['cover'] for k in idx if has_cover(sp['items'][k].get('cover'))][:3]
+    if len(covs) < 1:
+        raise SystemExit('miniature : aucune pochette disponible (lance tools/fetch_music.py sur la spec)')
+    spots = [(1430, 560, 580)] if len(covs) == 1 else \
+            [(1400, 590, 520), (1620, 480, 440)] if len(covs) == 2 else \
+            [(1430, 590, 520), (1230, 470, 400), (1660, 470, 400)]
+    for c, (cx, cy, s) in reversed(list(zip(covs, spots))):
+        paste_cover(img, c, cx, cy, s)
+    # texte à gauche (gros, lisible en petit)
+    l1, l2 = (sp.get('thumb_lines') or ['RATE THESE', f'{n} ALBUMS'])[:2]
+    cx, maxw = 500, 860
+    s1 = fit_size(l1, 150, maxw, 'title')
+    s2 = fit_size(l2, 210, maxw, 'title')
+    y1 = 470
+    draw_text(img, l1, cx, y1, s1, kind='title')
+    draw_text(img, l2, cx, y1 + s1 * .55 + s2 * .62, s2, kind='title', grad=True)
+    stars_row(img, y1 + s1 * .55 + s2 * 1.2 + 90, 62, 150, amount=4.5, cx=cx)
+    logo = asset(mv.LOGO)
+    if logo is not None:
+        paste_asset(img, logo, cx, 230, 90)
+    img = img.resize((1280, 720), Image.LANCZOS)
+    q = 92
+    while True:
+        img.save(out, 'JPEG', quality=q, optimize=True)
+        if os.path.getsize(out) < 1_900_000 or q <= 60:
+            break
+        q -= 8
+
+
 def build_audio(path, sp):
     sr = au.SR
     n = int(sr * (DUR + .5))
@@ -370,6 +409,9 @@ def main():
     if '--frame' in sys.argv:
         i = sys.argv.index('--frame')
         frame(float(sys.argv[i + 1]), sp).save(sys.argv[i + 2])
+        return
+    if '--thumbnail' in sys.argv:     # miniature YouTube : make_long.py spec.json x --thumbnail thumbnails/L00N.jpg
+        thumbnail(sp, sys.argv[sys.argv.index('--thumbnail') + 1])
         return
     if '--duration' in sys.argv:
         print(round(DUR, 2)); return
