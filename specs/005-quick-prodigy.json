@@ -1,0 +1,20 @@
+{
+ "template": "quick",
+ "hook": [
+  "1997 called.",
+  "It wants",
+  "a rating."
+ ],
+ "label": "QUICK RATING",
+ "title": "The Fat of the Land",
+ "artist": "The Prodigy",
+ "year": "1997",
+ "style": "bars",
+ "font": "grotesk",
+ "pace": "normal",
+ "mode": "light",
+ "audio": "music/6509072-66539390.mp3",
+ "track": "Breathe",
+ "deezer_album_id": "6509072",
+ "cover": "covers/6509072.jpg"
+}
