@@ -160,7 +160,11 @@
     }
    },
    "reward": 0.6291,
-   "measured_at": "2026-12-11T07:08:10Z"
+   "measured_at": "2026-12-11T07:08:10Z",
+   "thumbnail": "thumbnails/L001.jpg",
+   "platform_ids": {
+    "youtube": "aUMrZi2MEbc"
+   }
   },
   {
    "id": "002",
@@ -355,7 +359,8 @@
    "scheduled_for": "2026-12-12T17:00:00+01:00",
    "platform_ids": {
     "youtube": "9chKKEIfR8s"
-   }
+   },
+   "thumbnail": "thumbnails/L002.jpg"
   },
   {
    "id": "004",
@@ -523,7 +528,8 @@
    "buffer_ids": {
     "youtube": "6b24defb4242b7afb634eab6"
    },
-   "scheduled_for": "2026-12-20T11:00:00+01:00"
+   "scheduled_for": "2026-12-20T11:00:00+01:00",
+   "thumbnail": "thumbnails/L003.jpg"
   }
  ],
  "dims_long": {

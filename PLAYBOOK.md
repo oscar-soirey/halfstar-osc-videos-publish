@@ -174,8 +174,28 @@ La tâche planifiée tourne à 8h (heure de Paris) le mardi et le vendredi.
    "categoryId": "10", "privacy": "public", "madeForKids": false, "notifySubscribers": true}`, asset avec `thumbnailOffset: 3000`
    (écran titre), `mode: "customScheduled"`, `dueAt` au prochain samedi/dimanche à l'heure du `slot`, `saveToDraft: false`.
    Description : 1-2 phrases (comment jouer), chapitres, lien halfstar-app.com, « A new list every week. », 3-4 hashtags.
-6. **Mémoriser** : `learn.py add` avec `{"id": "L00N", "kind": "long", "date", "arms": {"theme","count","slot","style","font","timer","mode"}, "why", "wildcard",
-   "spec", "video_url", "duration_s", "title", "buffer_ids": {"youtube"}, "scheduled_for"}`, et une ligne dans LEARNINGS.md.
+6. **Miniature** (vidéos longues uniquement, jamais pour les Shorts) : après `fetch_music.py` (il faut les pochettes),
+   `python3 tools/make_long.py specs/L00N-slug.json x --thumbnail thumbnails/L00N.jpg` → JPEG 1280x720 de moins de 2 Mo :
+   logo officiel, « RATE THESE / N ALBUMS » (ou `thumb_lines` de la spec, 2 lignes courtes en anglais, 3 mots max chacune),
+   4,5 étoiles, éventail de 3 pochettes (`thumb_covers` = indices dans `items` pour choisir les plus reconnaissables, sinon les 3 premières).
+   Regarde l'image (texte lisible, rien qui déborde, pas de chevauchement texte/pochettes), pousse-la sur `main` avec la vidéo
+   et vérifie que `https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/thumbnails/L00N.jpg` répond 200.
+   Buffer ne sait pas poser une miniature personnalisée : elle est appliquée **après la publication** (voir « Miniatures en attente »).
+   Une variation de miniature (texte, pochettes) peut servir de wildcard de la vidéo longue ; note-la dans `wildcard`.
+7. **Mémoriser** : `learn.py add` avec `{"id": "L00N", "kind": "long", "date", "arms": {"theme","count","slot","style","font","timer","mode"}, "why", "wildcard",
+   "spec", "video_url", "duration_s", "title", "buffer_ids": {"youtube"}, "scheduled_for", "thumbnail": "thumbnails/L00N.jpg"}`, et une ligne dans LEARNINGS.md.
+
+### Miniatures en attente (à chaque cycle, mardi et vendredi)
+
+Pour chaque post `"kind": "long"` de `state/posts.json` qui a un champ `thumbnail` mais pas `thumbnail_applied` :
+1. S'il n'est pas encore publié (Buffer `list_posts` : statut `scheduled`), ne fais rien, ce sera pour le cycle suivant.
+2. Sinon retrouve l'id de la vidéo YouTube (`platform_ids.youtube`, `metrics.youtube.video`, ou Windsor `get_data` connecteur `youtube`,
+   compte `157594`, champs `video, video_title, published_at`, par titre et date) et enregistre-le dans `platform_ids.youtube`.
+3. Applique la miniature avec Windsor `youtube_update_video_thumbnail` (`account` `157594`, `video_id`, `image_url` = URL raw de la miniature).
+4. Si ça marche : `"thumbnail_applied": "<date ISO>"`. Si ça échoue (chaîne non vérifiée pour les miniatures personnalisées, quota, image refusée) :
+   `"thumbnail_error": "<cause>"`, réessaie au cycle suivant (3 essais max, compteur `thumbnail_attempts`), et signale-le dans le compte rendu.
+   Ne touche jamais au reste de la vidéo (titre, description, confidentialité).
+5. Commit `state/posts.json` avec le reste du cycle.
 
 ## Formats (`tools/make_video.py`, champ `template`)
 
@@ -191,6 +211,7 @@ Exemples : `specs/examples/`. La dernière ligne de `hook` est mise en couleur d
 
 Vidéo longue (`tools/make_long.py`, `"kind": "long"`, `"template": "rate_along"`) :
 `title_lines[2]` (la 2e ligne en couleur d'accent), `theme` (étiquette en majuscules), `timer` (secondes par album, 8 par défaut),
+`thumb_lines[2]?`, `thumb_covers[3]?` (miniature, voir étape 6 de la vidéo longue),
 `items[10-15]{title,artist,year, audio?, track?, halfstar?{average,votes,url}, halfstar_best_track?}`. Structure : titre (6 s), règles (6,5 s), un écran par album avec minuteur,
 « Halfway there » au milieu, récapitulatif, écran de fin. Exemple : `specs/L001-rate-10-hiphop-classics.json`.
 
