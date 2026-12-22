@@ -2,6 +2,35 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-22 (mardi, cycle 006)
+
+**Mesure du Short 005** (quick The Prodigy, publié le 18/12 à 12:30, mesuré à +92 h) : récompense **0,525** (Instagram seul ;
+004 : 0,539 ; 001 : 0,484 ; 002 : 0,481 ; 003 : 0,458).
+- Instagram : **20 vues seulement** (15 comptes atteints, le plus bas à ce jour), 3 j'aime, 0 commentaire, 4,0 s de visionnage moyen
+  (50 % d'une vidéo de 8 s), 60 % de skip. Engagement élevé (15 %) mais portée très faible : la légende ultra-courte (wildcard)
+  n'a pas aidé la distribution, et le créneau 12:30 un vendredi avant les fêtes non plus. À ne pas généraliser.
+- YouTube Short (P6_Fu_n1omM) : **quota YouTube de Windsor épuisé à 8h**. Buffer indique 34 vues, 0 j'aime, sans temps de visionnage :
+  exclu de la récompense, `remeasure_youtube` pour vendredi. 004 (of4BjhQ6YPg) : Buffer indique 4 vues, toujours à remesurer.
+- **TikTok : 0 vue pour le post Buffer (5e de suite).** Les republications manuelles d'Oscar (16-17/12) restent à 225-234 vues.
+  Le problème de publication TikTok via Buffer n'est toujours pas réglé.
+
+**Miniatures** : appliquées via Windsor `youtube_update_video_thumbnail` sur L001 (aUMrZi2MEbc), L002 (9chKKEIfR8s) et L003 (wPLcbl-v4lo,
+publiée le 20/12 à 11:02). Les 3 réponses sont des succès (l'action marche même quand la lecture YouTube est à court de quota).
+
+**Cycle 006** : `learn.py choose` → `top3` / rock / 21:30 / `bars` / `grotesk` / `fast` / `dark`
+(exploration forcée sauf font et mode en UCB, pace en exploration aléatoire). No. 1 Nevermind (Nirvana, 1991), No. 2 Rumours
+(Fleetwood Mac, 1977), No. 3 OK Computer (Radiohead, 1997) ; extraits Smells Like Teen Spirit, Dreams, Paranoid Android.
+Aucun dans le catalogue Halfstar. Accroche « 3 rock albums / that never / get old ». Vidéo 12,2 s (pace fast).
+- **Wildcard** : appel à commenter avec un modèle de réponse (« Your 3 scores? Like this: 5 / 4.5 / 4 »), écrit aussi dans les légendes.
+  Hypothèse : un exemple de format baisse l'effort pour commenter (0 commentaire sur 004 avec « Wrong order? »).
+- **Effets sonores** : bibliothèque CC0 `assets/sfx/` (riser, whoosh, pops, impact, clics, chime). Niveau −17,1 dB au rendu → baissé de 2 dB :
+  **−19,2 dB moyen**, max −6,3 dB, aucun silence.
+- Légendes avec « No. 3 / No. 2 / No. 1 » (au lieu de #3, lus comme hashtags).
+- Programmé aujourd'hui 21:30 sur Instagram (reel), TikTok et YouTube Shorts (statut scheduled).
+
+**Ce qu'on retient** : top3 et quick sont devant (0,53-0,54) ; light devant dark, normal devant fast, mais 1-3 essais par bras :
+encore du bruit. Le quota YouTube de Windsor est souvent vide à 8h : mesurer YouTube en premier, avant toute autre lecture.
+
 ## 2026-12-18 (vendredi, cycle 005 + vidéo longue L003)
 
 **Mesure du Short 004** (top3 R&B, publié le 15/12 à 19:00, mesuré à +61 h) : récompense **0,539**, la meilleure à ce jour

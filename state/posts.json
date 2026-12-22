@@ -164,7 +164,9 @@
    "thumbnail": "thumbnails/L001.jpg",
    "platform_ids": {
     "youtube": "aUMrZi2MEbc"
-   }
+   },
+   "thumbnail_applied": "2026-12-22T07:15:00Z",
+   "thumbnail_attempts": 1
   },
   {
    "id": "002",
@@ -360,7 +362,9 @@
    "platform_ids": {
     "youtube": "9chKKEIfR8s"
    },
-   "thumbnail": "thumbnails/L002.jpg"
+   "thumbnail": "thumbnails/L002.jpg",
+   "thumbnail_applied": "2026-12-22T07:15:00Z",
+   "thumbnail_attempts": 1
   },
   {
    "id": "004",
@@ -450,7 +454,8 @@
      "avg_watch_s": 0,
      "new_followers": 0,
      "video": "of4BjhQ6YPg",
-     "note": "Windsor : pas encore de ligne pour ce Short (quota épuisé puis données YouTube Analytics en retard) ; Buffer indique 0 vue au 17/12. À remesurer mardi."
+     "note": "Windsor : quota YouTube épuisé le 18/12 puis le 22/12 ; Buffer indique 4 vues, 0 j'aime au 22/12, sans temps de visionnage. Toujours à remesurer.",
+     "raw_views": 4
     }
    },
    "reward": 0.5388,
@@ -502,7 +507,52 @@
     "tiktok": "6b24dc7353ff05cb290b576a",
     "youtube": "6b24dc7393eccca857bc48df"
    },
-   "scheduled_for": "2026-12-18T12:30:00+01:00"
+   "scheduled_for": "2026-12-18T12:30:00+01:00",
+   "metrics": {
+    "instagram": {
+     "views": 20,
+     "likes": 3,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 4.001,
+     "new_followers": 0,
+     "reach": 15,
+     "skip_rate": 0.6,
+     "media_id": "18102999770674243"
+    },
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 0,
+     "new_followers": 0,
+     "video_id": "7720604954716540193",
+     "note": "post Buffer : 0 vue après 92 h (5e de suite)"
+    },
+    "youtube": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 0,
+     "new_followers": 0,
+     "raw_views": 34,
+     "video": "P6_Fu_n1omM",
+     "note": "Windsor : quota YouTube épuisé le 22/12 à 8h ; Buffer indique 34 vues, 0 j'aime, sans temps de visionnage. Exclu de la récompense, à remesurer vendredi."
+    }
+   },
+   "reward": 0.5246,
+   "measured_at": "2026-12-22T07:04:08Z",
+   "platform_ids": {
+    "instagram": "18102999770674243",
+    "tiktok": "7720604954716540193",
+    "youtube": "P6_Fu_n1omM"
+   },
+   "remeasure_youtube": true
   },
   {
    "id": "L003",
@@ -529,7 +579,69 @@
     "youtube": "6b24defb4242b7afb634eab6"
    },
    "scheduled_for": "2026-12-20T11:00:00+01:00",
-   "thumbnail": "thumbnails/L003.jpg"
+   "thumbnail": "thumbnails/L003.jpg",
+   "thumbnail_applied": "2026-12-22T07:15:00Z",
+   "thumbnail_attempts": 1,
+   "platform_ids": {
+    "youtube": "wPLcbl-v4lo"
+   }
+  },
+  {
+   "id": "006",
+   "date": "2026-12-22",
+   "arms": {
+    "template": "top3",
+    "genre": "rock",
+    "slot": "21:30",
+    "style": "bars",
+    "font": "grotesk",
+    "pace": "fast",
+    "mode": "dark"
+   },
+   "why": "learn.py choose : exploration forcée (template, genre, slot, style) ; UCB pour font et mode ; exploration aléatoire pour pace",
+   "wildcard": "appel à commenter avec un modèle de réponse (« Your 3 scores? Like this: 5 / 4.5 / 4 ») pour faciliter le commentaire",
+   "spec": "specs/006-top3-rock.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/006-top3-rock.mp4",
+   "duration_s": 12.17,
+   "hook": [
+    "3 rock albums",
+    "that never",
+    "get old"
+   ],
+   "albums": [
+    {
+     "title": "Nevermind",
+     "artist": "Nirvana",
+     "year": "1991",
+     "track": "Smells Like Teen Spirit"
+    },
+    {
+     "title": "Rumours",
+     "artist": "Fleetwood Mac",
+     "year": "1977",
+     "track": "Dreams"
+    },
+    {
+     "title": "OK Computer",
+     "artist": "Radiohead",
+     "year": "1997",
+     "track": "Paranoid Android"
+    }
+   ],
+   "music": "extraits Deezer : Paranoid Android (Radiohead), Dreams (Fleetwood Mac), Smells Like Teen Spirit (Nirvana)",
+   "sfx": "bibliothèque assets/sfx/ CC0 : riser, whoosh, pops, impact, clics, chime ; niveau moyen −19,2 dB (−17,1 dB au rendu, baissé de 2 dB), max −6,3 dB, pas de silence",
+   "halfstar": "aucun des 3 albums dans le catalogue Halfstar",
+   "captions": {
+    "instagram": "3 rock albums that never get old: No. 3 OK Computer ... Your 3 scores, from 0.5 to 5? Like this: 5 / 4.5 / 4 👇 #rockmusic #nirvana #radiohead #fleetwoodmac #albumreview",
+    "tiktok": "3 rock albums that never get old. Your 3 scores, from 0.5 to 5? Like this: 5 / 4.5 / 4 👇 #rockmusic #nirvana #radiohead #fleetwoodmac #musictok",
+    "youtube": "... + https://halfstar-app.com (titre : 3 rock albums that never get old. Your 3 scores? #shorts)"
+   },
+   "buffer_ids": {
+    "instagram": "6b2a21568ce2727aa12c21ee",
+    "tiktok": "6b2a215e63db521ce12e3a33",
+    "youtube": "6b2a215e57f52dcb1108b7b6"
+   },
+   "scheduled_for": "2026-12-22T21:30:00+01:00"
   }
  ],
  "dims_long": {
