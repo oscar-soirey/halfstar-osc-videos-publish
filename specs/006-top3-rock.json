@@ -1,0 +1,46 @@
+{
+ "template": "top3",
+ "hook": [
+  "3 rock albums",
+  "that never",
+  "get old"
+ ],
+ "items": [
+  {
+   "title": "Nevermind",
+   "artist": "Nirvana",
+   "year": "1991",
+   "track": "Smells Like Teen Spirit (Remastered 2021)",
+   "audio": "music/270615252-1543592112.mp3",
+   "deezer_album_id": "270615252",
+   "cover": "covers/270615252.jpg"
+  },
+  {
+   "title": "Rumours",
+   "artist": "Fleetwood Mac",
+   "year": "1977",
+   "track": "Dreams (2004 Remaster)",
+   "audio": "music/6237061-63480987.mp3",
+   "deezer_album_id": "6237061",
+   "cover": "covers/6237061.jpg"
+  },
+  {
+   "title": "OK Computer",
+   "artist": "Radiohead",
+   "year": "1997",
+   "track": "Paranoid Android",
+   "audio": "music/14879699-138539973.mp3",
+   "deezer_album_id": "14879699",
+   "cover": "covers/14879699.jpg"
+  }
+ ],
+ "cta1": "Your 3 scores?",
+ "cta2": [
+  "Like this:",
+  "5 / 4.5 / 4"
+ ],
+ "style": "bars",
+ "font": "grotesk",
+ "pace": "fast",
+ "mode": "dark"
+}
