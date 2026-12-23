@@ -364,7 +364,23 @@
    },
    "thumbnail": "thumbnails/L002.jpg",
    "thumbnail_applied": "2026-12-22T07:15:00Z",
-   "thumbnail_attempts": 1
+   "thumbnail_attempts": 1,
+   "metrics": {
+    "youtube": {
+     "views": 1,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 0,
+     "new_followers": 0,
+     "raw_views": 1,
+     "video": "9chKKEIfR8s",
+     "note": "1 vue, 0 vue engagée, pas de temps de visionnage (mesuré le 23/12, +11 j)"
+    }
+   },
+   "reward": 0.0113,
+   "measured_at": "2026-12-23T08:02:18Z"
   },
   {
    "id": "004",
@@ -446,26 +462,25 @@
      "note": "post Buffer : 0 vue après 61 h (4e de suite). Republication manuelle d'Oscar le 16/12 (7720015115055222019) : 233 vues, 1,3 s de visionnage moyen, 1,2 % complet ; non comptée (autre post, < 48 h)"
     },
     "youtube": {
-     "views": 0,
+     "views": 2,
      "likes": 0,
      "comments": 0,
      "shares": 0,
      "saves": 0,
-     "avg_watch_s": 0,
+     "avg_watch_s": 13.65,
      "new_followers": 0,
+     "raw_views": 4,
      "video": "of4BjhQ6YPg",
-     "note": "Windsor : quota YouTube épuisé le 18/12 puis le 22/12 ; Buffer indique 4 vues, 0 j'aime au 22/12, sans temps de visionnage. Toujours à remesurer.",
-     "raw_views": 4
+     "note": "remesuré le 23/12 : 2 vues engagées, 93,5 % regardés en moyenne (average_view_duration à 0 dans Windsor)"
     }
    },
-   "reward": 0.5388,
-   "measured_at": "2026-12-18T08:00:50Z",
+   "reward": 0.4887,
+   "measured_at": "2026-12-23T08:02:17Z",
    "platform_ids": {
     "instagram": "17986365174128857",
     "tiktok": "7719593120245009697",
     "youtube": "of4BjhQ6YPg"
-   },
-   "remeasure_youtube": true
+   }
   },
   {
    "id": "005",
@@ -533,26 +548,25 @@
      "note": "post Buffer : 0 vue après 92 h (5e de suite)"
     },
     "youtube": {
-     "views": 0,
+     "views": 10,
      "likes": 0,
      "comments": 0,
      "shares": 0,
      "saves": 0,
-     "avg_watch_s": 0,
+     "avg_watch_s": 57.37,
      "new_followers": 0,
-     "raw_views": 34,
+     "raw_views": 33,
      "video": "P6_Fu_n1omM",
-     "note": "Windsor : quota YouTube épuisé le 22/12 à 8h ; Buffer indique 34 vues, 0 j'aime, sans temps de visionnage. Exclu de la récompense, à remesurer vendredi."
+     "note": "remesuré le 23/12 : 10 vues engagées, 717 % regardés en moyenne (vidéo de 8 s revue en boucle), rétention plafonnée à 100 % par learn.py"
     }
    },
-   "reward": 0.5246,
-   "measured_at": "2026-12-22T07:04:08Z",
+   "reward": 0.5068,
+   "measured_at": "2026-12-23T08:02:18Z",
    "platform_ids": {
     "instagram": "18102999770674243",
     "tiktok": "7720604954716540193",
     "youtube": "P6_Fu_n1omM"
-   },
-   "remeasure_youtube": true
+   }
   },
   {
    "id": "L003",

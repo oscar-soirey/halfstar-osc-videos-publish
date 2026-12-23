@@ -10,6 +10,12 @@ Période du 23/12 au 3/01 (demande d'Oscar) : chaque jour un Short **et** une vi
 de Windsor épuisé à 8h** (lecture) ; nouvel essai après 9h (voir plus bas). L003 sera mesurable demain (72 h le 23/12 à 11:00).
 Miniatures : rien en attente (L001-L003 déjà appliquées).
 
+**Mesures YouTube (après 9h, quota rechargé)** :
+- 004 (top3 R&B) : 2 vues engagées (4 au total), 93,5 % regardés → récompense **0,489** (0,539 avec Instagram seul).
+- 005 (quick Prodigy) : 10 vues engagées (33 au total), 717 % regardés en moyenne (8 s revus en boucle) → récompense **0,507** (0,525 avant).
+- L002 (80s, 15 albums) : 1 vue, 0 vue engagée, aucun temps de visionnage → récompense **0,011**. Avec 1 vue par vidéo longue,
+  les récompenses longues ne veulent encore rien dire (L001 = 0,629 pour un seul spectateur) ; ne pas en tirer de conclusion.
+
 **Short 007** : `learn.py choose` → `rate_this` / pop / 21:30 / `silk` / `grotesk` / `fast` / `dark`
 (exploration forcée pour template, genre, style ; UCB pour slot et mode ; aléatoire pour font et pace).
 « Melodrama » (Lorde, 2017), extrait Green Light ; absent du catalogue Halfstar. Vidéo 12,5 s.
