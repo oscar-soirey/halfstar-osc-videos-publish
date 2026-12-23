@@ -642,6 +642,49 @@
     "youtube": "6b2a215e57f52dcb1108b7b6"
    },
    "scheduled_for": "2026-12-22T21:30:00+01:00"
+  },
+  {
+   "id": "007",
+   "date": "2026-12-23",
+   "arms": {
+    "template": "rate_this",
+    "genre": "pop",
+    "slot": "21:30",
+    "style": "silk",
+    "font": "grotesk",
+    "pace": "fast",
+    "mode": "dark"
+   },
+   "why": "learn.py choose : exploration forcée (template, genre, style) ; UCB pour slot et mode ; exploration aléatoire pour font et pace",
+   "wildcard": "accroche saisonnière de fin d'année (« Before 2026 ends: rate this album. ») reprise dans les légendes et le titre YouTube",
+   "spec": "specs/007-rate-this-melodrama.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/007-rate-this-melodrama.mp4",
+   "duration_s": 12.5,
+   "hook": [
+    "Before 2026 ends:",
+    "rate this",
+    "album."
+   ],
+   "album": {
+    "title": "Melodrama",
+    "artist": "Lorde",
+    "year": "2017",
+    "track": "Green Light"
+   },
+   "music": "extrait Deezer : Green Light (Lorde)",
+   "sfx": "bibliothèque assets/sfx/ CC0 : riser, whoosh, pops, impact, clics, chime ; niveau moyen −19,5 dB (−17,5 dB au rendu, baissé de 2 dB), max −6,5 dB, pas de silence",
+   "halfstar": "Melodrama (Lorde) absent du catalogue Halfstar",
+   "captions": {
+    "instagram": "Before 2026 ends: what would you rate Melodrama (Lorde, 2017)? From 0.5 to 5 stars, half stars count. Drop your score in the comments 👇 ... #lorde #melodrama #popmusic #albumreview #musicdiscovery",
+    "tiktok": "Before 2026 ends: rate Melodrama by Lorde. 0.5 to 5 stars, half stars count 👇 #lorde #melodrama #popmusic #albumreview #musictok",
+    "youtube": "... + https://halfstar-app.com (titre : Before 2026 ends: rate Melodrama by Lorde #shorts)"
+   },
+   "buffer_ids": {
+    "instagram": "6b2b7315ccd6d5badbe65bd3",
+    "tiktok": "6b2b731fccd6d5badbe666d0",
+    "youtube": "6b2b732069204c2f7204a5e8"
+   },
+   "scheduled_for": "2026-12-23T21:30:00+01:00"
   }
  ],
  "dims_long": {
