@@ -233,7 +233,7 @@ def seg_outro(img, t, sp):
     pb = prog(t, 1.1, 1.6)
     pill(img, W / 2, 680, 640, 116, 'Sign up for free', 52, alpha=clamp(pb * 2), scale=back_out(pb))
     draw_text(img, 'halfstar-app.com', W / 2, 820, 56, alpha=prog(t, 1.4, 1.8))
-    draw_text(img, 'A new list every week. Subscribe so you don’t miss it.', W / 2, 960, 44, fill=GREY, alpha=prog(t, 2.2, 2.7))
+    draw_text(img, sp.get('outro_note', 'A new list every week. Subscribe so you don’t miss it.'), W / 2, 960, 44, fill=GREY, alpha=prog(t, 2.2, 2.7))
 
 
 def build_timeline(sp):
