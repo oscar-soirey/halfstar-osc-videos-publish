@@ -1,0 +1,115 @@
+{
+ "kind": "long",
+ "template": "rate_along",
+ "title_lines": [
+  "Rate these 10 albums",
+  "from 6 decades"
+ ],
+ "theme": "MIXED: 1959 TO 2015",
+ "timer": 8,
+ "thumb_lines": [
+  "10 ALBUMS,",
+  "6 DECADES"
+ ],
+ "thumb_covers": [
+  0,
+  8,
+  3
+ ],
+ "items": [
+  {
+   "title": "The Dark Side of the Moon",
+   "artist": "Pink Floyd",
+   "year": "1973",
+   "audio": "music/12114240-116914022.mp3",
+   "track": "Time",
+   "deezer_album_id": "12114240",
+   "cover": "covers/12114240.jpg"
+  },
+  {
+   "title": "The College Dropout",
+   "artist": "Kanye West",
+   "year": "2004",
+   "audio": "music/68440261-528869461.mp3",
+   "track": "All Falls Down",
+   "deezer_album_id": "68440261",
+   "cover": "covers/68440261.jpg"
+  },
+  {
+   "title": "Kind of Blue",
+   "artist": "Miles Davis",
+   "year": "1959",
+   "audio": "music/1441464-15599529.mp3",
+   "track": "So What (feat. John Coltrane, Cannonball Adderley & Bill Evans)",
+   "deezer_album_id": "1441464",
+   "cover": "covers/1441464.jpg"
+  },
+  {
+   "title": "21",
+   "artist": "Adele",
+   "year": "2011",
+   "audio": "music/192713382-1174603032.mp3",
+   "track": "Set Fire to the Rain",
+   "deezer_album_id": "192713382",
+   "cover": "covers/192713382.jpg"
+  },
+  {
+   "title": "London Calling",
+   "artist": "The Clash",
+   "year": "1979",
+   "audio": "music/6856704-69924599.mp3",
+   "track": "London Calling (Remastered)",
+   "deezer_album_id": "6856704",
+   "cover": "covers/6856704.jpg"
+  },
+  {
+   "title": "Blue Lines",
+   "artist": "Massive Attack",
+   "year": "1991",
+   "audio": "music/6014554-61381702.mp3",
+   "track": "Safe From Harm (2012 Mix/Master)",
+   "deezer_album_id": "6014554",
+   "cover": "covers/6014554.jpg"
+  },
+  {
+   "title": "Songs in the Key of Life",
+   "artist": "Stevie Wonder",
+   "year": "1976",
+   "audio": "music/1135038371-4382370331.mp3",
+   "track": "Sir Duke",
+   "deezer_album_id": "1135038371",
+   "cover": "covers/1135038371.jpg"
+  },
+  {
+   "title": "Currents",
+   "artist": "Tame Impala",
+   "year": "2015",
+   "audio": "music/10709540-103052650.mp3",
+   "track": "Let It Happen",
+   "deezer_album_id": "10709540",
+   "cover": "covers/10709540.jpg"
+  },
+  {
+   "title": "Abbey Road",
+   "artist": "The Beatles",
+   "year": "1969",
+   "audio": "music/12047952-116348464.mp3",
+   "track": "Here Comes The Sun (Remastered 2009)",
+   "deezer_album_id": "12047952",
+   "cover": "covers/12047952.jpg"
+  },
+  {
+   "title": "Elephant",
+   "artist": "The White Stripes",
+   "year": "2003",
+   "audio": "music/175927162-1092293262.mp3",
+   "track": "Seven Nation Army",
+   "deezer_album_id": "175927162",
+   "cover": "covers/175927162.jpg"
+  }
+ ],
+ "style": "silk",
+ "font": "grotesk",
+ "mode": "light",
+ "outro_note": "Subscribe so you don’t miss the next list."
+}
