@@ -1,0 +1,25 @@
+{
+ "template": "rate_this",
+ "hook": [
+  "Before 2026 ends:",
+  "rate this",
+  "album."
+ ],
+ "label": "RATE THIS ALBUM",
+ "title": "Melodrama",
+ "artist": "Lorde",
+ "year": "2017",
+ "cta1": "Your rating?",
+ "cta2": [
+  "0.5 to 5 stars,",
+  "in the comments."
+ ],
+ "style": "silk",
+ "font": "grotesk",
+ "pace": "fast",
+ "mode": "dark",
+ "audio": "music/42886601-371625771.mp3",
+ "track": "Green Light",
+ "deezer_album_id": "42886601",
+ "cover": "covers/42886601.jpg"
+}
