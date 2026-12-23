@@ -685,6 +685,36 @@
     "youtube": "6b2b732069204c2f7204a5e8"
    },
    "scheduled_for": "2026-12-23T21:30:00+01:00"
+  },
+  {
+   "id": "L004",
+   "kind": "long",
+   "date": "2026-12-23",
+   "arms": {
+    "theme": "mixed",
+    "count": "10",
+    "slot": "Sun 18:00",
+    "style": "silk",
+    "font": "grotesk",
+    "timer": "8",
+    "mode": "light"
+   },
+   "why": "learn.py choose --long : exploration forcée sur toutes les dimensions ; période des fêtes : programmée le jour même à 18:00 (heure du créneau)",
+   "wildcard": "miniature avec texte personnalisé (« 10 ALBUMS, / 6 DECADES ») au lieu de « RATE THESE / N ALBUMS », et pochettes choisies (Dark Side of the Moon, Abbey Road, 21)",
+   "spec": "specs/L004-rate-10-albums-6-decades.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/L004-rate-10-albums-6-decades.mp4",
+   "duration_s": 146.8,
+   "title": "Rate These 10 Albums From 6 Decades (0.5 to 5 Stars)",
+   "music": "extraits Deezer de chaque album (fetch_music.py), 10/10",
+   "sfx": "bibliothèque assets/sfx/ CC0 : riser, whoosh, pops, impact, tic-tac, chime ; niveau moyen −19,7 dB, max −4,1 dB, pas de silence",
+   "halfstar": "aucun des 10 albums dans le catalogue Halfstar",
+   "publish_via": "Windsor youtube_upload_video (privée avec publish_at) : Buffer refuse un 2e post YouTube le même jour (limite 1/jour)",
+   "buffer_ids": {},
+   "platform_ids": {
+    "youtube": "_IkGhf8Vnhk"
+   },
+   "scheduled_for": "2026-12-23T18:00:00+01:00",
+   "thumbnail": "thumbnails/L004.jpg"
   }
  ],
  "dims_long": {

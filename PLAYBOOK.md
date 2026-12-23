@@ -85,6 +85,11 @@ Garde le fond assez sombre pour que le texte blanc reste lisible (vérifie toujo
   - TikTok `halfstarapp` : canal `6b143ac98541f09ecb583f4d`
   - YouTube : canal `6b143aaa8541f09ecb583de4` (chaque vidéo courte en Short + 1 vidéo longue par semaine)
   - Plan gratuit : 10 posts programmés max à la fois.
+  - **Buffer n'accepte qu'un seul post YouTube par jour** (erreur « maximum number of posts YouTube allows in a day (1) »).
+    Si une 2e vidéo YouTube doit sortir le même jour (Short + vidéo longue), la vidéo longue passe par Windsor
+    `youtube_upload_video` (`account` 157594, `privacy_status` private, `publish_at` = heure du créneau avec fuseau, `category_id` 10,
+    `made_for_kids` false, description avec chapitres) : YouTube la rend publique à l'heure dite. Note l'id dans `platform_ids.youtube`
+    et `publish_via` dans le post. Coûte ~1600 unités du quota YouTube de Windsor (souvent vide avant 9h, heure de Paris).
 - Windsor.ai (lecture des stats) : Instagram compte `17841449609746349`, TikTok compte `_000HSaxLBPr27pFr8-mCVLjzaG751aqiraA`,
   YouTube compte `157594` (connecteur `youtube`).
 - Hébergement des vidéos : ce dépôt public. URL d'une vidéo :

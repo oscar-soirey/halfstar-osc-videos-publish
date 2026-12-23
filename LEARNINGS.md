@@ -2,6 +2,36 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-23 (mercredi, période des fêtes : Short 007 + vidéo longue L004)
+
+Période du 23/12 au 3/01 (demande d'Oscar) : chaque jour un Short **et** une vidéo longue, publiés le jour même.
+
+**Mesures** : aucun Short n'a 48 h (006 publié hier à 21:30). L002 (≥ 72 h) et les remesures YouTube de 004 / 005 : **quota YouTube
+de Windsor épuisé à 8h** (lecture) ; nouvel essai après 9h (voir plus bas). L003 sera mesurable demain (72 h le 23/12 à 11:00).
+Miniatures : rien en attente (L001-L003 déjà appliquées).
+
+**Short 007** : `learn.py choose` → `rate_this` / pop / 21:30 / `silk` / `grotesk` / `fast` / `dark`
+(exploration forcée pour template, genre, style ; UCB pour slot et mode ; aléatoire pour font et pace).
+« Melodrama » (Lorde, 2017), extrait Green Light ; absent du catalogue Halfstar. Vidéo 12,5 s.
+- **Wildcard** : accroche saisonnière de fin d'année (« Before 2026 ends: / rate this / album. »), reprise dans légendes et titre YouTube.
+- **Effets sonores** CC0 (riser, whoosh, pops, impact, clics, chime) : −17,5 dB au rendu → baissé de 2 dB : **−19,5 dB moyen**, max −6,5 dB, pas de silence.
+- Programmé aujourd'hui 21:30 sur Instagram (reel), TikTok et YouTube Shorts (statut scheduled).
+
+**Vidéo longue L004** : `choose --long` (exploration forcée partout) → mixed / 10 / Sun 18:00 / `silk` / `grotesk` / timer 8 s / `light`.
+« Rate These 10 Albums From 6 Decades (0.5 to 5 Stars) » : The Dark Side of the Moon, The College Dropout, Kind of Blue, 21,
+London Calling, Blue Lines, Songs in the Key of Life, Currents, Abbey Road, Elephant (1959 à 2015). 10/10 extraits Deezer,
+aucun dans le catalogue Halfstar. 2 min 27, **−19,7 dB moyen**, max −4,1 dB, effets CC0 (whoosh, pops, tic-tac, chime, riser, impact).
+- **Wildcard** : miniature au texte personnalisé (« 10 ALBUMS, / 6 DECADES ») avec pochettes choisies (Dark Side, Abbey Road, 21).
+- Écran de fin : « A new list every week » remplacé par « Subscribe so you don't miss the next list. » (nouveau champ `outro_note`
+  de la spec, défaut inchangé), cohérent avec le rythme quotidien des fêtes.
+- **Buffer refuse un 2e post YouTube le même jour** (limite d'un post YouTube par jour). L004 envoyée directement via Windsor
+  `youtube_upload_video` (privée, `publish_at` 18:00 aujourd'hui) : id `_IkGhf8Vnhk`. Procédure ajoutée au PLAYBOOK.
+  Miniature `thumbnails/L004.jpg` poussée, à appliquer au prochain cycle une fois la vidéo publique.
+
+**Ce qu'on retient** : pendant les fêtes, le Short passe par Buffer (3 réseaux) et la vidéo longue par Windsor (YouTube direct).
+L'envoi Windsor marche même quand la lecture YouTube est à court de quota. Le quota de lecture YouTube de Windsor est vide
+à 8h presque chaque fois : à mesurer après 9h (minuit heure du Pacifique).
+
 ## 2026-12-22 (mardi, cycle 006)
 
 **Mesure du Short 005** (quick The Prodigy, publié le 18/12 à 12:30, mesuré à +92 h) : récompense **0,525** (Instagram seul ;
