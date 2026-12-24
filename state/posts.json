@@ -780,6 +780,36 @@
     "youtube": "6b2cc419f4651c6202debde1"
    },
    "scheduled_for": "2026-12-24T12:30:00+01:00"
+  },
+  {
+   "id": "L005",
+   "kind": "long",
+   "date": "2026-12-24",
+   "arms": {
+    "theme": "decade",
+    "count": "10",
+    "slot": "Sat 17:00",
+    "style": "orb",
+    "font": "site",
+    "timer": "6",
+    "mode": "light"
+   },
+   "why": "learn.py choose --long : exploration forcée (theme, slot, style, timer) ; UCB pour count et font ; exploration aléatoire pour mode ; période des fêtes : programmée le jour même à 17:00 (heure du créneau)",
+   "wildcard": "titre YouTube qui nomme les artistes (« ...: Oasis, 2Pac, TLC, Björk & More ») au lieu de « (0.5 to 5 Stars) »",
+   "spec": "specs/L005-rate-10-albums-90s.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/L005-rate-10-albums-90s.mp4",
+   "duration_s": 126.8,
+   "title": "Rate These 10 Albums From the 90s: Oasis, 2Pac, TLC, Björk & More",
+   "music": "extraits Deezer de chaque album (fetch_music.py), 10/10",
+   "sfx": "bibliothèque assets/sfx/ CC0 : riser, whoosh, pops, impact, tic-tac, chime ; niveau moyen −19,0 dB, max −3,9 dB, pas de silence",
+   "halfstar": "aucun des 10 albums parmi les albums notés du catalogue Halfstar",
+   "publish_via": "Windsor youtube_upload_video (privée avec publish_at) : Buffer limite YouTube à 1 post par jour",
+   "buffer_ids": {},
+   "platform_ids": {
+    "youtube": "iH-EUa9N5YY"
+   },
+   "scheduled_for": "2026-12-24T17:00:00+01:00",
+   "thumbnail": "thumbnails/L005.jpg"
   }
  ],
  "dims_long": {

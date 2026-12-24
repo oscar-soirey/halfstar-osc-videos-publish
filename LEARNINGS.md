@@ -12,6 +12,13 @@ aucun dans le catalogue Halfstar. Vidéo 10,3 s.
 - **Effets sonores** CC0 de `assets/sfx/` : −16,8 dB au rendu → baissé de 2,5 dB : **−19,3 dB moyen**, max −7,0 dB, pas de silence.
 - Programmé aujourd'hui 12:30 sur Instagram (reel), TikTok et YouTube Shorts (statut scheduled).
 
+**Vidéo longue L005** : `choose --long` → decade / 10 / Sat 17:00 / `orb` / `site` / timer 6 s / `light` (années 90).
+« Rate These 10 Albums From the 90s: Oasis, 2Pac, TLC, Björk & More » : (What's the Story) Morning Glory?, All Eyez on Me, Dummy,
+Jagged Little Pill, CrazySexyCool, Ten, Homogenic, Baduizm, Grace, Dig Your Own Hole. 10/10 extraits Deezer, aucun album noté sur Halfstar.
+2 min 07, **−19,0 dB moyen**, max −3,9 dB, effets CC0 (riser, whoosh, pops, impact, tic-tac, chime).
+- **Wildcard** : titre YouTube qui nomme les artistes (recherche YouTube) au lieu de « (0.5 to 5 Stars) ».
+- Envoyée via Windsor (id `iH-EUa9N5YY`, privée, publication à 17:00 aujourd'hui). Miniature `thumbnails/L005.jpg` à appliquer au prochain cycle.
+
 ## 2026-12-23 (mercredi, période des fêtes : Short 007 + vidéo longue L004)
 
 Période du 23/12 au 3/01 (demande d'Oscar) : chaque jour un Short **et** une vidéo longue, publiés le jour même.
