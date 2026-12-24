@@ -1,0 +1,111 @@
+{
+ "kind": "long",
+ "template": "rate_along",
+ "title_lines": [
+  "Rate these 10 albums",
+  "from the 90s"
+ ],
+ "theme": "DECADE: THE 90S",
+ "timer": 6,
+ "thumb_covers": [
+  0,
+  1,
+  4
+ ],
+ "items": [
+  {
+   "title": "(What's the Story) Morning Glory?",
+   "artist": "Oasis",
+   "year": "1995",
+   "audio": "music/153406392-985745702.mp3",
+   "track": "Wonderwall",
+   "deezer_album_id": "153406392",
+   "cover": "covers/153406392.jpg"
+  },
+  {
+   "title": "All Eyez on Me",
+   "artist": "2Pac",
+   "year": "1996",
+   "audio": "music/262791492-1510293612.mp3",
+   "track": "Ambitionz Az A Ridah",
+   "deezer_album_id": "262791492",
+   "cover": "covers/262791492.jpg"
+  },
+  {
+   "title": "Dummy",
+   "artist": "Portishead",
+   "year": "1994",
+   "audio": "music/109301-982678.mp3",
+   "track": "Glory Box",
+   "deezer_album_id": "109301",
+   "cover": "covers/109301.jpg"
+  },
+  {
+   "title": "Jagged Little Pill",
+   "artist": "Alanis Morissette",
+   "year": "1995",
+   "audio": "music/91067-776476.mp3",
+   "track": "You Oughta Know",
+   "deezer_album_id": "91067",
+   "cover": "covers/91067.jpg"
+  },
+  {
+   "title": "CrazySexyCool",
+   "artist": "TLC",
+   "year": "1994",
+   "audio": "music/113976-1043894.mp3",
+   "track": "Waterfalls",
+   "deezer_album_id": "113976",
+   "cover": "covers/113976.jpg"
+  },
+  {
+   "title": "Ten",
+   "artist": "Pearl Jam",
+   "year": "1991",
+   "audio": "music/708674-7675132.mp3",
+   "track": "Black",
+   "deezer_album_id": "708674",
+   "cover": "covers/708674.jpg"
+  },
+  {
+   "title": "Homogenic",
+   "artist": "Björk",
+   "year": "1997",
+   "audio": "music/400582-4306225.mp3",
+   "track": "Unravel",
+   "deezer_album_id": "400582",
+   "cover": "covers/400582.jpg"
+  },
+  {
+   "title": "Baduizm",
+   "artist": "Erykah Badu",
+   "year": "1997",
+   "audio": "music/212837-2119677.mp3",
+   "track": "Other Side Of The Game",
+   "deezer_album_id": "212837",
+   "cover": "covers/212837.jpg"
+  },
+  {
+   "title": "Grace",
+   "artist": "Jeff Buckley",
+   "year": "1994",
+   "audio": "music/11336428-108733466.mp3",
+   "track": "Lover, You Should've Come Over",
+   "deezer_album_id": "11336428",
+   "cover": "covers/11336428.jpg"
+  },
+  {
+   "title": "Dig Your Own Hole",
+   "artist": "The Chemical Brothers",
+   "year": "1997",
+   "audio": "music/310178-3252242.mp3",
+   "track": "Block Rockin' Beats",
+   "deezer_album_id": "310178",
+   "cover": "covers/310178.jpg"
+  }
+ ],
+ "style": "orb",
+ "font": "site",
+ "mode": "light",
+ "outro_note": "Subscribe so you don’t miss the next list."
+}
