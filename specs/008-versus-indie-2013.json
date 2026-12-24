@@ -1,0 +1,35 @@
+{
+ "template": "versus",
+ "hook": [
+  "Two indie albums,",
+  "one year:",
+  "2013."
+ ],
+ "a": {
+  "title": "AM",
+  "artist": "Arctic Monkeys",
+  "year": "2013",
+  "audio": "music/6899610-70322130.mp3",
+  "track": "Do I Wanna Know?",
+  "deezer_album_id": "6899610",
+  "cover": "covers/6899610.jpg"
+ },
+ "b": {
+  "title": "Modern Vampires of the City",
+  "artist": "Vampire Weekend",
+  "year": "2013",
+  "audio": "music/176532302-1094913102.mp3",
+  "track": "Step",
+  "deezer_album_id": "176532302",
+  "cover": "covers/176532302.jpg"
+ },
+ "cta1": "A or B?",
+ "cta2": [
+  "Pick a side in",
+  "the comments."
+ ],
+ "style": "orb",
+ "font": "grotesk",
+ "pace": "fast",
+ "mode": "dark"
+}
