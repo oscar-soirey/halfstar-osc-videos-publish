@@ -2,6 +2,16 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-24 (jeudi, période des fêtes : Short 008 + vidéo longue L005)
+
+**Short 008** : `learn.py choose` → `versus` / indie / 12:30 / `orb` / `grotesk` / `fast` / `dark`
+(exploration forcée pour template, genre, style ; UCB pour font et pace ; aléatoire pour slot et mode).
+« AM » (Arctic Monkeys) contre « Modern Vampires of the City » (Vampire Weekend), tous deux de 2013 ; extraits Do I Wanna Know? et Step ;
+aucun dans le catalogue Halfstar. Vidéo 10,3 s.
+- **Wildcard** : duel de deux albums de la même année, avec l'année en accroche (« Two indie albums, / one year: / 2013. »).
+- **Effets sonores** CC0 de `assets/sfx/` : −16,8 dB au rendu → baissé de 2,5 dB : **−19,3 dB moyen**, max −7,0 dB, pas de silence.
+- Programmé aujourd'hui 12:30 sur Instagram (reel), TikTok et YouTube Shorts (statut scheduled).
+
 ## 2026-12-23 (mercredi, période des fêtes : Short 007 + vidéo longue L004)
 
 Période du 23/12 au 3/01 (demande d'Oscar) : chaque jour un Short **et** une vidéo longue, publiés le jour même.

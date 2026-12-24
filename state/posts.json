@@ -729,6 +729,57 @@
    },
    "scheduled_for": "2026-12-23T18:00:00+01:00",
    "thumbnail": "thumbnails/L004.jpg"
+  },
+  {
+   "id": "008",
+   "date": "2026-12-24",
+   "arms": {
+    "template": "versus",
+    "genre": "indie",
+    "slot": "12:30",
+    "style": "orb",
+    "font": "grotesk",
+    "pace": "fast",
+    "mode": "dark"
+   },
+   "why": "learn.py choose : exploration forcée (template, genre, style) ; UCB pour font et pace ; exploration aléatoire pour slot et mode",
+   "wildcard": "duel de deux albums sortis la même année, avec l'année comme accroche (« Two indie albums, one year: 2013. »)",
+   "spec": "specs/008-versus-indie-2013.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/008-versus-indie-2013.mp4",
+   "duration_s": 10.33,
+   "hook": [
+    "Two indie albums,",
+    "one year:",
+    "2013."
+   ],
+   "albums": [
+    {
+     "title": "AM",
+     "artist": "Arctic Monkeys",
+     "year": "2013",
+     "track": "Do I Wanna Know?"
+    },
+    {
+     "title": "Modern Vampires of the City",
+     "artist": "Vampire Weekend",
+     "year": "2013",
+     "track": "Step"
+    }
+   ],
+   "music": "extraits Deezer : Do I Wanna Know? (Arctic Monkeys), Step (Vampire Weekend)",
+   "sfx": "bibliothèque assets/sfx/ CC0 (mixage automatique de make_video.py) ; niveau moyen −19,3 dB (−16,8 dB au rendu, baissé de 2,5 dB), max −7,0 dB, pas de silence",
+   "halfstar": "aucun des 2 albums dans le catalogue Halfstar",
+   "captions": {
+    "instagram": "Two indie albums, one year: 2013. A: AM / B: Modern Vampires of the City. Pick a side in the comments 👇 ... #arcticmonkeys #vampireweekend #indierock #albumreview #musicdiscovery",
+    "tiktok": "Two indie albums, one year: 2013. AM or Modern Vampires of the City? Pick a side 👇 ... #musictok",
+    "youtube": "... + https://halfstar-app.com (titre : AM or Modern Vampires of the City? Indie in 2013 #shorts)"
+   },
+   "buffer_ids": {
+    "instagram": "6b2cc410f4651c6202debd8a",
+    "tiktok": "6b2cc4192880381f193dd235",
+    "youtube": "6b2cc419f4651c6202debde1"
+   },
+   "scheduled_for": "2026-12-24T12:30:00+01:00"
   }
  ],
  "dims_long": {
