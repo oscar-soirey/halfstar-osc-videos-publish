@@ -4,6 +4,17 @@ Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses
 
 ## 2026-12-24 (jeudi, période des fêtes : Short 008 + vidéo longue L005)
 
+**Mesures** (YouTube après 9h, quota épuisé à 8h) :
+- L003 (15 albums anniversaires, 3 min 53) : 2 vues engagées, 14,7 % regardés (~34 s), 1 j'aime → récompense **0,3342**.
+  Les vidéos longues restent à 1-2 vues : récompenses très bruitées.
+- Shorts : aucun n'avait 48 h (006 mesurable demain, 007 le 26/12).
+- **TikTok via Buffer : toujours 0 vue** (005, 006 et 007 encore à 0 le 24/12), 7 posts de suite.
+
+**Miniatures** : L004 appliquée à 9h03 (`_IkGhf8Vnhk`), après un premier essai refusé à 8h (quota). Contrairement au 22/12,
+l'action miniature a donc aussi été bloquée par le quota : l'essayer après 9h.
+
+**Buffer** : `upload_asset` refusé (autorisation manquante sur la connexion) ; `create_post` accepte toujours l'URL raw directement.
+
 **Short 008** : `learn.py choose` → `versus` / indie / 12:30 / `orb` / `grotesk` / `fast` / `dark`
 (exploration forcée pour template, genre, style ; UCB pour font et pace ; aléatoire pour slot et mode).
 « AM » (Arctic Monkeys) contre « Modern Vampires of the City » (Vampire Weekend), tous deux de 2013 ; extraits Do I Wanna Know? et Step ;

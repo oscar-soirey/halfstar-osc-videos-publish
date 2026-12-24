@@ -598,7 +598,23 @@
    "thumbnail_attempts": 1,
    "platform_ids": {
     "youtube": "wPLcbl-v4lo"
-   }
+   },
+   "metrics": {
+    "youtube": {
+     "views": 2,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 34.3,
+     "new_followers": 0,
+     "raw_views": 2,
+     "video": "wPLcbl-v4lo",
+     "note": "temps moyen = 14,74 % de 232,7 s"
+    }
+   },
+   "reward": 0.3342,
+   "measured_at": "2026-12-24T08:03:22Z"
   },
   {
    "id": "006",
@@ -728,7 +744,9 @@
     "youtube": "_IkGhf8Vnhk"
    },
    "scheduled_for": "2026-12-23T18:00:00+01:00",
-   "thumbnail": "thumbnails/L004.jpg"
+   "thumbnail": "thumbnails/L004.jpg",
+   "thumbnail_applied": "2026-12-24T08:03:00Z",
+   "thumbnail_attempts": 2
   },
   {
    "id": "008",
