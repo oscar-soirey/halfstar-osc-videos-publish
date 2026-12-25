@@ -4,10 +4,15 @@ Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses
 
 ## 2026-12-25 (vendredi, période des fêtes : Short 009 + vidéo longue L006)
 
-**Mesure du Short 006** (top3 rock, publié le 22/12 à 21:30, mesuré à +58 h) : récompense **0,337** (Instagram seul, la plus basse à ce jour).
+**Mesure du Short 006** (top3 rock, publié le 22/12 à 21:30, mesuré à +58 h) : récompense **0,495**
+(0,337 avec Instagram seul, valeur utilisée par `choose` à 8h ; YouTube ajouté après 9h).
 - Instagram : 121 vues, 101 comptes atteints, 5 j'aime, 1 enregistrement, 0 commentaire, 3,7 s de visionnage moyen (30 %), 64 % de skip.
   Bonne portée mais faible rétention pour un top3 (004 : 75 %) ; le modèle de réponse « 5 / 4.5 / 4 » n'a déclenché aucun commentaire.
+- YouTube Short (`DgIuNg45Nhc`) : 3 vues engagées (4 au total), 84 % regardés (~10,3 s), 1 j'aime ; volume minuscule.
 - **TikTok via Buffer : toujours 0 vue** (006, 007 et 008 compris).
+- L004 (38 h) et 007 (35 h) : trop tôt, à mesurer au cycle du 26/12 pour 007 et L004 si les délais (48 h / 72 h) sont atteints, sinon au suivant.
+
+**Miniatures** : L005 appliquée à 9h03 (`iH-EUa9N5YY`), après un premier essai refusé à 8h (quota YouTube de Windsor).
 
 **Échec YouTube du Short 008** : Buffer a refusé la publication du 24/12 à 12:30 (« would go over this channel's daily posting limit »).
 Instagram et TikTok sont bien partis. Le Short précédent datait du 23/12 à 21:30, soit 15 h avant : la limite semble porter sur
@@ -28,6 +33,10 @@ Unknown Pleasures, Whitney Houston, SOUR (1967 à 2021). 10/10 extraits Deezer, 
 - Deux albums écartés après contrôle des images : un titre trop long (« WHEN WE ALL FALL ASLEEP, WHERE DO WE GO? », illisible et collé
   à la pochette) et « Rage Against the Machine » (pochette montrant une immolation, inadaptée surtout en miniature).
 - Envoyée via Windsor (id `McUSyfwAEjI`, privée, publication à 11:00 aujourd'hui). Miniature `thumbnails/L006.jpg` à appliquer au prochain cycle.
+
+**Ce qu'on retient** : l'action miniature et la lecture YouTube échouent à 8h et passent après 9h (deux jours de suite). Un top3 ne garantit pas
+la rétention (004 : 75 %, 006 : 30 % sur Instagram) ; `fast` et `dark` sont communs à 006 et 003, les deux plus faibles sur Instagram,
+mais avec 6 posts mesurés c'est encore du bruit.
 
 ## 2026-12-24 (jeudi, période des fêtes : Short 008 + vidéo longue L005)
 

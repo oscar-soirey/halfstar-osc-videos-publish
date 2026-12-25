@@ -681,15 +681,26 @@
      "saves": 1,
      "avg_watch_s": 3.655,
      "new_followers": 0
+    },
+    "youtube": {
+     "views": 3,
+     "views_total": 4,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 10.29,
+     "new_followers": 0,
+     "video": "DgIuNg45Nhc"
     }
    },
-   "reward": 0.3374,
-   "measured_at": "2026-12-25T07:03:37Z",
+   "reward": 0.4952,
+   "measured_at": "2026-12-25T08:03:16Z",
    "platform_ids": {
     "instagram": "18141966595679386",
-    "tiktok": "7722228623549173031"
-   },
-   "remeasure_youtube": true
+    "tiktok": "7722228623549173031",
+    "youtube": "DgIuNg45Nhc"
+   }
   },
   {
    "id": "007",
@@ -846,7 +857,9 @@
     "youtube": "iH-EUa9N5YY"
    },
    "scheduled_for": "2026-12-24T17:00:00+01:00",
-   "thumbnail": "thumbnails/L005.jpg"
+   "thumbnail": "thumbnails/L005.jpg",
+   "thumbnail_applied": "2026-12-25T08:03:16Z",
+   "thumbnail_attempts": 2
   },
   {
    "id": "009",
