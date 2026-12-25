@@ -1,0 +1,115 @@
+{
+ "kind": "long",
+ "template": "rate_along",
+ "title_lines": [
+  "Rate these 10",
+  "debut albums"
+ ],
+ "theme": "FIRST ALBUMS: 1967 TO 2021",
+ "timer": 10,
+ "style": "orb",
+ "font": "site",
+ "mode": "dark",
+ "outro_note": "Subscribe so you don’t miss the next list.",
+ "thumb_lines": [
+  "10 DEBUT",
+  "ALBUMS"
+ ],
+ "thumb_covers": [
+  2,
+  1,
+  9
+ ],
+ "items": [
+  {
+   "title": "Hybrid Theory",
+   "artist": "Linkin Park",
+   "year": "2000",
+   "audio": "music/536294-5896845.mp3",
+   "track": "Points of Authority",
+   "deezer_album_id": "536294",
+   "cover": "covers/536294.jpg"
+  },
+  {
+   "title": "The Fame",
+   "artist": "Lady Gaga",
+   "year": "2008",
+   "audio": "music/906090462-3805972752.mp3",
+   "track": "Paparazzi",
+   "deezer_album_id": "906090462",
+   "cover": "covers/906090462.jpg"
+  },
+  {
+   "title": "The Doors",
+   "artist": "The Doors",
+   "year": "1967",
+   "audio": "music/340878-3614124.mp3",
+   "track": "Break on Through (To the Other Side)",
+   "deezer_album_id": "340878",
+   "cover": "covers/340878.jpg"
+  },
+  {
+   "title": "Diamond Life",
+   "artist": "Sade",
+   "year": "1984",
+   "audio": "music/162457162-1030591232.mp3",
+   "track": "Smooth Operator",
+   "deezer_album_id": "162457162",
+   "cover": "covers/162457162.jpg"
+  },
+  {
+   "title": "Reasonable Doubt",
+   "artist": "JAY-Z",
+   "year": "1996",
+   "audio": "music/400146427-2122556527.mp3",
+   "track": "Dead Presidents II",
+   "deezer_album_id": "400146427",
+   "cover": "covers/400146427.jpg"
+  },
+  {
+   "title": "Ramones",
+   "artist": "Ramones",
+   "year": "1976",
+   "audio": "music/13995252-131744724.mp3",
+   "track": "Blitzkrieg Bop (2016 Remaster)",
+   "deezer_album_id": "13995252",
+   "cover": "covers/13995252.jpg"
+  },
+  {
+   "title": "Ctrl",
+   "artist": "SZA",
+   "year": "2017",
+   "audio": "music/42724001-370426101.mp3",
+   "track": "Normal Girl",
+   "deezer_album_id": "42724001",
+   "cover": "covers/42724001.jpg"
+  },
+  {
+   "title": "Unknown Pleasures",
+   "artist": "Joy Division",
+   "year": "1979",
+   "audio": "music/109048922-741235352.mp3",
+   "track": "Disorder (2019 Digital Master)",
+   "deezer_album_id": "109048922",
+   "cover": "covers/109048922.jpg"
+  },
+  {
+   "title": "Whitney Houston",
+   "artist": "Whitney Houston",
+   "year": "1985",
+   "audio": "music/474982-5181151.mp3",
+   "track": "How Will I Know",
+   "deezer_album_id": "474982",
+   "cover": "covers/474982.jpg"
+  },
+  {
+   "title": "SOUR",
+   "artist": "Olivia Rodrigo",
+   "year": "2021",
+   "audio": "music/231552772-1378342612.mp3",
+   "track": "deja vu",
+   "deezer_album_id": "231552772",
+   "cover": "covers/231552772.jpg"
+  }
+ ]
+}
