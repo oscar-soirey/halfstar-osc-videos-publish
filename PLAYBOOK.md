@@ -90,6 +90,10 @@ Garde le fond assez sombre pour que le texte blanc reste lisible (vérifie toujo
     `youtube_upload_video` (`account` 157594, `privacy_status` private, `publish_at` = heure du créneau avec fuseau, `category_id` 10,
     `made_for_kids` false, description avec chapitres) : YouTube la rend publique à l'heure dite. Note l'id dans `platform_ids.youtube`
     et `publish_via` dans le post. Coûte ~1600 unités du quota YouTube de Windsor (souvent vide avant 9h, heure de Paris).
+  - **Avant de programmer un Short YouTube dans Buffer**, vérifie que le dernier post YouTube envoyé par Buffer date d'au moins 24 h
+    à l'heure prévue : le 24/12, 008 (12:30) a été refusé 15 h après 007 (23/12 21:30), alors que 24 h pile passaient (hypothèse : limite
+    sur 24 h glissantes). Sinon, envoie le Short par Windsor `youtube_upload_video` avec `publish_at`. Contrôle au cycle suivant qu'aucun
+    post n'est en `error`.
 - Windsor.ai (lecture des stats) : Instagram compte `17841449609746349`, TikTok compte `_000HSaxLBPr27pFr8-mCVLjzaG751aqiraA`,
   YouTube compte `157594` (connecteur `youtube`).
 - Hébergement des vidéos : ce dépôt public. URL d'une vidéo :

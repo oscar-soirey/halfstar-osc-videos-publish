@@ -892,6 +892,36 @@
     "youtube": "6b2e15a320526577bb3d2e83"
    },
    "scheduled_for": "2026-12-25T12:30:00+01:00"
+  },
+  {
+   "id": "L006",
+   "kind": "long",
+   "date": "2026-12-25",
+   "arms": {
+    "theme": "mixed",
+    "count": "10",
+    "slot": "Sun 11:00",
+    "style": "orb",
+    "font": "site",
+    "timer": "10",
+    "mode": "dark"
+   },
+   "why": "learn.py choose --long : exploration forcée (theme, slot, style, timer) ; UCB pour count et mode ; exploration aléatoire pour font ; période des fêtes : programmée le jour même à 11:00 (heure du créneau)",
+   "wildcard": "angle « premiers albums » : 10 débuts d'artistes de genres et d'époques variés, au lieu d'une époque ou d'un genre",
+   "spec": "specs/L006-rate-10-debut-albums.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/L006-rate-10-debut-albums.mp4",
+   "duration_s": 166.8,
+   "title": "Rate These 10 Debut Albums (0.5 to 5 Stars)",
+   "music": "extraits Deezer de chaque album (fetch_music.py), 10/10",
+   "sfx": "bibliothèque assets/sfx/ CC0 : riser, whoosh, pops, impact, tic-tac, chime ; niveau moyen −18,3 dB, max −4,0 dB, pas de silence",
+   "halfstar": "aucun des 10 albums parmi les albums notés du catalogue Halfstar",
+   "publish_via": "Windsor youtube_upload_video (privée avec publish_at) : Buffer limite YouTube à 1 post par jour",
+   "buffer_ids": {},
+   "platform_ids": {
+    "youtube": "McUSyfwAEjI"
+   },
+   "scheduled_for": "2026-12-25T11:00:00+01:00",
+   "thumbnail": "thumbnails/L006.jpg"
   }
  ],
  "dims_long": {

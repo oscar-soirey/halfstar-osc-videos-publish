@@ -20,6 +20,15 @@ Instagram et TikTok sont bien partis. Le Short précédent datait du 23/12 à 21
 - **Effets sonores** CC0 (riser, pops, whoosh, chime) : **−19,1 dB moyen**, max −4,5 dB, pas de silence.
 - Programmé aujourd'hui 12:30 sur Instagram (reel), TikTok et YouTube Shorts (statut scheduled).
 
+**Vidéo longue L006** : `choose --long` → mixed / 10 / Sun 11:00 / `orb` / `site` / timer 10 s / `dark`.
+« Rate These 10 Debut Albums (0.5 to 5 Stars) » : Hybrid Theory, The Fame, The Doors, Diamond Life, Reasonable Doubt, Ramones, Ctrl,
+Unknown Pleasures, Whitney Houston, SOUR (1967 à 2021). 10/10 extraits Deezer, aucun album noté sur Halfstar.
+2 min 47, **−18,3 dB moyen**, max −4,0 dB, effets CC0 (riser, whoosh, pops, impact, tic-tac, chime).
+- **Wildcard** : angle « premiers albums » (tous genres et époques) au lieu d'une décennie ou d'un genre.
+- Deux albums écartés après contrôle des images : un titre trop long (« WHEN WE ALL FALL ASLEEP, WHERE DO WE GO? », illisible et collé
+  à la pochette) et « Rage Against the Machine » (pochette montrant une immolation, inadaptée surtout en miniature).
+- Envoyée via Windsor (id `McUSyfwAEjI`, privée, publication à 11:00 aujourd'hui). Miniature `thumbnails/L006.jpg` à appliquer au prochain cycle.
+
 ## 2026-12-24 (jeudi, période des fêtes : Short 008 + vidéo longue L005)
 
 **Mesures** (YouTube après 9h, quota épuisé à 8h) :
