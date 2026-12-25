@@ -671,7 +671,20 @@
     "tiktok": "6b2a215e63db521ce12e3a33",
     "youtube": "6b2a215e57f52dcb1108b7b6"
    },
-   "scheduled_for": "2026-12-22T21:30:00+01:00"
+   "scheduled_for": "2026-12-22T21:30:00+01:00",
+   "metrics": {
+    "instagram": {
+     "views": 121,
+     "likes": 5,
+     "comments": 0,
+     "shares": 0,
+     "saves": 1,
+     "avg_watch_s": 3.655,
+     "new_followers": 0
+    }
+   },
+   "reward": 0.3374,
+   "measured_at": "2026-12-25T07:03:37Z"
   },
   {
    "id": "007",

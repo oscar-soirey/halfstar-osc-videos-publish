@@ -1,0 +1,20 @@
+{
+ "template": "quick",
+ "hook": [
+  "Overrated,",
+  "or a perfect",
+  "5/5?"
+ ],
+ "label": "QUICK RATING",
+ "title": "Stankonia",
+ "artist": "OutKast",
+ "year": "2000",
+ "style": "halo",
+ "font": "site",
+ "pace": "normal",
+ "mode": "light",
+ "audio": "music/107858-963042.mp3",
+ "track": "Ms. Jackson",
+ "deezer_album_id": "107858",
+ "cover": "covers/107858.jpg"
+}
