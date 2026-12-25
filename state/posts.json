@@ -684,7 +684,12 @@
     }
    },
    "reward": 0.3374,
-   "measured_at": "2026-12-25T07:03:37Z"
+   "measured_at": "2026-12-25T07:03:37Z",
+   "platform_ids": {
+    "instagram": "18141966595679386",
+    "tiktok": "7722228623549173031"
+   },
+   "remeasure_youtube": true
   },
   {
    "id": "007",
@@ -810,7 +815,8 @@
     "tiktok": "6b2cc4192880381f193dd235",
     "youtube": "6b2cc419f4651c6202debde1"
    },
-   "scheduled_for": "2026-12-24T12:30:00+01:00"
+   "scheduled_for": "2026-12-24T12:30:00+01:00",
+   "youtube_error": "Buffer, 24/12 12:30 : « This post would go over this channel's daily posting limit » (Short non publié sur YouTube ; Instagram et TikTok publiés)"
   },
   {
    "id": "L005",
@@ -841,6 +847,51 @@
    },
    "scheduled_for": "2026-12-24T17:00:00+01:00",
    "thumbnail": "thumbnails/L005.jpg"
+  },
+  {
+   "id": "009",
+   "date": "2026-12-25",
+   "arms": {
+    "template": "quick",
+    "genre": "hip-hop",
+    "slot": "12:30",
+    "style": "halo",
+    "font": "site",
+    "pace": "normal",
+    "mode": "light"
+   },
+   "why": "learn.py choose : exploration forcée (template, genre, style) ; UCB pour slot, font et pace ; exploration aléatoire pour mode",
+   "wildcard": "accroche clivante (« Overrated, or a perfect 5/5? ») : deux avis opposés au lieu d'une question neutre, reprise dans les légendes et le titre YouTube",
+   "spec": "specs/009-quick-stankonia.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/009-quick-stankonia.mp4",
+   "duration_s": 8.0,
+   "hook": [
+    "Overrated,",
+    "or a perfect",
+    "5/5?"
+   ],
+   "albums": [
+    {
+     "title": "Stankonia",
+     "artist": "OutKast",
+     "year": "2000",
+     "track": "Ms. Jackson"
+    }
+   ],
+   "music": "extrait Deezer : Ms. Jackson (OutKast)",
+   "sfx": "bibliothèque assets/sfx/ CC0 (riser, pops, whoosh, chime) ; niveau moyen −19,1 dB, max −4,5 dB, pas de silence",
+   "halfstar": "absent du catalogue Halfstar",
+   "captions": {
+    "instagram": "Overrated, or a perfect 5/5? Stankonia (OutKast, 2000). Give it your score, from 0.5 to 5 stars 👇 ... #outkast #stankonia #hiphop #albumreview #musicdiscovery",
+    "tiktok": "Stankonia by OutKast: overrated, or a perfect 5/5? Your score 👇 ... #musictok",
+    "youtube": "... + https://halfstar-app.com (titre : OutKast's Stankonia: Overrated or a Perfect 5/5? #shorts)"
+   },
+   "buffer_ids": {
+    "instagram": "6b2e15a26a8dfd2bf7ab3712",
+    "tiktok": "6b2e15a21190b2fe847c3a77",
+    "youtube": "6b2e15a320526577bb3d2e83"
+   },
+   "scheduled_for": "2026-12-25T12:30:00+01:00"
   }
  ],
  "dims_long": {

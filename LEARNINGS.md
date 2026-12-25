@@ -2,6 +2,24 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-25 (vendredi, période des fêtes : Short 009 + vidéo longue L006)
+
+**Mesure du Short 006** (top3 rock, publié le 22/12 à 21:30, mesuré à +58 h) : récompense **0,337** (Instagram seul, la plus basse à ce jour).
+- Instagram : 121 vues, 101 comptes atteints, 5 j'aime, 1 enregistrement, 0 commentaire, 3,7 s de visionnage moyen (30 %), 64 % de skip.
+  Bonne portée mais faible rétention pour un top3 (004 : 75 %) ; le modèle de réponse « 5 / 4.5 / 4 » n'a déclenché aucun commentaire.
+- **TikTok via Buffer : toujours 0 vue** (006, 007 et 008 compris).
+
+**Échec YouTube du Short 008** : Buffer a refusé la publication du 24/12 à 12:30 (« would go over this channel's daily posting limit »).
+Instagram et TikTok sont bien partis. Le Short précédent datait du 23/12 à 21:30, soit 15 h avant : la limite semble porter sur
+**24 h glissantes** et non sur le jour calendaire (hypothèse). Le post reste en erreur dans Buffer, pas republié (deux vidéos par jour).
+
+**Short 009** : `learn.py choose` → `quick` / hip-hop / 12:30 / `halo` / `site` / `normal` / `light`
+(exploration forcée pour template, genre, style ; UCB pour slot, font, pace ; aléatoire pour mode).
+« Stankonia » (OutKast, 2000), extrait Ms. Jackson ; absent du catalogue Halfstar. Vidéo 8 s.
+- **Wildcard** : accroche clivante (« Overrated, / or a perfect / 5/5? »).
+- **Effets sonores** CC0 (riser, pops, whoosh, chime) : **−19,1 dB moyen**, max −4,5 dB, pas de silence.
+- Programmé aujourd'hui 12:30 sur Instagram (reel), TikTok et YouTube Shorts (statut scheduled).
+
 ## 2026-12-24 (jeudi, période des fêtes : Short 008 + vidéo longue L005)
 
 **Mesures** (YouTube après 9h, quota épuisé à 8h) :
