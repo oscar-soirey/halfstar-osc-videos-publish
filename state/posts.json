@@ -961,6 +961,45 @@
    },
    "scheduled_for": "2026-12-25T11:00:00+01:00",
    "thumbnail": "thumbnails/L006.jpg"
+  },
+  {
+   "id": "010",
+   "date": "2026-12-26",
+   "arms": {
+    "template": "app_demo",
+    "genre": "electronic",
+    "slot": "12:30",
+    "style": "mesh",
+    "font": "site",
+    "pace": "normal",
+    "mode": "light"
+   },
+   "why": "learn.py choose : exploration forcée (template, genre, style) ; UCB pour slot, pace et mode ; exploration aléatoire pour font",
+   "wildcard": "app_demo ancré sur un album précis (Starboy) avec une question à répondre (« Best track? ») au lieu de « Try it free / Link in bio »",
+   "spec": "specs/010-appdemo-starboy-tracks.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/010-appdemo-starboy-tracks.mp4",
+   "duration_s": 12.4,
+   "hook": [
+    "Starboy,",
+    "track by track:",
+    "any 5/5?"
+   ],
+   "screen": "tracks",
+   "music": "extrait Deezer : Party Monster (The Weeknd), morceau visible à l'écran",
+   "sfx": "bibliothèque assets/sfx/ CC0, mixée automatiquement ; niveau moyen −19,5 dB, max −10,4 dB, pas de silence",
+   "halfstar": "aucune note affichée en dehors de la capture de l'app",
+   "captions": {
+    "instagram": "Starboy, track by track: is there a 5/5 on it? Best track, and your score from 0.5 to 5 👇 ... #theweeknd #starboy #electropop #albumreview #musicdiscovery",
+    "tiktok": "Starboy, track by track: any 5/5? Tell me the best track 👇 ... #musictok",
+    "youtube": "... + https://halfstar-app.com (titre : Starboy, Track by Track: Any 5/5? #shorts)"
+   },
+   "buffer_ids": {
+    "instagram": "6b2f672f73b72b98a400c626",
+    "tiktok": "6b2f672f6a8dfd2bf71b2276",
+    "youtube": "6b2f67303b7750b7eae0c1a6"
+   },
+   "scheduled_for": "2026-12-26T12:30:00+01:00",
+   "scheduled_for_youtube": "2026-12-26T12:32:00+01:00"
   }
  ],
  "dims_long": {

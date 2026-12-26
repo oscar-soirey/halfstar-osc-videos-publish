@@ -2,6 +2,21 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-26 (samedi, période des fêtes : Short 010 + vidéo longue L007)
+
+**Mesure du Short 007** (rate_this « Melodrama », publié le 23/12 à 21:30, mesuré à +58 h) : récompense **0,442** (Instagram seul).
+- Instagram : 90 vues, 75 comptes atteints, 8 j'aime, 0 commentaire, 4,1 s de visionnage moyen (32 %), 64 % de skip.
+- YouTube : quota de lecture Windsor épuisé à 8h.
+- **TikTok via Buffer : toujours 0 vue** (006 à 009 compris).
+- 008 (44 h), L004 (62 h), L005 et L006 : délais (48 h / 72 h) non atteints, mesure au prochain cycle.
+
+**Short 010** : `learn.py choose` → `app_demo` / electronic / 12:30 / `mesh` / `site` / `normal` / `light`
+(exploration forcée pour template, genre, style ; UCB pour slot, pace, mode ; aléatoire pour font).
+Écran « Tracks » de l'app (album Starboy de The Weeknd), extrait Party Monster (visible à l'écran). Genre à la limite : électropop / R&B.
+- **Wildcard** : app_demo ancré sur un album précis, avec une question (« Best track? ») au lieu de « Try it free ».
+- **Effets sonores** CC0 de `assets/sfx/` : −13,5 dB au rendu → baissé de 6 dB : **−19,5 dB moyen**, max −10,4 dB, pas de silence.
+- Programmé aujourd'hui 12:30 sur Instagram (reel) et TikTok, 12:32 sur YouTube Shorts (24 h après 009, limite de Buffer).
+
 ## 2026-12-25 (vendredi, période des fêtes : Short 009 + vidéo longue L006)
 
 **Mesure du Short 006** (top3 rock, publié le 22/12 à 21:30, mesuré à +58 h) : récompense **0,495**
