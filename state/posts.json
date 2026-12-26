@@ -1000,6 +1000,36 @@
    },
    "scheduled_for": "2026-12-26T12:30:00+01:00",
    "scheduled_for_youtube": "2026-12-26T12:32:00+01:00"
+  },
+  {
+   "id": "L007",
+   "kind": "long",
+   "date": "2026-12-26",
+   "arms": {
+    "theme": "anniversary",
+    "count": "10",
+    "slot": "Sun 18:00",
+    "style": "silk",
+    "font": "site",
+    "timer": "8",
+    "mode": "dark"
+   },
+   "why": "learn.py choose --long : exploration forcée (theme, style) ; UCB pour count, slot, timer et mode ; exploration aléatoire pour font ; période des fêtes : programmée le jour même à 18:00 (heure du créneau)",
+   "wildcard": "une seule année anniversaire (2016, « turned 10 in 2026 ») liée à la fin de l'année, au lieu d'un mélange 10/20/30/40 ans (L003)",
+   "spec": "specs/L007-rate-10-albums-turning-10.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/L007-rate-10-albums-turning-10.mp4",
+   "duration_s": 146.8,
+   "title": "10 Albums That Turned 10 in 2026: Rate Them All (0.5 to 5 Stars)",
+   "music": "extraits Deezer de chaque album (fetch_music.py), 10/10",
+   "sfx": "bibliothèque assets/sfx/ CC0, mixée automatiquement ; niveau moyen −18,4 dB, max −4,7 dB, pas de silence",
+   "halfstar": "aucun des 10 albums parmi les albums notés du catalogue Halfstar",
+   "publish_via": "Windsor youtube_upload_video (privée avec publish_at) : Buffer limite YouTube à 1 post par jour",
+   "buffer_ids": {},
+   "platform_ids": {
+    "youtube": "95E4cEULA8M"
+   },
+   "scheduled_for": "2026-12-26T18:00:00+01:00",
+   "thumbnail": "thumbnails/L007.jpg"
   }
  ],
  "dims_long": {

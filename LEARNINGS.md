@@ -17,6 +17,15 @@ Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses
 - **Effets sonores** CC0 de `assets/sfx/` : −13,5 dB au rendu → baissé de 6 dB : **−19,5 dB moyen**, max −10,4 dB, pas de silence.
 - Programmé aujourd'hui 12:30 sur Instagram (reel) et TikTok, 12:32 sur YouTube Shorts (24 h après 009, limite de Buffer).
 
+**Vidéo longue L007** : `choose --long` → anniversary / 10 / Sun 18:00 / `silk` / `site` / timer 8 s / `dark`.
+« 10 Albums That Turned 10 in 2026: Rate Them All (0.5 to 5 Stars) » : ANTI, Malibu, 24K Magic, Teens of Denial, Views,
+A Seat at the Table, Dangerous Woman, Puberty 2, 4 Your Eyez Only, "Awaken, My Love!" (tous de 2016). 10/10 extraits Deezer,
+aucun album noté sur Halfstar. 2 min 27, **−18,4 dB moyen**, max −4,7 dB, pas de silence, effets CC0 de `assets/sfx/`.
+- **Wildcard** : une seule année anniversaire, liée à la fin de 2026, au lieu du mélange 10/20/30/40 ans de L003.
+- Correctif : noms d'artistes en gris peu lisibles sur `silk` sombre → gris éclairci sur tous les fonds colorés en mode sombre (`make_video.py`).
+- Miniature : pochettes 24K Magic, "Awaken, My Love!", Dangerous Woman (ANTI écartée : photo d'enfant torse nu).
+- Envoyée via Windsor (id `95E4cEULA8M`, privée, publication à 18:00 aujourd'hui). Miniature `thumbnails/L007.jpg` à appliquer au prochain cycle.
+
 ## 2026-12-25 (vendredi, période des fêtes : Short 009 + vidéo longue L006)
 
 **Mesure du Short 006** (top3 rock, publié le 22/12 à 21:30, mesuré à +58 h) : récompense **0,495**
