@@ -1,0 +1,25 @@
+{
+ "template": "app_demo",
+ "hook": [
+  "Starboy,",
+  "track by track:",
+  "any 5/5?"
+ ],
+ "screen": "tracks",
+ "caption": "Rate every track.",
+ "cta1": "Best track?",
+ "cta2": [
+  "Tell me in the",
+  "comments."
+ ],
+ "music_track": {
+  "artist": "The Weeknd",
+  "track": "Party Monster"
+ },
+ "style": "mesh",
+ "font": "site",
+ "pace": "normal",
+ "mode": "light",
+ "audio": "music/track-136889402.mp3",
+ "track": "Party Monster"
+}

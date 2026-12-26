@@ -743,7 +743,33 @@
     "tiktok": "6b2b731fccd6d5badbe666d0",
     "youtube": "6b2b732069204c2f7204a5e8"
    },
-   "scheduled_for": "2026-12-23T21:30:00+01:00"
+   "scheduled_for": "2026-12-23T21:30:00+01:00",
+   "metrics": {
+    "instagram": {
+     "views": 90,
+     "likes": 8,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 4.063,
+     "new_followers": 0,
+     "reach": 75,
+     "skip_rate": 0.64,
+     "media_id": "17908443915609109"
+    },
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 0,
+     "new_followers": 0,
+     "video_id": "7722599736141761825"
+    }
+   },
+   "reward": 0.442,
+   "measured_at": "2026-12-26T07:03:02Z"
   },
   {
    "id": "L004",
