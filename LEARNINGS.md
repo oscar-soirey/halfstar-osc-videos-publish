@@ -6,7 +6,7 @@ Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses
 
 **Mesure du Short 007** (rate_this « Melodrama », publié le 23/12 à 21:30, mesuré à +58 h) : récompense **0,442** (Instagram seul).
 - Instagram : 90 vues, 75 comptes atteints, 8 j'aime, 0 commentaire, 4,1 s de visionnage moyen (32 %), 64 % de skip.
-- YouTube : quota de lecture Windsor épuisé à 8h.
+- YouTube Short (`s_V8XmR0R0Q`, lu à 9h04) : 3 vues, 0 engagée, aucun temps de visionnage : exclu de la récompense.
 - **TikTok via Buffer : toujours 0 vue** (006 à 009 compris).
 - 008 (44 h), L004 (62 h), L005 et L006 : délais (48 h / 72 h) non atteints, mesure au prochain cycle.
 
@@ -25,6 +25,12 @@ aucun album noté sur Halfstar. 2 min 27, **−18,4 dB moyen**, max −4,7 dB, p
 - Correctif : noms d'artistes en gris peu lisibles sur `silk` sombre → gris éclairci sur tous les fonds colorés en mode sombre (`make_video.py`).
 - Miniature : pochettes 24K Magic, "Awaken, My Love!", Dangerous Woman (ANTI écartée : photo d'enfant torse nu).
 - Envoyée via Windsor (id `95E4cEULA8M`, privée, publication à 18:00 aujourd'hui). Miniature `thumbnails/L007.jpg` à appliquer au prochain cycle.
+
+**Miniatures** : L006 appliquée à 9h04 (`McUSyfwAEjI`), après un essai refusé à 8h57 (quota YouTube de Windsor, rechargé à 9h pile).
+
+**Ce qu'on retient** : 007 et 006 (tous deux `fast`, `dark`, 21:30) retiennent autour de 30 % sur Instagram ; `fast` et `dark` restent
+à surveiller, sans conclure (7 posts). Beaucoup de j'aime sur 007 (9 %) mais toujours 0 commentaire. L'envoi Windsor de la vidéo longue
+passe avant 9h, la miniature et la lecture YouTube non : les faire directement après 9h.
 
 ## 2026-12-25 (vendredi, période des fêtes : Short 009 + vidéo longue L006)
 

@@ -769,7 +769,13 @@
     }
    },
    "reward": 0.442,
-   "measured_at": "2026-12-26T07:03:02Z"
+   "measured_at": "2026-12-26T07:03:02Z",
+   "platform_ids": {
+    "instagram": "17908443915609109",
+    "tiktok": "7722599736141761825",
+    "youtube": "s_V8XmR0R0Q"
+   },
+   "youtube_note": "3 vues, 0 vue engagée, temps moyen absent (lu le 26/12 à 9h04) : exclu de la récompense"
   },
   {
    "id": "L004",
@@ -960,7 +966,9 @@
     "youtube": "McUSyfwAEjI"
    },
    "scheduled_for": "2026-12-25T11:00:00+01:00",
-   "thumbnail": "thumbnails/L006.jpg"
+   "thumbnail": "thumbnails/L006.jpg",
+   "thumbnail_applied": "2026-12-26T08:04:00Z",
+   "thumbnail_attempts": 2
   },
   {
    "id": "010",
