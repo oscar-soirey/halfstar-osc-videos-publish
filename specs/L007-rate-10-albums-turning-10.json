@@ -1,0 +1,115 @@
+{
+ "kind": "long",
+ "template": "rate_along",
+ "title_lines": [
+  "10 albums that",
+  "turned 10 in 2026"
+ ],
+ "theme": "CLASS OF 2016",
+ "timer": 8,
+ "style": "silk",
+ "font": "site",
+ "mode": "dark",
+ "outro_note": "Subscribe so you don’t miss the next list.",
+ "thumb_lines": [
+  "TURNED 10",
+  "IN 2026"
+ ],
+ "thumb_covers": [
+  2,
+  9,
+  6
+ ],
+ "items": [
+  {
+   "title": "ANTI",
+   "artist": "Rihanna",
+   "year": "2016",
+   "audio": "music/12279700-118190404.mp3",
+   "track": "Love On The Brain",
+   "deezer_album_id": "12279700",
+   "cover": "covers/12279700.jpg"
+  },
+  {
+   "title": "Malibu",
+   "artist": "Anderson .Paak",
+   "year": "2016",
+   "audio": "music/11895474-114788672.mp3",
+   "track": "Heart Don't Stand a Chance",
+   "deezer_album_id": "11895474",
+   "cover": "covers/11895474.jpg"
+  },
+  {
+   "title": "24K Magic",
+   "artist": "Bruno Mars",
+   "year": "2016",
+   "audio": "music/14581500-136336110.mp3",
+   "track": "24K Magic",
+   "deezer_album_id": "14581500",
+   "cover": "covers/14581500.jpg"
+  },
+  {
+   "title": "Teens of Denial",
+   "artist": "Car Seat Headrest",
+   "year": "2016",
+   "audio": "music/14879857-138541009.mp3",
+   "track": "Fill In The Blank",
+   "deezer_album_id": "14879857",
+   "cover": "covers/14879857.jpg"
+  },
+  {
+   "title": "Views",
+   "artist": "Drake",
+   "year": "2016",
+   "audio": "music/13082992-124603270.mp3",
+   "track": "One Dance",
+   "deezer_album_id": "13082992",
+   "cover": "covers/13082992.jpg"
+  },
+  {
+   "title": "A Seat at the Table",
+   "artist": "Solange",
+   "year": "2016",
+   "audio": "music/14168162-133103636.mp3",
+   "track": "Cranes in the Sky",
+   "deezer_album_id": "14168162",
+   "cover": "covers/14168162.jpg"
+  },
+  {
+   "title": "Dangerous Woman",
+   "artist": "Ariana Grande",
+   "year": "2016",
+   "audio": "music/230827242-1375215242.mp3",
+   "track": "Into You",
+   "deezer_album_id": "230827242",
+   "cover": "covers/230827242.jpg"
+  },
+  {
+   "title": "Puberty 2",
+   "artist": "Mitski",
+   "year": "2016",
+   "audio": "music/13123460-124889274.mp3",
+   "track": "I Bet on Losing Dogs",
+   "deezer_album_id": "13123460",
+   "cover": "covers/13123460.jpg"
+  },
+  {
+   "title": "4 Your Eyez Only",
+   "artist": "J. Cole",
+   "year": "2016",
+   "audio": "music/14794071-137833945.mp3",
+   "track": "Neighbors",
+   "deezer_album_id": "14794071",
+   "cover": "covers/14794071.jpg"
+  },
+  {
+   "title": "\"Awaken, My Love!\"",
+   "artist": "Childish Gambino",
+   "year": "2016",
+   "audio": "music/650764601-3025966451.mp3",
+   "track": "Redbone",
+   "deezer_album_id": "650764601",
+   "cover": "covers/650764601.jpg"
+  }
+ ]
+}

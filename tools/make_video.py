@@ -54,6 +54,8 @@ def set_look(spec):
     globals().update(PALETTES[MODE])
     LOGO = 'logo-dark.png' if MODE == 'light' else 'logo.png'
     SHADOW = 0.0 if (STYLE == 'mesh' or MODE == 'light') else .6
+    if SHADOW > 0:          # fond coloré en sombre : gris éclairci, sinon l'artiste est illisible sur les reflets
+        globals()['GREY'] = (208, 208, 218)
     FONTS.clear(); FONTS.update(FONT_SETS.get(spec.get('font', 'site'), FONT_SETS['site']))
     font.cache_clear()
     SPEED = {'normal': 1.0, 'fast': 1.2}.get(spec.get('pace', 'normal'), 1.0)
