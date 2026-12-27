@@ -859,7 +859,33 @@
     "youtube": "6b2cc419f4651c6202debde1"
    },
    "scheduled_for": "2026-12-24T12:30:00+01:00",
-   "youtube_error": "Buffer, 24/12 12:30 : « This post would go over this channel's daily posting limit » (Short non publié sur YouTube ; Instagram et TikTok publiés)"
+   "youtube_error": "Buffer, 24/12 12:30 : « This post would go over this channel's daily posting limit » (Short non publié sur YouTube ; Instagram et TikTok publiés)",
+   "metrics": {
+    "instagram": {
+     "views": 47,
+     "likes": 2,
+     "comments": 0,
+     "shares": 0,
+     "saves": 1,
+     "avg_watch_s": 3.799,
+     "new_followers": 0
+    },
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 0,
+     "new_followers": 0
+    }
+   },
+   "reward": 0.3881,
+   "measured_at": "2026-12-27T07:03:20Z",
+   "platform_ids": {
+    "instagram": "18142710895655920",
+    "tiktok": "7722831512810327329"
+   }
   },
   {
    "id": "L005",

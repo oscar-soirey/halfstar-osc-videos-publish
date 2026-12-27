@@ -1,0 +1,20 @@
+{
+ "template": "quick",
+ "hook": [
+  "American Idiot.",
+  "Fill in the blank:",
+  "___ / 5"
+ ],
+ "label": "RATE THIS ALBUM",
+ "title": "American Idiot",
+ "artist": "Green Day",
+ "year": "2004",
+ "style": "mesh",
+ "font": "grotesk",
+ "pace": "normal",
+ "mode": "light",
+ "audio": "music/92118-787190.mp3",
+ "track": "Holiday / Boulevard of Broken Dreams",
+ "deezer_album_id": "92118",
+ "cover": "covers/92118.jpg"
+}
