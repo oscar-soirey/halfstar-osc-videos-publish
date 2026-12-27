@@ -1,0 +1,115 @@
+{
+ "kind": "long",
+ "template": "rate_along",
+ "title_lines": [
+  "Rate these 10",
+  "R&B classics"
+ ],
+ "theme": "SOUL TO R&B, 1968-2004",
+ "timer": 8,
+ "style": "bars",
+ "font": "site",
+ "mode": "dark",
+ "outro_note": "Subscribe so you don’t miss the next list.",
+ "thumb_lines": [
+  "10 R&B",
+  "CLASSICS"
+ ],
+ "thumb_covers": [
+  8,
+  1,
+  9
+ ],
+ "items": [
+  {
+   "title": "Lady Soul",
+   "artist": "Aretha Franklin",
+   "year": "1968",
+   "audio": "music/102209-904774.mp3",
+   "track": "(You Make Me Feel Like) A Natural Woman",
+   "deezer_album_id": "102209",
+   "cover": "covers/102209.jpg"
+  },
+  {
+   "title": "What's Going On",
+   "artist": "Marvin Gaye",
+   "year": "1971",
+   "audio": "music/184480112-1133408852.mp3",
+   "track": "What's Going On",
+   "deezer_album_id": "184480112",
+   "cover": "covers/184480112.jpg"
+  },
+  {
+   "title": "Let's Stay Together",
+   "artist": "Al Green",
+   "year": "1972",
+   "audio": "music/9884426-97095572.mp3",
+   "track": "Let's Stay Together",
+   "deezer_album_id": "9884426",
+   "cover": "covers/9884426.jpg"
+  },
+  {
+   "title": "Super Fly",
+   "artist": "Curtis Mayfield",
+   "year": "1972",
+   "audio": "music/1347789-14640479.mp3",
+   "track": "Give Me Your Love (Love Song)",
+   "deezer_album_id": "1347789",
+   "cover": "covers/1347789.jpg"
+  },
+  {
+   "title": "My Life",
+   "artist": "Mary J. Blige",
+   "year": "1994",
+   "audio": "music/212180-2112279.mp3",
+   "track": "Mary Jane (All Night Long)",
+   "deezer_album_id": "212180",
+   "cover": "covers/212180.jpg"
+  },
+  {
+   "title": "Brown Sugar",
+   "artist": "D'Angelo",
+   "year": "1995",
+   "audio": "music/14949781-139103999.mp3",
+   "track": "Brown Sugar",
+   "deezer_album_id": "14949781",
+   "cover": "covers/14949781.jpg"
+  },
+  {
+   "title": "The Velvet Rope",
+   "artist": "Janet Jackson",
+   "year": "1997",
+   "audio": "music/361797117-1939676667.mp3",
+   "track": "Velvet Rope",
+   "deezer_album_id": "361797117",
+   "cover": "covers/361797117.jpg"
+  },
+  {
+   "title": "Songs in A Minor",
+   "artist": "Alicia Keys",
+   "year": "2001",
+   "audio": "music/107584-959183.mp3",
+   "track": "Fallin'",
+   "deezer_album_id": "107584",
+   "cover": "covers/107584.jpg"
+  },
+  {
+   "title": "Dangerously in Love",
+   "artist": "Beyoncé",
+   "year": "2003",
+   "audio": "music/77201-609244.mp3",
+   "track": "Crazy In Love (feat. JAY-Z)",
+   "deezer_album_id": "77201",
+   "cover": "covers/77201.jpg"
+  },
+  {
+   "title": "Confessions",
+   "artist": "Usher",
+   "year": "2004",
+   "audio": "music/1261242-13783449.mp3",
+   "track": "Yeah! (feat. Lil Jon & Ludacris)",
+   "deezer_album_id": "1261242",
+   "cover": "covers/1261242.jpg"
+  }
+ ]
+}
