@@ -2,6 +2,20 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-27 (dimanche, période des fêtes : Short 011 + vidéo longue L008)
+
+**Mesure du Short 008** (versus indie 2013, publié le 24/12 à 12:30, mesuré à +68 h) : récompense **0,388**, la plus basse des Shorts (Instagram seul).
+- Instagram : 47 vues, 42 comptes atteints, 2 j'aime, 1 enregistrement, 0 commentaire, 3,8 s de visionnage moyen (37 %), 59,5 % de skip.
+- YouTube : jamais publié (limite quotidienne Buffer) ; **TikTok via Buffer : toujours 0 vue** (005 à 010 compris).
+- 009 (44 h) et 010 (20 h) : trop tôt.
+
+**Short 011** : `learn.py choose` → `quick` / rock / 12:30 / `mesh` / `grotesk` / `normal` / `light`
+(exploration forcée pour genre ; UCB pour template, style, mode ; aléatoire pour slot, font, pace).
+« American Idiot » (Green Day, 2004), extrait Holiday / Boulevard of Broken Dreams ; absent du catalogue Halfstar. Vidéo 8 s.
+- **Wildcard** : accroche « texte à trou » (« American Idiot. / Fill in the blank: / ___ / 5 »), album nommé dès la 1re image.
+- **Effets sonores** CC0 (riser, pops, whoosh, chime) : −15,2 dB au rendu → baissé de 4 dB : **−19,2 dB moyen**, max −7,9 dB, pas de silence.
+- Programmé aujourd'hui 12:30 sur Instagram (reel) et TikTok, 12:34 sur YouTube Shorts (24 h après 010, limite de Buffer).
+
 ## 2026-12-26 (samedi, période des fêtes : Short 010 + vidéo longue L007)
 
 **Mesure du Short 007** (rate_this « Melodrama », publié le 23/12 à 21:30, mesuré à +58 h) : récompense **0,442** (Instagram seul).

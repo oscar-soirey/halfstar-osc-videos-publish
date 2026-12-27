@@ -1064,6 +1064,52 @@
    },
    "scheduled_for": "2026-12-26T18:00:00+01:00",
    "thumbnail": "thumbnails/L007.jpg"
+  },
+  {
+   "id": "011",
+   "date": "2026-12-27",
+   "arms": {
+    "template": "quick",
+    "genre": "rock",
+    "slot": "12:30",
+    "style": "mesh",
+    "font": "grotesk",
+    "pace": "normal",
+    "mode": "light"
+   },
+   "why": "learn.py choose : exploration forcée (genre) ; UCB pour template, style et mode ; exploration aléatoire pour slot, font et pace",
+   "wildcard": "accroche « texte à trou » (« American Idiot. Fill in the blank: ___ / 5 ») avec le nom de l'album dès la 1re image, reprise dans les légendes et le titre YouTube",
+   "spec": "specs/011-quick-american-idiot.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/011-quick-american-idiot.mp4",
+   "duration_s": 8.0,
+   "hook": [
+    "American Idiot.",
+    "Fill in the blank:",
+    "___ / 5"
+   ],
+   "albums": [
+    {
+     "title": "American Idiot",
+     "artist": "Green Day",
+     "year": "2004",
+     "track": "Holiday / Boulevard of Broken Dreams"
+    }
+   ],
+   "music": "extrait Deezer : Holiday / Boulevard of Broken Dreams (Green Day)",
+   "sfx": "bibliothèque assets/sfx/ CC0 (riser, pops, whoosh, chime), mixée automatiquement ; niveau moyen −19,2 dB (−15,2 dB au rendu, baissé de 4 dB), max −7,9 dB, pas de silence",
+   "halfstar": "absent du catalogue Halfstar",
+   "captions": {
+    "instagram": "American Idiot (Green Day, 2004): ___ / 5 / Fill in the blank 👇 Half stars count. ... #greenday #americanidiot #poppunk #albumreview #musicdiscovery",
+    "tiktok": "American Idiot by Green Day: ___ / 5. Fill in the blank 👇 #greenday #americanidiot #poppunk #albumreview #musictok",
+    "youtube": "... + https://halfstar-app.com (titre : American Idiot by Green Day: ___ / 5. Fill in the Blank #shorts)"
+   },
+   "buffer_ids": {
+    "instagram": "6b30b8b2b240e18b874b44f4",
+    "tiktok": "6b30b8b208ffecf39ed04f5c",
+    "youtube": "6b30b8b36a8dfd2bf793202c"
+   },
+   "scheduled_for": "2026-12-27T12:30:00+01:00",
+   "scheduled_for_youtube": "2026-12-27T12:34:00+01:00"
   }
  ],
  "dims_long": {
