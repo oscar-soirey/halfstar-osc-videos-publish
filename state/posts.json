@@ -766,16 +766,27 @@
      "avg_watch_s": 0,
      "new_followers": 0,
      "video_id": "7722599736141761825"
+    },
+    "youtube": {
+     "views": 3,
+     "views_total": 12,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 10.88,
+     "new_followers": 0,
+     "video": "s_V8XmR0R0Q",
+     "note": "temps moyen = 86,91 % de 12,52 s"
     }
    },
-   "reward": 0.442,
-   "measured_at": "2026-12-26T07:03:02Z",
+   "reward": 0.4281,
+   "measured_at": "2026-12-27T08:02:29Z",
    "platform_ids": {
     "instagram": "17908443915609109",
     "tiktok": "7722599736141761825",
     "youtube": "s_V8XmR0R0Q"
-   },
-   "youtube_note": "3 vues, 0 vue engagée, temps moyen absent (lu le 26/12 à 9h04) : exclu de la récompense"
+   }
   },
   {
    "id": "L004",
@@ -807,7 +818,8 @@
    "scheduled_for": "2026-12-23T18:00:00+01:00",
    "thumbnail": "thumbnails/L004.jpg",
    "thumbnail_applied": "2026-12-24T08:03:00Z",
-   "thumbnail_attempts": 2
+   "thumbnail_attempts": 2,
+   "remeasure_youtube": "27/12 9h02 (+88 h) : aucune ligne Windsor ; Buffer indique 1 vue, 1 j'aime, sans temps de visionnage. À relire au prochain cycle."
   },
   {
    "id": "008",
@@ -1063,7 +1075,9 @@
     "youtube": "95E4cEULA8M"
    },
    "scheduled_for": "2026-12-26T18:00:00+01:00",
-   "thumbnail": "thumbnails/L007.jpg"
+   "thumbnail": "thumbnails/L007.jpg",
+   "thumbnail_applied": "2026-12-27T08:02:00Z",
+   "thumbnail_attempts": 1
   },
   {
    "id": "011",

@@ -23,6 +23,17 @@ Brown Sugar, The Velvet Rope, Songs in A Minor, Dangerously in Love, Confessions
 - **Wildcard** : ordre chronologique annoncé dans le titre, au lieu d'un mélange d'époques.
 - Envoyée via Windsor (id `DpbKT109rdM`, privée, publication à 18:00 aujourd'hui). Miniature `thumbnails/L008.jpg` à appliquer au prochain cycle.
 
+**Mesures YouTube (après 9h, quota rechargé)** :
+- 007 (rate_this « Melodrama ») : 3 vues engagées (12 au total), 86,9 % regardés → récompense **0,428** (0,442 avec Instagram seul).
+- L004 (6 décennies, +88 h) : aucune ligne Windsor ; Buffer indique 1 vue et 1 j'aime, sans temps de visionnage. Pas de récompense, à relire.
+
+**Miniatures** : L007 appliquée à 9h02 (`95E4cEULA8M`), du premier coup (après 9h).
+
+**Ce qu'on retient** : les deux versus (0,481 et 0,388) sont derrière top3 et quick ; `light` et `normal` (0,49) restent devant `dark` et `fast`,
+mais avec 1 à 5 posts par bras c'est encore du bruit. Le 24/12 à midi a eu très peu de portée (47 vues contre 131 pour 009 le 25/12) : effet
+réveillon possible. Pour le prochain Short : YouTube via Buffer au plus tôt à 12:34 le 28/12, sinon par Windsor.
+`upload_asset` de Buffer reste refusé (autorisation manquante), l'URL raw directe marche toujours.
+
 ## 2026-12-26 (samedi, période des fêtes : Short 010 + vidéo longue L007)
 
 **Mesure du Short 007** (rate_this « Melodrama », publié le 23/12 à 21:30, mesuré à +58 h) : récompense **0,442** (Instagram seul).
