@@ -16,6 +16,13 @@ Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses
 - **Effets sonores** CC0 (riser, pops, whoosh, chime) : −15,2 dB au rendu → baissé de 4 dB : **−19,2 dB moyen**, max −7,9 dB, pas de silence.
 - Programmé aujourd'hui 12:30 sur Instagram (reel) et TikTok, 12:34 sur YouTube Shorts (24 h après 010, limite de Buffer).
 
+**Vidéo longue L008** : `choose --long` → genre / 10 / Sun 18:00 / `bars` / `site` / timer 8 s / `dark` (genre retenu : soul et R&B).
+« Rate These 10 R&B Classics, Oldest to Newest (1968 to 2004) » : Lady Soul, What's Going On, Let's Stay Together, Super Fly, My Life,
+Brown Sugar, The Velvet Rope, Songs in A Minor, Dangerously in Love, Confessions. 10/10 extraits Deezer, aucun album noté sur Halfstar.
+2 min 27, **−20,1 dB moyen**, max −4,2 dB, effets CC0 (riser, whoosh, pops, impact, tic-tac, chime).
+- **Wildcard** : ordre chronologique annoncé dans le titre, au lieu d'un mélange d'époques.
+- Envoyée via Windsor (id `DpbKT109rdM`, privée, publication à 18:00 aujourd'hui). Miniature `thumbnails/L008.jpg` à appliquer au prochain cycle.
+
 ## 2026-12-26 (samedi, période des fêtes : Short 010 + vidéo longue L007)
 
 **Mesure du Short 007** (rate_this « Melodrama », publié le 23/12 à 21:30, mesuré à +58 h) : récompense **0,442** (Instagram seul).

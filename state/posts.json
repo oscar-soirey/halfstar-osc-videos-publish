@@ -1110,6 +1110,36 @@
    },
    "scheduled_for": "2026-12-27T12:30:00+01:00",
    "scheduled_for_youtube": "2026-12-27T12:34:00+01:00"
+  },
+  {
+   "id": "L008",
+   "kind": "long",
+   "date": "2026-12-27",
+   "arms": {
+    "theme": "genre",
+    "count": "10",
+    "slot": "Sun 18:00",
+    "style": "bars",
+    "font": "site",
+    "timer": "8",
+    "mode": "dark"
+   },
+   "why": "learn.py choose --long : exploration forcée (theme, style) ; UCB pour count, slot, timer et mode ; exploration aléatoire pour font ; période des fêtes : programmée le jour même à 18:00 (heure du créneau)",
+   "wildcard": "ordre chronologique (de 1968 à 2004), annoncé dans le titre (« Oldest to Newest »), au lieu d'un mélange d'époques",
+   "spec": "specs/L008-rate-10-rnb-classics.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/L008-rate-10-rnb-classics.mp4",
+   "duration_s": 146.8,
+   "title": "Rate These 10 R&B Classics, Oldest to Newest (1968 to 2004)",
+   "music": "extraits Deezer de chaque album (fetch_music.py), 10/10",
+   "sfx": "bibliothèque assets/sfx/ CC0, mixée automatiquement ; niveau moyen −20,1 dB, max −4,2 dB, pas de silence",
+   "halfstar": "aucun des 10 albums parmi les albums notés du catalogue Halfstar",
+   "publish_via": "Windsor youtube_upload_video (privée avec publish_at) : Buffer limite YouTube à 1 post par jour",
+   "buffer_ids": {},
+   "platform_ids": {
+    "youtube": "DpbKT109rdM"
+   },
+   "scheduled_for": "2026-12-27T18:00:00+01:00",
+   "thumbnail": "thumbnails/L008.jpg"
   }
  ],
  "dims_long": {
