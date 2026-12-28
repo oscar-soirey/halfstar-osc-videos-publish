@@ -1180,6 +1180,44 @@
    },
    "scheduled_for": "2026-12-27T18:00:00+01:00",
    "thumbnail": "thumbnails/L008.jpg"
+  },
+  {
+   "id": "012",
+   "date": "2026-12-28",
+   "arms": {
+    "template": "app_demo",
+    "genre": "r&b",
+    "slot": "19:00",
+    "style": "mesh",
+    "font": "grotesk",
+    "pace": "normal",
+    "mode": "light"
+   },
+   "why": "learn.py choose : exploration forcée (genre) ; UCB pour template, slot, style, pace et mode ; exploration aléatoire pour font",
+   "wildcard": "accroche qui donne déjà une note à contester (« 4.5 / 5 for Reminder. Too high? »), visible à l'écran dans l'app, au lieu de demander une note à froid",
+   "spec": "specs/012-appdemo-reminder-score.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/012-appdemo-reminder-score.mp4",
+   "duration_s": 12.4,
+   "hook": [
+    "4.5 / 5 for",
+    "“Reminder”.",
+    "Too high?"
+   ],
+   "screen": "tracks",
+   "music": "extrait Deezer : Reminder (The Weeknd), version non explicite, morceau visible à l'écran",
+   "sfx": "bibliothèque assets/sfx/ CC0 (riser, pops, whoosh, chime), mixée automatiquement ; niveau moyen −19,5 dB (−15,5 dB au rendu, baissé de 4 dB), max −8,3 dB, pas de silence",
+   "halfstar": "Starboy sans vote public dans le catalogue ; le 4,5 est la note visible dans la capture de l'app",
+   "captions": {
+    "instagram": "4.5 / 5 for “Reminder” by The Weeknd (Starboy, 2016). Too high, or fair? Give it your score 👇 ... #theweeknd #starboy #rnb #albumreview #musicdiscovery",
+    "tiktok": "4.5 / 5 for “Reminder” by The Weeknd. Too high? Your score 👇 ... #musictok",
+    "youtube": "... + https://halfstar-app.com (titre : 4.5 / 5 for The Weeknd's Reminder: Too High? #shorts)"
+   },
+   "buffer_ids": {
+    "instagram": "6b320a54d04507edc8d131f4",
+    "tiktok": "6b320a5565381f754b93c06d",
+    "youtube": "6b320a5665381f754b93c081"
+   },
+   "scheduled_for": "2026-12-28T19:00:00+01:00"
   }
  ],
  "dims_long": {

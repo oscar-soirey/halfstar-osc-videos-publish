@@ -2,6 +2,22 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-28 (lundi, période des fêtes : Short 012 + vidéo longue L009)
+
+**Mesure du Short 009** (quick « Stankonia », publié le 25/12 à 12:30, mesuré à +67 h) : récompense **0,326** (Instagram seul), la plus basse des Shorts.
+- Instagram : 131 vues (meilleure portée à égalité avec 011), 105 comptes atteints, 3 j'aime, 0 commentaire, 3,4 s de visionnage moyen (42 %), 70 % de skip.
+  L'accroche clivante (« Overrated, or a perfect 5/5? ») n'a déclenché aucun commentaire.
+- **TikTok via Buffer : toujours 0 vue** (005 à 011).
+- 010 (43 h) et 011 (19 h) : trop tôt.
+
+**Short 012** : `learn.py choose` → `app_demo` / r&b / 19:00 / `mesh` / `grotesk` / `normal` / `light`
+(exploration forcée pour genre ; aléatoire pour font ; UCB pour le reste). Écran « Tracks » de l'app, extrait Reminder (The Weeknd, version non explicite).
+- **Wildcard** : accroche qui donne déjà une note à contester (« 4.5 / 5 for “Reminder”. Too high? »), au lieu de demander une note à froid.
+- **Effets sonores** CC0 (riser, pops, whoosh, chime) : −15,5 dB au rendu → baissé de 4 dB : **−19,5 dB moyen**, max −8,3 dB, pas de silence.
+- Outils : `hook_rating` dans la spec (étoiles de l'accroche remplies jusqu'à cette note) ; `fetch_music.py` réessaie en recherche libre
+  quand la recherche exacte de Deezer ne renvoie rien, et accepte `"id"` dans `music_track` (utile pour prendre une version non explicite).
+- Programmé aujourd'hui 19:00 sur Instagram (reel), TikTok et YouTube Shorts (statut scheduled).
+
 ## 2026-12-27 (dimanche, période des fêtes : Short 011 + vidéo longue L008)
 
 **Mesure du Short 008** (versus indie 2013, publié le 24/12 à 12:30, mesuré à +68 h) : récompense **0,388**, la plus basse des Shorts (Instagram seul).
