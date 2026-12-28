@@ -106,10 +106,16 @@ def fetch_track(spec, force=False):
         return True
     if spec.get('audio') and os.path.exists(os.path.join(ROOT, spec['audio'])) and not force:
         return True
-    q = f'artist:"{mt["artist"]}" track:"{mt["track"]}"'
-    res = get_json('https://api.deezer.com/search/track?limit=10&q=' + urllib.parse.quote(q)).get('data', [])
-    res = [t for t in res if t.get('preview') and norm(t['title']).startswith(norm(mt['track']))
-           and norm(mt['artist']) in norm(t['artist']['name'])]
+    if mt.get('id'):                    # id Deezer imposé (ex. version non explicite d'un morceau)
+        t = get_json(f'https://api.deezer.com/track/{mt["id"]}')
+        res = [t] if t.get('preview') else []
+    else:
+        for q in (f'artist:"{mt["artist"]}" track:"{mt["track"]}"', f'{mt["artist"]} {mt["track"]}'):
+            res = get_json('https://api.deezer.com/search/track?limit=10&q=' + urllib.parse.quote(q)).get('data', [])
+            res = [t for t in res if t.get('preview') and norm(t['title']).startswith(norm(mt['track']))
+                   and norm(mt['artist']) in norm(t['artist']['name'])]
+            if res:
+                break
     if not res:
         print('  morceau introuvable sur Deezer :', mt); return False
     t = max(res, key=lambda t: t.get('rank', 0))

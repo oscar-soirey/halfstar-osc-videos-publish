@@ -1,0 +1,27 @@
+{
+ "template": "app_demo",
+ "hook": [
+  "4.5 / 5 for",
+  "“Reminder”.",
+  "Too high?"
+ ],
+ "screen": "tracks",
+ "caption": "Rate every track.",
+ "cta1": "Too high?",
+ "cta2": [
+  "Give it your score",
+  "in the comments."
+ ],
+ "music_track": {
+  "artist": "The Weeknd",
+  "track": "Reminder",
+  "id": 136886982
+ },
+ "style": "mesh",
+ "font": "grotesk",
+ "pace": "normal",
+ "mode": "light",
+ "audio": "music/track-136886982.mp3",
+ "track": "Reminder",
+ "hook_rating": 4.5
+}

@@ -409,7 +409,8 @@ def scene1(img, t, sp):
     for k in range(5):
         tk = 1.0 + .22 * k
         pop = 1 + .28 * math.sin(math.pi * prog(t, tk, tk + .3))
-        star(img, W / 2 + (k - 2) * 170, 1250, 72, 1.0 if t >= tk else 0.0, ACCENT, scale=pop)
+        amt = clamp(sp.get('hook_rating', 5) - k)       # note annoncée dans l'accroche (5 par défaut)
+        star(img, W / 2 + (k - 2) * 170, 1250, 72, amt if t >= tk else 0.0, ACCENT, scale=pop)
 
 
 def scene2(img, t, sp):
