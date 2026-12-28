@@ -1,0 +1,115 @@
+{
+ "kind": "long",
+ "template": "rate_along",
+ "title_lines": [
+  "Rate these 10",
+  "self-titled albums"
+ ],
+ "theme": "THE ALBUM IS THE ARTIST",
+ "timer": 8,
+ "style": "mesh",
+ "font": "site",
+ "mode": "dark",
+ "outro_note": "Subscribe so you don’t miss the next list.",
+ "thumb_lines": [
+  "10 SELF-TITLED",
+  "ALBUMS"
+ ],
+ "thumb_covers": [
+  0,
+  4,
+  9
+ ],
+ "items": [
+  {
+   "title": "Tracy Chapman",
+   "artist": "Tracy Chapman",
+   "year": "1988",
+   "track": "Fast Car",
+   "audio": "music/226762-2271563.mp3",
+   "deezer_album_id": "226762",
+   "cover": "covers/226762.jpg"
+  },
+  {
+   "title": "Metallica",
+   "artist": "Metallica",
+   "year": "1991",
+   "track": "Enter Sandman",
+   "audio": "music/14590596-136408134.mp3",
+   "deezer_album_id": "14590596",
+   "cover": "covers/14590596.jpg"
+  },
+  {
+   "title": "Aaliyah",
+   "artist": "Aaliyah",
+   "year": "2001",
+   "track": "Rock The Boat",
+   "audio": "music/761244151-3380594381.mp3",
+   "deezer_album_id": "761244151",
+   "cover": "covers/761244151.jpg"
+  },
+  {
+   "title": "Fleetwood Mac",
+   "artist": "Fleetwood Mac",
+   "year": "1975",
+   "track": "Landslide",
+   "audio": "music/339661-3599559.mp3",
+   "deezer_album_id": "339661",
+   "cover": "covers/339661.jpg"
+  },
+  {
+   "title": "Gorillaz",
+   "artist": "Gorillaz",
+   "year": "2001",
+   "track": "Clint Eastwood",
+   "audio": "music/4015931-41050791.mp3",
+   "deezer_album_id": "4015931",
+   "cover": "covers/4015931.jpg"
+  },
+  {
+   "title": "The Stone Roses",
+   "artist": "The Stone Roses",
+   "year": "1989",
+   "track": "I Wanna Be Adored (Remastered 2009)",
+   "audio": "music/369843-3960791.mp3",
+   "deezer_album_id": "369843",
+   "cover": "covers/369843.jpg"
+  },
+  {
+   "title": "Paramore",
+   "artist": "Paramore",
+   "year": "2013",
+   "track": "Ain't It Fun",
+   "audio": "music/6443604-65732144.mp3",
+   "deezer_album_id": "6443604",
+   "cover": "covers/6443604.jpg"
+  },
+  {
+   "title": "Black Sabbath",
+   "artist": "Black Sabbath",
+   "year": "1970",
+   "track": "The Wizard (2014 Remaster)",
+   "audio": "music/7308107-74062598.mp3",
+   "deezer_album_id": "7308107",
+   "cover": "covers/7308107.jpg"
+  },
+  {
+   "title": "St. Vincent",
+   "artist": "St. Vincent",
+   "year": "2014",
+   "track": "Digital Witness",
+   "audio": "music/9556182-94030966.mp3",
+   "deezer_album_id": "9556182",
+   "cover": "covers/9556182.jpg"
+  },
+  {
+   "title": "Weezer (Blue Album)",
+   "artist": "Weezer",
+   "year": "1994",
+   "track": "Say It Ain't So (Original Mix)",
+   "audio": "music/249099-2542120.mp3",
+   "deezer_album_id": "249099",
+   "cover": "covers/249099.jpg"
+  }
+ ]
+}
