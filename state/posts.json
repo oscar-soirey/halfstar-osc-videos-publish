@@ -993,13 +993,26 @@
      "saves": 0,
      "avg_watch_s": 0,
      "new_followers": 0
+    },
+    "youtube": {
+     "views": 3,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 6.63,
+     "new_followers": 0,
+     "raw_views": 5,
+     "video": "4OE5VdLF5nU",
+     "note": "temps moyen = 82,85 % de 8 s"
     }
    },
-   "reward": 0.3258,
-   "measured_at": "2026-12-28T07:03:36Z",
+   "reward": 0.3607,
+   "measured_at": "2026-12-28T08:02:29Z",
    "platform_ids": {
     "instagram": "18124953964993549",
-    "tiktok": "7723202573280218401"
+    "tiktok": "7723202573280218401",
+    "youtube": "4OE5VdLF5nU"
    }
   },
   {
@@ -1179,7 +1192,9 @@
     "youtube": "DpbKT109rdM"
    },
    "scheduled_for": "2026-12-27T18:00:00+01:00",
-   "thumbnail": "thumbnails/L008.jpg"
+   "thumbnail": "thumbnails/L008.jpg",
+   "thumbnail_applied": "2026-12-28T08:02:00Z",
+   "thumbnail_attempts": 1
   },
   {
    "id": "012",
@@ -1218,6 +1233,36 @@
     "youtube": "6b320a5665381f754b93c081"
    },
    "scheduled_for": "2026-12-28T19:00:00+01:00"
+  },
+  {
+   "id": "L009",
+   "kind": "long",
+   "date": "2026-12-28",
+   "arms": {
+    "theme": "mixed",
+    "count": "10",
+    "slot": "Sun 11:00",
+    "style": "mesh",
+    "font": "site",
+    "timer": "8",
+    "mode": "dark"
+   },
+   "why": "learn.py choose --long : exploration forcée (style) ; UCB pour count, font, timer et mode ; exploration aléatoire pour theme et slot ; période des fêtes : programmée le jour même à 11:00 (heure du créneau)",
+   "wildcard": "angle « albums éponymes » (self-titled) : un point commun de titre, tous genres et époques (1970 à 2014)",
+   "spec": "specs/L009-rate-10-self-titled-albums.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/L009-rate-10-self-titled-albums.mp4",
+   "duration_s": 146.8,
+   "title": "Rate These 10 Self-Titled Albums (0.5 to 5 Stars)",
+   "music": "extraits Deezer de chaque album (fetch_music.py), 10/10",
+   "sfx": "bibliothèque assets/sfx/ CC0 (riser, whoosh, pops, impact, tic-tac, chime), mixée automatiquement ; niveau moyen −19,8 dB, max −4,1 dB, pas de silence",
+   "halfstar": "aucun des 10 albums parmi les albums notés du catalogue Halfstar",
+   "publish_via": "Windsor youtube_upload_video (privée avec publish_at) : Buffer limite YouTube à 1 post par jour",
+   "buffer_ids": {},
+   "platform_ids": {
+    "youtube": "xxgW8plQjCY"
+   },
+   "scheduled_for": "2026-12-28T11:00:00+01:00",
+   "thumbnail": "thumbnails/L009.jpg"
   }
  ],
  "dims_long": {

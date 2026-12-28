@@ -4,9 +4,10 @@ Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses
 
 ## 2026-12-28 (lundi, période des fêtes : Short 012 + vidéo longue L009)
 
-**Mesure du Short 009** (quick « Stankonia », publié le 25/12 à 12:30, mesuré à +67 h) : récompense **0,326** (Instagram seul), la plus basse des Shorts.
+**Mesure du Short 009** (quick « Stankonia », publié le 25/12 à 12:30, mesuré à +67 h) : récompense **0,361** (0,326 avec Instagram seul).
 - Instagram : 131 vues (meilleure portée à égalité avec 011), 105 comptes atteints, 3 j'aime, 0 commentaire, 3,4 s de visionnage moyen (42 %), 70 % de skip.
   L'accroche clivante (« Overrated, or a perfect 5/5? ») n'a déclenché aucun commentaire.
+- YouTube Short (`4OE5VdLF5nU`, lu à 9h02) : 3 vues engagées (5 au total), 82,9 % regardés.
 - **TikTok via Buffer : toujours 0 vue** (005 à 011).
 - 010 (43 h) et 011 (19 h) : trop tôt.
 
@@ -17,6 +18,22 @@ Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses
 - Outils : `hook_rating` dans la spec (étoiles de l'accroche remplies jusqu'à cette note) ; `fetch_music.py` réessaie en recherche libre
   quand la recherche exacte de Deezer ne renvoie rien, et accepte `"id"` dans `music_track` (utile pour prendre une version non explicite).
 - Programmé aujourd'hui 19:00 sur Instagram (reel), TikTok et YouTube Shorts (statut scheduled).
+
+**Vidéo longue L009** : `choose --long` → mixed / 10 / Sun 11:00 / `mesh` / `site` / timer 8 s / `dark`.
+« Rate These 10 Self-Titled Albums (0.5 to 5 Stars) » : Tracy Chapman, Metallica, Aaliyah, Fleetwood Mac (1975), Gorillaz, The Stone Roses,
+Paramore, Black Sabbath, St. Vincent, Weezer (Blue Album). 10/10 extraits Deezer, aucun album noté sur Halfstar.
+2 min 27, **−19,8 dB moyen**, max −4,1 dB, pas de silence, effets CC0 (riser, whoosh, pops, impact, tic-tac, chime).
+- **Wildcard** : angle « albums éponymes » (point commun de titre, tous genres et époques).
+- Piège : « Weezer » seul renvoie sur Deezer l'album de 2026 ; « Weezer (Blue Album) » donne le bon. Toujours regarder les pochettes d'une liste.
+- Envoi Windsor refusé à 8h10 (quota d'envoi YouTube épuisé, une première), passé à 9h02 : id `xxgW8plQjCY`, privée, publication à 11:00 aujourd'hui.
+  Miniature `thumbnails/L009.jpg` (Tracy Chapman, Gorillaz, Weezer) à appliquer au prochain cycle.
+
+**Miniatures** : L008 appliquée à 9h02 (`DpbKT109rdM`), du premier coup.
+
+**Vidéos longues** : L004 et L005 ont plus de 72 h mais Windsor ne renvoie toujours aucune ligne : pas de récompense, à relire. L006 a 70 h : trop tôt.
+
+**Ce qu'on retient** : demander une note à froid ou opposer deux avis donne de la portée (131 vues) mais aucun commentaire ; 012 teste une note
+à contester. Tout ce qui touche YouTube via Windsor (envoi compris) se fait après 9h : garder les envois du créneau 11:00 pour 9h-10h30.
 
 ## 2026-12-27 (dimanche, période des fêtes : Short 011 + vidéo longue L008)
 
