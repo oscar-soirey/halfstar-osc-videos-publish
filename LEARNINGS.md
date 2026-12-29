@@ -2,6 +2,44 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-29 (mardi, période des fêtes : Short 013 + vidéo longue L010)
+
+**Mesure du Short 010** (app_demo « Starboy », publié le 26/12 à 12:30, mesuré à +67 h) : récompense **0,286** (0,305 avec Instagram seul,
+valeur utilisée par `choose` à 8h).
+- Instagram : 113 vues, 101 comptes atteints, 6 j'aime, 0 commentaire, 2,6 s de visionnage moyen (21 %, la plus faible rétention à ce jour), 74,5 % de skip.
+- YouTube Short (`g7ThCFVF5eE`) : 12 vues engagées (30 au total), 50 % regardés, 0 interaction.
+- **TikTok via Buffer : toujours 0 vue** (008 à 011).
+- 011 (43 h) et 012 (13 h) : trop tôt.
+
+**Vidéos longues** : L004 a enfin une ligne Windsor : 1 vue, 15,7 % regardés (~23 s), 1 j'aime → récompense **0,332** (un seul spectateur, bruit).
+L005 et L006 (plus de 72 h) : toujours aucune ligne. L007 (62 h) : trop tôt.
+
+**Échec TikTok du Short 012** : Buffer a renvoyé une erreur de média (« file being too large or connection timing out ») le 28/12 à 19:00.
+Instagram et YouTube sont partis avec le même fichier (16 Mo), donc probablement un délai de téléchargement. Post laissé en erreur, non republié.
+
+**Short 013** : `learn.py choose` → `top3` / rock / 19:00 / `bars` / `site` / `fast` / `dark` (UCB partout, sauf font en exploration aléatoire).
+Hotel California (1976), A Night at the Opera (1975), Led Zeppelin IV (1971), extraits du morceau-titre, Bohemian Rhapsody, Stairway to Heaven.
+- **Wildcard** : élimination (« Three 70s classics. One has to go. Comment 1, 2 or 3. ») : répondre par un seul chiffre.
+- **Effets sonores** CC0 (riser, pops, whoosh, chime) : −22,6 dB au rendu → monté de 2,5 dB : **−20,1 dB moyen**, max −1,9 dB, pas de silence.
+- Programmé aujourd'hui 19:00 sur Instagram (reel) et TikTok, 19:10 sur YouTube Shorts.
+
+**Vidéo longue L010** : `choose --long` → mixed / 10 / Sun 18:00 / `halo` / `site` / timer 8 s / `light`.
+« Sophomore Slump or Masterpiece? Rate These 10 Second Albums » : Toxicity, Future Nostalgia, Led Zeppelin II, The Writing's on the Wall,
+The Infamous, The Bends, Voodoo, The Freewheelin' Bob Dylan, Demon Days, Happier Than Ever. 10/10 extraits Deezer, aucun album noté sur Halfstar.
+2 min 27, **−20,0 dB moyen**, max −4,7 dB, pas de silence, effets CC0 (riser, whoosh, pops, impact, tic-tac, chime).
+- **Wildcard** : « deuxièmes albums » présentés comme un débat dans le titre et sur la miniature (« SOPHOMORE / SLUMP? »).
+- Nevermind écarté : pochette montrant un bébé nu.
+- Envoyée via Windsor à 9h02 (id `UuEE5oh4IKA`, privée, publication à 18:00 aujourd'hui). Miniature `thumbnails/L010.jpg` à appliquer au prochain cycle.
+
+**Miniatures** : L009 appliquée à 9h02 (`xxgW8plQjCY`), du premier coup.
+
+**Limites YouTube à connaître** : Windsor n'autorise qu'**un envoi YouTube par jour** pour cette équipe (remis à zéro à 9h, heure de Paris).
+Buffer refusait tout post YouTube à 8h05 (« maximum … in a day (0) ») et l'a accepté à 9h02, à la même heure de publication.
+→ Tout programmer sur YouTube après 9h : la vidéo longue par Windsor, le Short par Buffer.
+
+**Ce qu'on retient** : l'app_demo a maintenant la récompense la plus basse des formats ; top3 et `bars` restent devant, avec 2 posts par bras :
+encore du bruit. Toujours aucun commentaire sur les derniers Shorts : 013 teste la réponse la plus courte possible.
+
 ## 2026-12-28 (lundi, période des fêtes : Short 012 + vidéo longue L009)
 
 **Mesure du Short 009** (quick « Stankonia », publié le 25/12 à 12:30, mesuré à +67 h) : récompense **0,361** (0,326 avec Instagram seul).

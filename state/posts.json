@@ -819,7 +819,21 @@
    "thumbnail": "thumbnails/L004.jpg",
    "thumbnail_applied": "2026-12-24T08:03:00Z",
    "thumbnail_attempts": 2,
-   "remeasure_youtube": "27/12 9h02 (+88 h) : aucune ligne Windsor ; Buffer indique 1 vue, 1 j'aime, sans temps de visionnage. À relire au prochain cycle."
+   "metrics": {
+    "youtube": {
+     "video": "_IkGhf8Vnhk",
+     "views": 1,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 23.0,
+     "avg_view_pct": 15.69,
+     "new_followers": 0
+    }
+   },
+   "reward": 0.3318,
+   "measured_at": "2026-12-29T08:03:17Z"
   },
   {
    "id": "008",
@@ -1105,10 +1119,27 @@
      "saves": 0,
      "avg_watch_s": 0,
      "new_followers": 0
+    },
+    "youtube": {
+     "video": "g7ThCFVF5eE",
+     "views": 12,
+     "views_total": 30,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 6.2,
+     "avg_view_pct": 49.96,
+     "new_followers": 0
     }
    },
-   "reward": 0.3054,
-   "measured_at": "2026-12-29T07:03:03Z"
+   "reward": 0.2861,
+   "measured_at": "2026-12-29T08:03:17Z",
+   "platform_ids": {
+    "instagram": "18138645709756861",
+    "tiktok": "7723573655166356769",
+    "youtube": "g7ThCFVF5eE"
+   }
   },
   {
    "id": "L007",
@@ -1256,7 +1287,8 @@
     "tiktok": "6b320a5565381f754b93c06d",
     "youtube": "6b320a5665381f754b93c081"
    },
-   "scheduled_for": "2026-12-28T19:00:00+01:00"
+   "scheduled_for": "2026-12-28T19:00:00+01:00",
+   "tiktok_status": "erreur Buffer le 28/12 à 19:00 (problème de média ou délai de connexion) ; non republié"
   },
   {
    "id": "L009",
@@ -1286,7 +1318,8 @@
     "youtube": "xxgW8plQjCY"
    },
    "scheduled_for": "2026-12-28T11:00:00+01:00",
-   "thumbnail": "thumbnails/L009.jpg"
+   "thumbnail": "thumbnails/L009.jpg",
+   "thumbnail_applied": "2026-12-29T08:02:00Z"
   },
   {
    "id": "013",
@@ -1320,10 +1353,41 @@
    },
    "buffer_ids": {
     "instagram": "6b335ba07cf40506c8826fd7",
-    "tiktok": "6b335ba228d8733306ee96c1"
+    "tiktok": "6b335ba228d8733306ee96c1",
+    "youtube": "6b3369295a6ad1030a30dcaa"
    },
-   "youtube_status": "refusé par Buffer (limite YouTube « 0 » par jour) ; envoi par Windsor prévu après 9h02",
+   "youtube_status": "refusé par Buffer à 8h05 (limite « 0 »), accepté à 9h02 : programmé à 19:10",
    "scheduled_for": "2026-12-29T19:00:00+01:00"
+  },
+  {
+   "id": "L010",
+   "kind": "long",
+   "date": "2026-12-29",
+   "arms": {
+    "theme": "mixed",
+    "count": "10",
+    "slot": "Sun 18:00",
+    "style": "halo",
+    "font": "site",
+    "timer": "8",
+    "mode": "light"
+   },
+   "why": "learn.py choose --long : exploration forcée (style) ; UCB pour slot, font et timer ; exploration aléatoire pour theme, count et mode ; période des fêtes : programmée le jour même à 18:00 (heure du créneau)",
+   "wildcard": "angle « deuxièmes albums » présenté comme un débat (« Sophomore Slump or Masterpiece? ») dans le titre et sur la miniature",
+   "spec": "specs/L010-rate-10-second-albums.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/L010-rate-10-second-albums.mp4",
+   "duration_s": 146.8,
+   "title": "Sophomore Slump or Masterpiece? Rate These 10 Second Albums",
+   "music": "extraits Deezer de chaque album (fetch_music.py), 10/10",
+   "sfx": "bibliothèque assets/sfx/ CC0 (riser, whoosh, pops, impact, tic-tac, chime), mixée automatiquement ; niveau moyen −20,0 dB, max −4,7 dB, pas de silence",
+   "halfstar": "aucun des 10 albums parmi les œuvres notées du catalogue Halfstar",
+   "publish_via": "Windsor youtube_upload_video (privée avec publish_at)",
+   "buffer_ids": {},
+   "platform_ids": {
+    "youtube": "UuEE5oh4IKA"
+   },
+   "scheduled_for": "2026-12-29T18:00:00+01:00",
+   "thumbnail": "thumbnails/L010.jpg"
   }
  ],
  "dims_long": {

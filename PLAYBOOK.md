@@ -91,6 +91,9 @@ Garde le fond assez sombre pour que le texte blanc reste lisible (vérifie toujo
     `made_for_kids` false, description avec chapitres) : YouTube la rend publique à l'heure dite. Note l'id dans `platform_ids.youtube`
     et `publish_via` dans le post. Coûte ~1600 unités du quota YouTube de Windsor (souvent vide avant 9h, heure de Paris).
     Si l'envoi est refusé pour quota avant 9h (vu le 28/12), attends 9h02 et recommence : le créneau de 11:00 reste tenable.
+  - **Tout ce qui va sur YouTube se programme après 9h02 (heure de Paris)** (vu le 29/12) : Windsor n'accepte qu'**un envoi YouTube par jour**
+    (compteur remis à zéro à 9h), et Buffer peut refuser un Short avant 9h (« maximum … in a day (0) ») puis l'accepter après 9h.
+    Avec deux vidéos le même jour : la longue par Windsor, le Short par Buffer (pas de 2e envoi Windsor possible en secours).
   - **Avant de programmer un Short YouTube dans Buffer**, vérifie que le dernier post YouTube envoyé par Buffer date d'au moins 24 h
     à l'heure prévue : le 24/12, 008 (12:30) a été refusé 15 h après 007 (23/12 21:30), alors que 24 h pile passaient (hypothèse : limite
     sur 24 h glissantes). Sinon, envoie le Short par Windsor `youtube_upload_video` avec `publish_at`. Contrôle au cycle suivant qu'aucun
