@@ -1287,6 +1287,43 @@
    },
    "scheduled_for": "2026-12-28T11:00:00+01:00",
    "thumbnail": "thumbnails/L009.jpg"
+  },
+  {
+   "id": "013",
+   "date": "2026-12-29",
+   "arms": {
+    "template": "top3",
+    "genre": "rock",
+    "slot": "19:00",
+    "style": "bars",
+    "font": "site",
+    "pace": "fast",
+    "mode": "dark"
+   },
+   "why": "learn.py choose : UCB partout sauf font (exploration aléatoire)",
+   "wildcard": "élimination (« One has to go. ») : répondre par un seul chiffre (1, 2 ou 3) au lieu de donner une note ou de contester un classement",
+   "spec": "specs/013-top3-70s-one-has-to-go.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/013-top3-70s-one-has-to-go.mp4",
+   "duration_s": 12.17,
+   "hook": [
+    "Three 70s classics.",
+    "One has",
+    "to go."
+   ],
+   "music": "extraits Deezer : Stairway to Heaven, Bohemian Rhapsody, Hotel California",
+   "sfx": "bibliothèque assets/sfx/ CC0 (riser, pops, whoosh, chime), mixée automatiquement ; niveau moyen −20,1 dB (−22,6 dB au rendu, monté de 2,5 dB), max −1,9 dB, pas de silence",
+   "halfstar": "aucun des 3 albums parmi les œuvres notées du catalogue Halfstar",
+   "captions": {
+    "instagram": "Three 70s classics. One has to go. 1: Hotel California / 2: A Night at the Opera / 3: Led Zeppelin IV. Comment 1, 2 or 3 👇 No ties. ... #classicrock #queen #ledzeppelin #albumreview #musicdiscovery",
+    "tiktok": "Hotel California, A Night at the Opera or Led Zeppelin IV: one has to go. Comment 1, 2 or 3 👇 ... #musictok",
+    "youtube": "idem Instagram + https://halfstar-app.com (titre : Eagles, Queen or Led Zeppelin: One Album Has to Go #shorts)"
+   },
+   "buffer_ids": {
+    "instagram": "6b335ba07cf40506c8826fd7",
+    "tiktok": "6b335ba228d8733306ee96c1"
+   },
+   "youtube_status": "refusé par Buffer (limite YouTube « 0 » par jour) ; envoi par Windsor prévu après 9h02",
+   "scheduled_for": "2026-12-29T19:00:00+01:00"
   }
  ],
  "dims_long": {
