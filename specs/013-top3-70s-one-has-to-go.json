@@ -1,0 +1,46 @@
+{
+ "template": "top3",
+ "hook": [
+  "Three 70s classics.",
+  "One has",
+  "to go."
+ ],
+ "items": [
+  {
+   "title": "Hotel California",
+   "artist": "Eagles",
+   "year": "1976",
+   "track": "Hotel California (2013 Remaster)",
+   "audio": "music/6670584-68097787.mp3",
+   "deezer_album_id": "6670584",
+   "cover": "covers/6670584.jpg"
+  },
+  {
+   "title": "A Night at the Opera",
+   "artist": "Queen",
+   "year": "1975",
+   "track": "Bohemian Rhapsody",
+   "audio": "music/1007321681-4091937401.mp3",
+   "deezer_album_id": "1007321681",
+   "cover": "covers/1007321681.jpg"
+  },
+  {
+   "title": "Led Zeppelin IV",
+   "artist": "Led Zeppelin",
+   "year": "1971",
+   "track": "Stairway to Heaven (Remaster)",
+   "audio": "music/11591214-111628786.mp3",
+   "deezer_album_id": "11591214",
+   "cover": "covers/11591214.jpg"
+  }
+ ],
+ "cta1": "Which one goes?",
+ "cta2": [
+  "Comment 1, 2 or 3.",
+  "No ties."
+ ],
+ "style": "bars",
+ "font": "site",
+ "pace": "fast",
+ "mode": "dark"
+}
