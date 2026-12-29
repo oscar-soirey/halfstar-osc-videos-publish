@@ -1,0 +1,115 @@
+{
+ "kind": "long",
+ "template": "rate_along",
+ "title_lines": [
+  "Rate these 10",
+  "second albums"
+ ],
+ "theme": "SOPHOMORE SLUMP?",
+ "timer": 8,
+ "style": "halo",
+ "font": "site",
+ "mode": "light",
+ "outro_note": "Subscribe so you don’t miss the next list.",
+ "thumb_lines": [
+  "SOPHOMORE",
+  "SLUMP?"
+ ],
+ "thumb_covers": [
+  1,
+  8,
+  2
+ ],
+ "items": [
+  {
+   "title": "Toxicity",
+   "artist": "System of a Down",
+   "year": "2001",
+   "audio": "music/1434890-15523793.mp3",
+   "track": "Toxicity",
+   "deezer_album_id": "1434890",
+   "cover": "covers/1434890.jpg"
+  },
+  {
+   "title": "Future Nostalgia",
+   "artist": "Dua Lipa",
+   "year": "2020",
+   "audio": "music/182811182-1124841682.mp3",
+   "track": "Levitating",
+   "deezer_album_id": "182811182",
+   "cover": "covers/182811182.jpg"
+  },
+  {
+   "title": "Led Zeppelin II",
+   "artist": "Led Zeppelin",
+   "year": "1969",
+   "audio": "music/1031379282-4159768742.mp3",
+   "track": "Whole Lotta Love (Remaster)",
+   "deezer_album_id": "1031379282",
+   "cover": "covers/1031379282.jpg"
+  },
+  {
+   "title": "The Writing's on the Wall",
+   "artist": "Destiny's Child",
+   "year": "1999",
+   "audio": "music/74843-580936.mp3",
+   "track": "Say My Name",
+   "deezer_album_id": "74843",
+   "cover": "covers/74843.jpg"
+  },
+  {
+   "title": "The Infamous",
+   "artist": "Mobb Deep",
+   "year": "1995",
+   "audio": "music/114005-1044157.mp3",
+   "track": "Shook Ones, Pt. II",
+   "deezer_album_id": "114005",
+   "cover": "covers/114005.jpg"
+  },
+  {
+   "title": "The Bends",
+   "artist": "Radiohead",
+   "year": "1995",
+   "audio": "music/14880317-138544263.mp3",
+   "track": "Fake Plastic Trees",
+   "deezer_album_id": "14880317",
+   "cover": "covers/14880317.jpg"
+  },
+  {
+   "title": "Voodoo",
+   "artist": "D'Angelo",
+   "year": "2000",
+   "audio": "music/14949665-139102925.mp3",
+   "track": "Untitled (How Does It Feel)",
+   "deezer_album_id": "14949665",
+   "cover": "covers/14949665.jpg"
+  },
+  {
+   "title": "The Freewheelin' Bob Dylan",
+   "artist": "Bob Dylan",
+   "year": "1963",
+   "audio": "music/6716152-68584691.mp3",
+   "track": "Don't Think Twice, It's All Right",
+   "deezer_album_id": "6716152",
+   "cover": "covers/6716152.jpg"
+  },
+  {
+   "title": "Demon Days",
+   "artist": "Gorillaz",
+   "year": "2005",
+   "audio": "music/301752-3129407.mp3",
+   "track": "Feel Good Inc.",
+   "deezer_album_id": "301752",
+   "cover": "covers/301752.jpg"
+  },
+  {
+   "title": "Happier Than Ever",
+   "artist": "Billie Eilish",
+   "year": "2021",
+   "audio": "music/248216622-1449740592.mp3",
+   "track": "Happier Than Ever",
+   "deezer_album_id": "248216622",
+   "cover": "covers/248216622.jpg"
+  }
+ ]
+}
