@@ -1217,7 +1217,26 @@
     "youtube": "6b30b8b36a8dfd2bf793202c"
    },
    "scheduled_for": "2026-12-27T12:30:00+01:00",
-   "scheduled_for_youtube": "2026-12-27T12:34:00+01:00"
+   "scheduled_for_youtube": "2026-12-27T12:34:00+01:00",
+   "metrics": {
+    "instagram": {
+     "views": 132,
+     "likes": 3,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 4.013,
+     "new_followers": 0,
+     "reach": 114,
+     "skip_rate": 0.607
+    }
+   },
+   "reward": 0.3622,
+   "measured_at": "2026-12-30T07:03:18Z",
+   "platform_ids": {
+    "instagram": "18170267704498427",
+    "tiktok": "7723944709118283041"
+   }
   },
   {
    "id": "L008",
@@ -1288,7 +1307,10 @@
     "youtube": "6b320a5665381f754b93c081"
    },
    "scheduled_for": "2026-12-28T19:00:00+01:00",
-   "tiktok_status": "erreur Buffer le 28/12 à 19:00 (problème de média ou délai de connexion) ; non republié"
+   "tiktok_status": "erreur Buffer le 28/12 à 19:00 (problème de média ou délai de connexion) ; non republié",
+   "platform_ids": {
+    "instagram": "17974433325211356"
+   }
   },
   {
    "id": "L009",
@@ -1356,8 +1378,12 @@
     "tiktok": "6b335ba228d8733306ee96c1",
     "youtube": "6b3369295a6ad1030a30dcaa"
    },
-   "youtube_status": "refusé par Buffer à 8h05 (limite « 0 »), accepté à 9h02 : programmé à 19:10",
-   "scheduled_for": "2026-12-29T19:00:00+01:00"
+   "youtube_status": "refusé à 8h05, accepté à 9h02 pour 19:10, puis erreur Buffer à 19:10 (« daily posting limit ») ; non republié",
+   "scheduled_for": "2026-12-29T19:00:00+01:00",
+   "platform_ids": {
+    "instagram": "18184843780448086",
+    "tiktok": "7724788241064381735"
+   }
   },
   {
    "id": "L010",
