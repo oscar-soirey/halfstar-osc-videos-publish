@@ -1229,13 +1229,35 @@
      "new_followers": 0,
      "reach": 114,
      "skip_rate": 0.607
+    },
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 0,
+     "new_followers": 0
+    },
+    "youtube": {
+     "video": "vOC6I2Ct-68",
+     "views": 7,
+     "views_total": 19,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 4.54,
+     "avg_view_pct": 56.68,
+     "new_followers": 0
     }
    },
-   "reward": 0.3622,
-   "measured_at": "2026-12-30T07:03:18Z",
+   "reward": 0.3257,
+   "measured_at": "2026-12-30T08:03:25Z",
    "platform_ids": {
     "instagram": "18170267704498427",
-    "tiktok": "7723944709118283041"
+    "tiktok": "7723944709118283041",
+    "youtube": "vOC6I2Ct-68"
    }
   },
   {
