@@ -1,0 +1,115 @@
+{
+ "kind": "long",
+ "template": "rate_along",
+ "title_lines": [
+  "Rate these 10",
+  "electronic classics"
+ ],
+ "theme": "ELECTRONIC CLASSICS",
+ "timer": 10,
+ "style": "orb",
+ "font": "site",
+ "mode": "dark",
+ "outro_note": "Subscribe so you don’t miss the next list.",
+ "thumb_lines": [
+  "10 ALBUMS",
+  "3 MINUTES"
+ ],
+ "thumb_covers": [
+  0,
+  2,
+  3
+ ],
+ "items": [
+  {
+   "title": "Violator",
+   "artist": "Depeche Mode",
+   "year": "1990",
+   "audio": "music/6709168-68515137.mp3",
+   "track": "Enjoy the Silence",
+   "deezer_album_id": "6709168",
+   "cover": "covers/6709168.jpg"
+  },
+  {
+   "title": "In Colour",
+   "artist": "Jamie xx",
+   "year": "2015",
+   "audio": "music/163852242-1036734922.mp3",
+   "track": "Loud Places",
+   "deezer_album_id": "163852242",
+   "cover": "covers/163852242.jpg"
+  },
+  {
+   "title": "The Man-Machine",
+   "artist": "Kraftwerk",
+   "year": "1978",
+   "audio": "music/396603-4262789.mp3",
+   "track": "The Model (2009 Remaster)",
+   "deezer_album_id": "396603",
+   "cover": "covers/396603.jpg"
+  },
+  {
+   "title": "Play",
+   "artist": "Moby",
+   "year": "1999",
+   "audio": "music/344330747-1857696727.mp3",
+   "track": "Porcelain",
+   "deezer_album_id": "344330747",
+   "cover": "covers/344330747.jpg"
+  },
+  {
+   "title": "Untrue",
+   "artist": "Burial",
+   "year": "2007",
+   "audio": "music/8045388-80546728.mp3",
+   "track": "Archangel",
+   "deezer_album_id": "8045388",
+   "cover": "covers/8045388.jpg"
+  },
+  {
+   "title": "Selected Ambient Works 85-92",
+   "artist": "Aphex Twin",
+   "year": "1992",
+   "audio": "music/12977824-123789736.mp3",
+   "track": "Xtal",
+   "deezer_album_id": "12977824",
+   "cover": "covers/12977824.jpg"
+  },
+  {
+   "title": "Settle",
+   "artist": "Disclosure",
+   "year": "2013",
+   "audio": "music/7480190-75526535.mp3",
+   "track": "Latch",
+   "deezer_album_id": "7480190",
+   "cover": "covers/7480190.jpg"
+  },
+  {
+   "title": "Since I Left You",
+   "artist": "The Avalanches",
+   "year": "2000",
+   "audio": "music/215948112-1280128812.mp3",
+   "track": "Frontier Psychiatrist",
+   "deezer_album_id": "215948112",
+   "cover": "covers/215948112.jpg"
+  },
+  {
+   "title": "Music Has the Right to Children",
+   "artist": "Boards of Canada",
+   "year": "1998",
+   "audio": "music/2795271-29373661.mp3",
+   "track": "Roygbiv",
+   "deezer_album_id": "2795271",
+   "cover": "covers/2795271.jpg"
+  },
+  {
+   "title": "Sound of Silver",
+   "artist": "LCD Soundsystem",
+   "year": "2007",
+   "track": "All My Friends",
+   "deezer_album_id": "300592",
+   "cover": "covers/300592.jpg",
+   "audio": "music/300592-3110852.mp3"
+  }
+ ]
+}
