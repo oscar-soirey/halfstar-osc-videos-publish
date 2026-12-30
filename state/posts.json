@@ -1414,6 +1414,43 @@
    },
    "scheduled_for": "2026-12-29T18:00:00+01:00",
    "thumbnail": "thumbnails/L010.jpg"
+  },
+  {
+   "id": "014",
+   "date": "2026-12-30",
+   "arms": {
+    "template": "top3",
+    "genre": "r&b",
+    "slot": "19:00",
+    "style": "bars",
+    "font": "site",
+    "pace": "fast",
+    "mode": "dark"
+   },
+   "why": "learn.py choose : UCB partout",
+   "wildcard": "devinette (« Guess the No. 1. ») : une raison de rester jusqu'à la révélation, puis « Guessed right? »",
+   "spec": "specs/014-top3-2020s-rnb-guess.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/014-top3-2020s-rnb-guess.mp4",
+   "duration_s": 12.17,
+   "hook": [
+    "2020s R&B, top 3.",
+    "Guess the",
+    "No. 1."
+   ],
+   "music": "extraits Deezer : Leave The Door Open, Snooze, Save Your Tears",
+   "sfx": "bibliothèque assets/sfx/ CC0 (riser, pops, whoosh, chime), mixée automatiquement ; niveau moyen −19,9 dB (−16,8 dB au rendu, baissé de 3 dB), max −7,3 dB, pas de silence",
+   "halfstar": "aucun des 3 albums parmi les œuvres notées du catalogue Halfstar",
+   "captions": {
+    "instagram": "2020s R&B, top 3. Did you guess our No. 1? (classement écrit) What's your No. 1? Tell us 👇 ... #rnb #sza #theweeknd #albumreview #musicdiscovery",
+    "tiktok": "2020s R&B, top 3: did you guess the No. 1? Tell us yours 👇 ... #musictok",
+    "youtube": "idem Instagram + https://halfstar-app.com (titre : Guess the No. 1: 2020s R&B Albums, Top 3 #shorts)"
+   },
+   "buffer_ids": {
+    "instagram": "6b34ad2eee76f8b08e5980cf",
+    "tiktok": "6b34ad2e83506ddadd226b88"
+   },
+   "youtube_status": "à programmer après 9h02",
+   "scheduled_for": "2026-12-30T19:00:00+01:00"
   }
  ],
  "dims_long": {
