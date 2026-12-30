@@ -1474,6 +1474,36 @@
    },
    "youtube_status": "à programmer après 9h02",
    "scheduled_for": "2026-12-30T19:00:00+01:00"
+  },
+  {
+   "id": "L011",
+   "kind": "long",
+   "date": "2026-12-30",
+   "arms": {
+    "theme": "genre",
+    "count": "10",
+    "slot": "Sun 11:00",
+    "style": "orb",
+    "font": "site",
+    "timer": "10",
+    "mode": "dark"
+   },
+   "why": "learn.py choose --long : UCB partout ; période des fêtes : programmée le jour même à 11:00 (heure du créneau) ; genre retenu : electronic",
+   "wildcard": "promesse de durée courte (« in Under 3 Minutes ») dans le titre et sur la miniature (« 10 ALBUMS / 3 MINUTES »)",
+   "spec": "specs/L011-rate-10-electronic-classics.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/L011-rate-10-electronic-classics.mp4",
+   "duration_s": 166.8,
+   "title": "Rate These 10 Electronic Classics in Under 3 Minutes",
+   "music": "extraits Deezer de chaque album (fetch_music.py), 10/10",
+   "sfx": "bibliothèque assets/sfx/ CC0 (riser, whoosh, pops, impact, tic-tac, chime), mixée automatiquement ; niveau moyen −18,5 dB, max −4,3 dB, pas de silence",
+   "halfstar": "aucun des 10 albums parmi les œuvres notées du catalogue Halfstar",
+   "publish_via": "Windsor youtube_upload_video (privée avec publish_at)",
+   "buffer_ids": {},
+   "platform_ids": {
+    "youtube": "5OEDw061ngM"
+   },
+   "scheduled_for": "2026-12-30T11:00:00+01:00",
+   "thumbnail": "thumbnails/L011.jpg"
   }
  ],
  "dims_long": {
