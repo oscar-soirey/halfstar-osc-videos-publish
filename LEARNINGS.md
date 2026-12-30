@@ -2,6 +2,41 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-30 (mercredi, période des fêtes : Short 014 + vidéo longue L011)
+
+**Blocage YouTube pour les Shorts** : à 9h02, Buffer a refusé le Short 014 avec un nouveau message (« Automatic publishing to YouTube is not
+available on the Free plan right now »). Windsor n'accepte qu'un envoi par jour, déjà pris par L011. Le Short 014 est en **brouillon** dans Buffer
+(YouTube), à publier à la main. Le Short 013 (29/12, 19:10) avait aussi échoué sur YouTube (« daily posting limit ») : non republié.
+Tant que ça dure, une seule vidéo YouTube automatique par jour est possible. À décider par Oscar.
+
+**Mesure du Short 011** (quick « American Idiot », publié le 27/12 à 12:30, mesuré à +68 h) : récompense **0,326** (0,362 avec Instagram seul,
+valeur utilisée par `choose` à 8h).
+- Instagram : 132 vues, 114 comptes atteints, 3 j'aime, 0 commentaire, 4,0 s de visionnage moyen (50 %), 60,7 % de skip. Le texte à trou n'a déclenché aucun commentaire.
+- YouTube Short (`vOC6I2Ct-68`) : 7 vues engagées (19 au total), 56,7 % regardés (~4,5 s), 0 interaction.
+- **TikTok via Buffer : toujours 0 vue** (006 à 011, et 013).
+- 012 (37 h) et 013 (13 h) : trop tôt. Lecture provisoire Instagram : 012 à 20 vues seulement, 013 à 131 vues.
+
+**Vidéos longues** : L005, L006 et L007 ont plus de 72 h, mais Windsor ne renvoie toujours aucune ligne : pas de récompense, à relire.
+L008 (63 h), L009 et L010 : trop tôt.
+
+**Short 014** : `learn.py choose` → `top3` / r&b / 19:00 / `bars` / `site` / `fast` / `dark` (UCB partout).
+No. 1 After Hours (The Weeknd, 2020), No. 2 SOS (SZA, 2022), No. 3 An Evening with Silk Sonic (2021) ; extraits Save Your Tears, Snooze, Leave The Door Open.
+- **Wildcard** : devinette (« 2020s R&B, top 3. Guess the No. 1. », puis « Guessed right? ») : une raison de rester jusqu'à la révélation.
+- **Effets sonores** CC0 (riser, pops, whoosh, chime) : −16,8 dB au rendu → baissé de 3 dB : **−19,9 dB moyen**, max −7,3 dB, pas de silence.
+- Programmé aujourd'hui 19:00 sur Instagram (reel) et TikTok (statut scheduled) ; YouTube en brouillon (voir plus haut).
+
+**Vidéo longue L011** : `choose --long` → genre / 10 / Sun 11:00 / `orb` / `site` / timer 10 s / `dark` (UCB partout ; genre retenu : electronic).
+« Rate These 10 Electronic Classics in Under 3 Minutes » : Violator, In Colour, The Man-Machine, Play, Untrue, Selected Ambient Works 85-92,
+Settle, Since I Left You, Music Has the Right to Children, Sound of Silver. 10/10 extraits Deezer, aucun album noté sur Halfstar.
+2 min 47, **−18,5 dB moyen**, max −4,3 dB, pas de silence, effets CC0 (riser, whoosh, pops, impact, tic-tac, chime).
+- **Wildcard** : promesse de durée courte dans le titre et sur la miniature (« 10 ALBUMS / 3 MINUTES »).
+- Envoyée via Windsor à 9h02 (id `5OEDw061ngM`, privée, publication à 11:00 aujourd'hui). Miniature `thumbnails/L011.jpg` à appliquer au prochain cycle.
+
+**Miniatures** : L010 appliquée à 9h03 (`UuEE5oh4IKA`), du premier coup.
+
+**Ce qu'on retient** : aucune accroche de note n'a encore fait commenter ; top3 et `bars` restent devant (2 posts mesurés par bras : du bruit).
+014 vise donc la rétention plutôt que le commentaire.
+
 ## 2026-12-29 (mardi, période des fêtes : Short 013 + vidéo longue L010)
 
 **Mesure du Short 010** (app_demo « Starboy », publié le 26/12 à 12:30, mesuré à +67 h) : récompense **0,286** (0,305 avec Instagram seul,
