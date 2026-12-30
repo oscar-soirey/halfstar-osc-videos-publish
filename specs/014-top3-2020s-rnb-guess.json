@@ -1,0 +1,46 @@
+{
+ "template": "top3",
+ "hook": [
+  "2020s R&B, top 3.",
+  "Guess the",
+  "No. 1."
+ ],
+ "items": [
+  {
+   "title": "After Hours",
+   "artist": "The Weeknd",
+   "year": "2020",
+   "track": "Save Your Tears",
+   "deezer_album_id": "137272602",
+   "cover": "covers/137272602.jpg",
+   "audio": "music/137272602-908859872.mp3"
+  },
+  {
+   "title": "SOS",
+   "artist": "SZA",
+   "year": "2022",
+   "audio": "music/383703577-2055292087.mp3",
+   "track": "Snooze",
+   "deezer_album_id": "383703577",
+   "cover": "covers/383703577.jpg"
+  },
+  {
+   "title": "An Evening with Silk Sonic",
+   "artist": "Silk Sonic",
+   "year": "2021",
+   "audio": "music/298400782-1666877272.mp3",
+   "track": "Leave The Door Open",
+   "deezer_album_id": "298400782",
+   "cover": "covers/298400782.jpg"
+  }
+ ],
+ "cta1": "Guessed right?",
+ "cta2": [
+  "Your No. 1,",
+  "in the comments."
+ ],
+ "style": "bars",
+ "font": "site",
+ "pace": "fast",
+ "mode": "dark"
+}
