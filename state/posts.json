@@ -1331,7 +1331,8 @@
    "scheduled_for": "2026-12-28T19:00:00+01:00",
    "tiktok_status": "erreur Buffer le 28/12 à 19:00 (problème de média ou délai de connexion) ; non republié",
    "platform_ids": {
-    "instagram": "17974433325211356"
+    "instagram": "17974433325211356",
+    "youtube": "ze2_QSFNwFQ"
    },
    "metrics": {
     "instagram": {
@@ -1517,7 +1518,8 @@
     "youtube": "5OEDw061ngM"
    },
    "scheduled_for": "2026-12-30T11:00:00+01:00",
-   "thumbnail": "thumbnails/L011.jpg"
+   "thumbnail": "thumbnails/L011.jpg",
+   "thumbnail_applied": "2026-12-31T08:02:00Z"
   },
   {
    "id": "015",
