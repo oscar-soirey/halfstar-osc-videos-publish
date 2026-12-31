@@ -1,0 +1,46 @@
+{
+ "template": "top3",
+ "hook": [
+  "The last pop",
+  "countdown",
+  "of 2026."
+ ],
+ "items": [
+  {
+   "title": "Confessions on a Dance Floor",
+   "artist": "Madonna",
+   "year": "2005",
+   "track": "Hung Up",
+   "audio": "music/82006-679217.mp3",
+   "deezer_album_id": "82006",
+   "cover": "covers/82006.jpg"
+  },
+  {
+   "title": "BRAT",
+   "artist": "Charli xcx",
+   "year": "2024",
+   "track": "Apple",
+   "audio": "music/597350882-2833834872.mp3",
+   "deezer_album_id": "597350882",
+   "cover": "covers/597350882.jpg"
+  },
+  {
+   "title": "Body Talk",
+   "artist": "Robyn",
+   "year": "2010",
+   "track": "Dancing On My Own (Radio Edit)",
+   "audio": "music/321165327-1762991477.mp3",
+   "deezer_album_id": "321165327",
+   "cover": "covers/321165327.jpg"
+  }
+ ],
+ "cta1": "Your midnight album?",
+ "cta2": [
+  "Name it",
+  "in the comments."
+ ],
+ "style": "bars",
+ "font": "site",
+ "pace": "fast",
+ "mode": "light"
+}
