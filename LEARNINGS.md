@@ -16,6 +16,24 @@ No. 1 Confessions on a Dance Floor (Madonna, 2005), No. 2 BRAT (Charli xcx, 2024
 - Programmé aujourd'hui 21:30 sur Instagram (reel) et TikTok (statut scheduled) ; YouTube en **brouillon** : Buffer refuse toujours
   la publication automatique YouTube sur le plan gratuit.
 
+**Vidéo longue L012** : `choose --long` → decade / 10 / Sun 11:00 / `orb` / `site` / timer 10 s / `dark` (thème et nombre en exploration aléatoire,
+UCB pour le reste ; décennie retenue : années 2000).
+« Only One Gets a 5/5: Rate These 10 Albums From the 2000s » : In Rainbows, The Eminem Show, Fallen, Oracular Spectacular, The Emancipation of Mimi,
+Songs for the Deaf, Kala, Let Go, Speakerboxxx/The Love Below, A Rush of Blood to the Head. 10/10 extraits Deezer, aucun album noté sur Halfstar.
+2 min 47, −17,6 dB au rendu → **−19,1 dB moyen**, max −5,2 dB, pas de silence, effets CC0 (riser, whoosh, pops, impact, tic-tac, chime).
+- **Wildcard** : contrainte de jeu, un seul 5/5 autorisé (titre, mi-parcours, miniature « ONLY ONE / GETS 5/5 »).
+- Outils : champ `halfway_note` dans la spec (phrase de mi-parcours).
+- Piège : « The Blueprint » (JAY-Z) renvoie The Blueprint 3 sur Deezer ; remplacé par The Eminem Show.
+- Envoyée via Windsor à 9h02 (id `-b6nOtvW4BE`, privée, publication à 11:00 aujourd'hui). Miniature `thumbnails/L012.jpg` à appliquer au prochain cycle.
+
+**Miniatures** : L011 appliquée à 9h02 (`5OEDw061ngM`), du premier coup.
+
+**YouTube (après 9h)** : 012 a 3 vues, 0 engagée, aucun temps de visionnage : exclu de la récompense. L005 à L008 (plus de 72 h) : toujours
+aucune ligne Windsor, pas de récompense. Nouvel essai Buffer à 9h02 pour le Short 015 : même refus (plan gratuit).
+
+**Ce qu'on retient** : les deux derniers app_demo sont les récompenses les plus faibles (0,286 puis 0,263) : le format est en queue de classement.
+Les Shorts ne sortent plus sur YouTube les jours de vidéo longue tant que Buffer refuse : 014 et 015 attendent en brouillon.
+
 ## 2026-12-30 (mercredi, période des fêtes : Short 014 + vidéo longue L011)
 
 **Blocage YouTube pour les Shorts** : à 9h02, Buffer a refusé le Short 014 avec un nouveau message (« Automatic publishing to YouTube is not
