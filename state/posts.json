@@ -1558,6 +1558,36 @@
    },
    "youtube_status": "NON PROGRAMMÉ : Buffer refuse la publication automatique YouTube sur le plan gratuit ; envoi Windsor du jour réservé à L012. Brouillon dans Buffer",
    "scheduled_for": "2026-12-31T21:30:00+01:00"
+  },
+  {
+   "id": "L012",
+   "kind": "long",
+   "date": "2026-12-31",
+   "arms": {
+    "theme": "decade",
+    "count": "10",
+    "slot": "Sun 11:00",
+    "style": "orb",
+    "font": "site",
+    "timer": "10",
+    "mode": "dark"
+   },
+   "why": "learn.py choose --long : exploration aléatoire pour theme et count, UCB pour le reste ; période des fêtes : programmée le jour même à 11:00 (heure du créneau) ; décennie retenue : 2000s",
+   "wildcard": "contrainte de jeu : un seul 5/5 autorisé (titre, écran titre, mi-parcours et miniature « ONLY ONE / GETS 5/5 »)",
+   "spec": "specs/L012-rate-10-albums-2000s.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/L012-rate-10-albums-2000s.mp4",
+   "duration_s": 166.8,
+   "title": "Only One Gets a 5/5: Rate These 10 Albums From the 2000s",
+   "music": "extraits Deezer de chaque album (fetch_music.py), 10/10",
+   "sfx": "bibliothèque assets/sfx/ CC0 (riser, whoosh, pops, impact, tic-tac, chime), mixée automatiquement ; niveau moyen −19,1 dB (−17,6 dB au rendu, baissé de 1,5 dB), max −5,2 dB, pas de silence",
+   "halfstar": "aucun des 10 albums parmi les œuvres notées du catalogue Halfstar",
+   "publish_via": "Windsor youtube_upload_video (privée avec publish_at)",
+   "buffer_ids": {},
+   "platform_ids": {
+    "youtube": "-b6nOtvW4BE"
+   },
+   "scheduled_for": "2026-12-31T11:00:00+01:00",
+   "thumbnail": "thumbnails/L012.jpg"
   }
  ],
  "dims_long": {
