@@ -1332,7 +1332,20 @@
    "tiktok_status": "erreur Buffer le 28/12 à 19:00 (problème de média ou délai de connexion) ; non republié",
    "platform_ids": {
     "instagram": "17974433325211356"
-   }
+   },
+   "metrics": {
+    "instagram": {
+     "views": 20,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "avg_watch_s": 2.437,
+     "new_followers": 0
+    }
+   },
+   "reward": 0.263,
+   "measured_at": "2026-12-31T07:03:34Z"
   },
   {
    "id": "L009",
