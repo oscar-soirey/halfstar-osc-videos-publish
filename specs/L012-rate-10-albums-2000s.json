@@ -1,0 +1,116 @@
+{
+ "kind": "long",
+ "template": "rate_along",
+ "title_lines": [
+  "10 albums from the 2000s.",
+  "Only one gets a 5/5."
+ ],
+ "theme": "2000s ALBUMS",
+ "timer": 10,
+ "style": "orb",
+ "font": "site",
+ "mode": "dark",
+ "outro_note": "Subscribe so you don’t miss the next list.",
+ "thumb_lines": [
+  "ONLY ONE",
+  "GETS 5/5"
+ ],
+ "thumb_covers": [
+  2,
+  1,
+  7
+ ],
+ "items": [
+  {
+   "title": "In Rainbows",
+   "artist": "Radiohead",
+   "year": "2007",
+   "audio": "music/14880659-138546819.mp3",
+   "track": "Jigsaw Falling Into Place",
+   "deezer_album_id": "14880659",
+   "cover": "covers/14880659.jpg"
+  },
+  {
+   "title": "The Eminem Show",
+   "artist": "Eminem",
+   "year": "2002",
+   "track": "Without Me",
+   "audio": "music/103248-916424.mp3",
+   "deezer_album_id": "103248",
+   "cover": "covers/103248.jpg"
+  },
+  {
+   "title": "Fallen",
+   "artist": "Evanescence",
+   "year": "2003",
+   "audio": "music/8015598-80274512.mp3",
+   "track": "Bring Me To Life",
+   "deezer_album_id": "8015598",
+   "cover": "covers/8015598.jpg"
+  },
+  {
+   "title": "Oracular Spectacular",
+   "artist": "MGMT",
+   "year": "2007",
+   "audio": "music/71318-536485.mp3",
+   "track": "Kids",
+   "deezer_album_id": "71318",
+   "cover": "covers/71318.jpg"
+  },
+  {
+   "title": "The Emancipation of Mimi",
+   "artist": "Mariah Carey",
+   "year": "2005",
+   "audio": "music/201887282-1217611482.mp3",
+   "track": "We Belong Together",
+   "deezer_album_id": "201887282",
+   "cover": "covers/201887282.jpg"
+  },
+  {
+   "title": "Songs for the Deaf",
+   "artist": "Queens of the Stone Age",
+   "year": "2002",
+   "audio": "music/7690764-77401337.mp3",
+   "track": "Go With The Flow",
+   "deezer_album_id": "7690764",
+   "cover": "covers/7690764.jpg"
+  },
+  {
+   "title": "Kala",
+   "artist": "M.I.A.",
+   "year": "2007",
+   "track": "Paper Planes",
+   "audio": "music/106146-943376.mp3",
+   "deezer_album_id": "106146",
+   "cover": "covers/106146.jpg"
+  },
+  {
+   "title": "Let Go",
+   "artist": "Avril Lavigne",
+   "year": "2002",
+   "track": "Complicated",
+   "audio": "music/1440870-15587465.mp3",
+   "deezer_album_id": "1440870",
+   "cover": "covers/1440870.jpg"
+  },
+  {
+   "title": "Speakerboxxx/The Love Below",
+   "artist": "OutKast",
+   "year": "2003",
+   "track": "Hey Ya!",
+   "audio": "music/78617-628266.mp3",
+   "deezer_album_id": "78617",
+   "cover": "covers/78617.jpg"
+  },
+  {
+   "title": "A Rush of Blood to the Head",
+   "artist": "Coldplay",
+   "year": "2002",
+   "track": "Clocks",
+   "audio": "music/299821-3098841.mp3",
+   "deezer_album_id": "299821",
+   "cover": "covers/299821.jpg"
+  }
+ ],
+ "halfway_note": "Have you used your only 5/5 yet?"
+}
