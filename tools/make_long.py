@@ -178,7 +178,7 @@ def seg_half(img, t, sp):
     p = ease_out(prog(t, 0, .45))
     draw_text(img, 'Halfway there.', W / 2, 450 + (1 - p) * 40, 150, grad=True, alpha=p, kind='title')
     q = ease_out(prog(t, .5, 1.0))
-    draw_text(img, 'How many 5-star albums so far?', W / 2, 640 + (1 - q) * 30, 70, alpha=q)
+    draw_text(img, sp.get('halfway_note', 'How many 5-star albums so far?'), W / 2, 640 + (1 - q) * 30, 70, alpha=q)
     r = ease_out(prog(t, 1.0, 1.5))
     draw_text(img, 'Write your scores in the comments.', W / 2, 750 + (1 - r) * 30, 56, fill=GREY, alpha=r)
     u = ease_out(prog(t, 1.6, 2.1))
