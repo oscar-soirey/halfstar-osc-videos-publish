@@ -1518,6 +1518,44 @@
    },
    "scheduled_for": "2026-12-30T11:00:00+01:00",
    "thumbnail": "thumbnails/L011.jpg"
+  },
+  {
+   "id": "015",
+   "date": "2026-12-31",
+   "arms": {
+    "template": "top3",
+    "genre": "pop",
+    "slot": "21:30",
+    "style": "bars",
+    "font": "site",
+    "pace": "fast",
+    "mode": "light"
+   },
+   "why": "learn.py choose : UCB partout sauf mode (exploration aléatoire)",
+   "wildcard": "accroche liée à l'instant (« The last pop countdown of 2026. », soir du Nouvel An) et question d'usage (« Your midnight album? ») au lieu d'une note",
+   "spec": "specs/015-top3-pop-countdown.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/015-top3-pop-countdown.mp4",
+   "duration_s": 12.17,
+   "hook": [
+    "The last pop",
+    "countdown",
+    "of 2026."
+   ],
+   "music": "extraits Deezer : Dancing On My Own (Radio Edit), Apple, Hung Up",
+   "sfx": "bibliothèque assets/sfx/ CC0 (riser, pops, whoosh, chime), mixée automatiquement ; niveau moyen −19,7 dB (−15,7 dB au rendu, baissé de 4 dB), max −7,4 dB, pas de silence",
+   "halfstar": "aucun des 3 albums parmi les œuvres notées du catalogue Halfstar",
+   "captions": {
+    "instagram": "The last pop countdown of 2026. (classement écrit) Which album are you playing at midnight? 👇 ... #madonna #brat #newyearseve #albumreview #musicdiscovery",
+    "tiktok": "The last pop countdown of 2026. Which album are you playing at midnight? 👇 ... #musictok",
+    "youtube": "idem Instagram + https://halfstar-app.com (titre : The Last Pop Countdown of 2026: Top 3 Albums for Midnight #shorts)"
+   },
+   "buffer_ids": {
+    "instagram": "6b35fef95871fb99d5b8ff96",
+    "tiktok": "6b35fef91ce30ac4b7556fbb",
+    "youtube": "6b35ff012d966fc1e30b6574"
+   },
+   "youtube_status": "NON PROGRAMMÉ : Buffer refuse la publication automatique YouTube sur le plan gratuit ; envoi Windsor du jour réservé à L012. Brouillon dans Buffer",
+   "scheduled_for": "2026-12-31T21:30:00+01:00"
   }
  ],
  "dims_long": {
