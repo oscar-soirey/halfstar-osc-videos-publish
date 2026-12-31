@@ -2,6 +2,20 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2026-12-31 (jeudi, période des fêtes : Short 015 + vidéo longue L012)
+
+**Mesure du Short 012** (app_demo « Reminder », publié le 28/12 à 19:00, mesuré à +61 h) : récompense **0,263** (Instagram seul), la plus basse à ce jour.
+- Instagram : 20 vues, 21 comptes atteints, 1 j'aime, 0 commentaire, 2,4 s de visionnage moyen (20 %), 80 % de skip.
+- TikTok : jamais publié (erreur de média Buffer). **TikTok via Buffer : toujours 0 vue** (009 à 011, 013, 014).
+- 013 (37 h) et 014 (13 h) : trop tôt. Lecture provisoire Instagram : 013 à 131 vues (4,9 s, 40 %), 014 à 25 vues (4,9 s, 40 %).
+
+**Short 015** : `learn.py choose` → `top3` / pop / 21:30 / `bars` / `site` / `fast` / `light` (UCB partout, mode en exploration aléatoire).
+No. 1 Confessions on a Dance Floor (Madonna, 2005), No. 2 BRAT (Charli xcx, 2024), No. 3 Body Talk (Robyn, 2010) ; extraits Hung Up, Apple, Dancing On My Own.
+- **Wildcard** : accroche liée à l'instant (« The last pop countdown of 2026. ») et question d'usage (« Your midnight album? »), pas de note demandée.
+- **Effets sonores** CC0 (riser, pops, whoosh, chime) : −15,7 dB au rendu → baissé de 4 dB : **−19,7 dB moyen**, max −7,4 dB, pas de silence.
+- Programmé aujourd'hui 21:30 sur Instagram (reel) et TikTok (statut scheduled) ; YouTube en **brouillon** : Buffer refuse toujours
+  la publication automatique YouTube sur le plan gratuit.
+
 ## 2026-12-30 (mercredi, période des fêtes : Short 014 + vidéo longue L011)
 
 **Blocage YouTube pour les Shorts** : à 9h02, Buffer a refusé le Short 014 avec un nouveau message (« Automatic publishing to YouTube is not
