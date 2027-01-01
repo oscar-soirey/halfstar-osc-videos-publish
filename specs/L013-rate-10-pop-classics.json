@@ -10,7 +10,7 @@
  "style": "orb",
  "font": "site",
  "mode": "dark",
- "halfway_note": "Halfway: what’s your total out of 25?",
+ "halfway_note": "What’s your total so far, out of 25?",
  "outro_note": "Post your total out of 50 in the comments.",
  "thumb_lines": [
   "YOUR SCORE",
