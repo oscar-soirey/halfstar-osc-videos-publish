@@ -1,0 +1,36 @@
+{
+ "template": "versus",
+ "hook": [
+  "Taylor Swift,",
+  "two eras.",
+  "Keep only one."
+ ],
+ "a": {
+  "title": "1989",
+  "artist": "Taylor Swift",
+  "year": "2014",
+  "track": "Blank Space",
+  "album_id": "302068167",
+  "audio": "music/302068167-1682413507.mp3",
+  "deezer_album_id": "302068167",
+  "cover": "covers/302068167.jpg"
+ },
+ "b": {
+  "title": "Lover",
+  "artist": "Taylor Swift",
+  "year": "2019",
+  "track": "Cruel Summer",
+  "audio": "music/108447472-737967292.mp3",
+  "deezer_album_id": "108447472",
+  "cover": "covers/108447472.jpg"
+ },
+ "cta1": "1989 or Lover?",
+ "cta2": [
+  "One word",
+  "in the comments."
+ ],
+ "style": "silk",
+ "font": "site",
+ "pace": "fast",
+ "mode": "dark"
+}
