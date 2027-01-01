@@ -1504,7 +1504,11 @@
     "youtube": "6b34bacdee76f8b08e5f00aa"
    },
    "youtube_status": "NON PUBLIÉ : à 9h02 Buffer refuse la publication automatique YouTube sur le plan gratuit ; Windsor refuse aussi (1 envoi par jour, pris par L011). Laissé en brouillon dans Buffer",
-   "scheduled_for": "2026-12-30T19:00:00+01:00"
+   "scheduled_for": "2026-12-30T19:00:00+01:00",
+   "platform_ids": {
+    "instagram": "18139700008670265",
+    "tiktok": "7725159205077962023"
+   }
   },
   {
    "id": "L011",
@@ -1573,7 +1577,11 @@
     "youtube": "6b35ff012d966fc1e30b6574"
    },
    "youtube_status": "NON PROGRAMMÉ : Buffer refuse la publication automatique YouTube sur le plan gratuit ; envoi Windsor du jour réservé à L012. Brouillon dans Buffer",
-   "scheduled_for": "2026-12-31T21:30:00+01:00"
+   "scheduled_for": "2026-12-31T21:30:00+01:00",
+   "platform_ids": {
+    "instagram": "18351494338287490",
+    "tiktok": "7725568413917039905"
+   }
   },
   {
    "id": "L012",
@@ -1603,7 +1611,8 @@
     "youtube": "-b6nOtvW4BE"
    },
    "scheduled_for": "2026-12-31T11:00:00+01:00",
-   "thumbnail": "thumbnails/L012.jpg"
+   "thumbnail": "thumbnails/L012.jpg",
+   "thumbnail_applied": "2027-01-01T08:02:00Z"
   },
   {
    "id": "016",
@@ -1637,9 +1646,11 @@
    },
    "buffer_ids": {
     "instagram": "6b37509fbb0f54f22d4aa471",
-    "tiktok": "6b37509fbb0f54f22d4aa472"
+    "tiktok": "6b37509fbb0f54f22d4aa472",
+    "youtube": "6b375d9f392b2fb2d393e2b1"
    },
-   "scheduled_for": "2027-01-01T21:30:00+01:00"
+   "scheduled_for": "2027-01-01T21:30:00+01:00",
+   "youtube_status": "NON PROGRAMMÉ : Buffer refuse la publication automatique YouTube sur le plan gratuit ; envoi Windsor du jour réservé à L013. Brouillon dans Buffer"
   }
  ],
  "dims_long": {
