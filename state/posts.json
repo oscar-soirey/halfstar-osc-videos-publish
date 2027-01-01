@@ -1419,7 +1419,23 @@
    "platform_ids": {
     "instagram": "18184843780448086",
     "tiktok": "7724788241064381735"
-   }
+   },
+   "metrics": {
+    "instagram": {
+     "views": 131,
+     "likes": 4,
+     "comments": 0,
+     "shares": 0,
+     "saves": 1,
+     "avg_watch_s": 4.848,
+     "new_followers": 0,
+     "reach": 114,
+     "skip_rate": 0.603,
+     "media_id": "18184843780448086"
+    }
+   },
+   "reward": 0.3542,
+   "measured_at": "2027-01-01T07:03:36Z"
   },
   {
    "id": "L010",
