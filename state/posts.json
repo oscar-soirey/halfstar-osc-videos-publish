@@ -1651,6 +1651,36 @@
    },
    "scheduled_for": "2027-01-01T21:30:00+01:00",
    "youtube_status": "NON PROGRAMMÉ : Buffer refuse la publication automatique YouTube sur le plan gratuit ; envoi Windsor du jour réservé à L013. Brouillon dans Buffer"
+  },
+  {
+   "id": "L013",
+   "kind": "long",
+   "date": "2027-01-01",
+   "arms": {
+    "theme": "genre",
+    "count": "10",
+    "slot": "Sun 11:00",
+    "style": "orb",
+    "font": "site",
+    "timer": "10",
+    "mode": "dark"
+   },
+   "why": "learn.py choose --long : UCB partout ; période des fêtes : programmée le jour même à 11:00 (heure du créneau) ; genre retenu : pop",
+   "wildcard": "score total sur 50 à additionner et à poster (titre, écran titre, mi-parcours, fin et miniature « YOUR SCORE / OUT OF 50 ») : un seul chiffre à commenter au lieu de 10 notes",
+   "spec": "specs/L013-rate-10-pop-classics.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/L013-rate-10-pop-classics.mp4",
+   "duration_s": 166.8,
+   "title": "Rate These 10 Pop Classics: What's Your Total Out of 50?",
+   "music": "extraits Deezer de chaque album (fetch_music.py), 10/10",
+   "sfx": "bibliothèque assets/sfx/ CC0 (riser, whoosh, pops, impact, tic-tac, chime), mixée automatiquement ; niveau moyen −18,9 dB, max −3,8 dB, pas de silence",
+   "halfstar": "aucun des 10 albums parmi les œuvres notées du catalogue Halfstar",
+   "publish_via": "Windsor youtube_upload_video (privée avec publish_at)",
+   "buffer_ids": {},
+   "platform_ids": {
+    "youtube": "3Yj8hFKMnes"
+   },
+   "scheduled_for": "2027-01-01T11:00:00+01:00",
+   "thumbnail": "thumbnails/L013.jpg"
   }
  ],
  "dims_long": {
