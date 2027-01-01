@@ -2,6 +2,38 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2027-01-01 (vendredi, période des fêtes : Short 016 + vidéo longue L013)
+
+**Mesure du Short 013** (top3 rock « One has to go », publié le 29/12 à 19:00, mesuré à +61 h) : récompense **0,354** (Instagram seul).
+- Instagram : 131 vues, 114 comptes atteints, 4 j'aime, 1 enregistrement, 0 commentaire, 4,8 s de visionnage moyen (40 %), 60,3 % de skip.
+  Répondre par un seul chiffre (1, 2 ou 3) n'a pas suffi à faire commenter.
+- YouTube : jamais publié (limite Buffer du 29/12). **TikTok via Buffer : toujours 0 vue** (010, 011, 013 à 015).
+- 014 (37 h) et 015 (11 h) : trop tôt. Lecture provisoire Instagram : 014 à 67 vues (4,3 s), 015 à 9 vues (1,4 s, soir du Nouvel An).
+
+**Short 016** : `learn.py choose` → `versus` / pop / 21:30 / `silk` / `site` / `fast` / `dark` (UCB partout, template en exploration aléatoire).
+1989 (2014) contre Lover (2019), Taylor Swift ; extraits Blank Space et Cruel Summer ; absents des œuvres notées sur Halfstar. 10,3 s.
+- **Wildcard** : duel de deux albums du même artiste, nommé dès la 1re image (« Taylor Swift, two eras. Keep only one. »), réponse en un mot.
+- **Effets sonores** CC0 (riser, pops, whoosh, chime) : −16,3 dB au rendu → baissé de 3,5 dB : **−19,8 dB moyen**, max −7,9 dB, pas de silence.
+- Fichier ramené de 32 à 12,6 Mo (`silk` est lourd) pour limiter le risque de délai de téléchargement vu sur TikTok avec 012.
+- Programmé aujourd'hui 21:30 sur Instagram (reel) et TikTok (statut scheduled) ; YouTube en **brouillon** : Buffer refuse encore (9h02).
+- Outils : champ `album_id` dans la spec pour imposer une édition Deezer. Piège : « 1989 » renvoie la réédition « Taylor's Version » (2023).
+
+**Vidéo longue L013** : `choose --long` → genre / 10 / Sun 11:00 / `orb` / `site` / timer 10 s / `dark` (UCB partout ; genre retenu : pop).
+« Rate These 10 Pop Classics: What's Your Total Out of 50? » : Ray of Light, Born to Die, Arrival, Good Girl Gone Bad, Pet Sounds,
+Short n' Sweet, Faith, Pure Heroine, Tapestry, Emotion. 10/10 extraits Deezer, aucun album noté sur Halfstar.
+2 min 47, **−18,9 dB moyen**, max −3,8 dB, pas de silence, effets CC0 (riser, whoosh, pops, impact, tic-tac, chime).
+- **Wildcard** : score total sur 50 à poster (titre, mi-parcours, fin, miniature « YOUR SCORE / OUT OF 50 »).
+- Envoyée via Windsor à 9h02 (id `3Yj8hFKMnes`, privée, publication à 11:00 aujourd'hui). Miniature `thumbnails/L013.jpg` à appliquer au prochain cycle.
+
+**Miniatures** : L012 appliquée à 9h02 (`-b6nOtvW4BE`), du premier coup.
+
+**YouTube (après 9h)** : L005 à L008 (plus de 72 h) : toujours aucune ligne Windsor, pas de récompense. 012 : 1 vue engagée avec 457 % regardés,
+valeur aberrante, exclue de la récompense. Les Shorts continuent à gagner quelques vues après la mesure (010 : 56 au total, 011 : 38).
+
+**Ce qu'on retient** : 013 fait descendre `bars` (0,452) au niveau de `silk` (0,458) et top3 à 0,446 : aucun format ne se détache.
+Instagram plafonne autour de 130 vues. 21:30 reste le meilleur créneau (0,460, 3 posts : encore du bruit).
+Trois Shorts (014, 015, 016) attendent en brouillon pour YouTube.
+
 ## 2026-12-31 (jeudi, période des fêtes : Short 015 + vidéo longue L012)
 
 **Mesure du Short 012** (app_demo « Reminder », publié le 28/12 à 19:00, mesuré à +61 h) : récompense **0,263** (Instagram seul), la plus basse à ce jour.
