@@ -68,7 +68,11 @@ def fetch(item, force=False):
     if (item.get('audio') and os.path.exists(os.path.join(ROOT, item['audio'])) and item.get('cover')
             and os.path.exists(os.path.join(ROOT, item['cover'])) and not force):
         return True
-    alb = find_album(item['title'], item['artist'])
+    if item.get('album_id'):            # id Deezer imposé (ex. édition d'origine plutôt qu'un réenregistrement)
+        alb = get_json(f'https://api.deezer.com/album/{item["album_id"]}')
+        alb = alb if alb.get('id') else None
+    else:
+        alb = find_album(item['title'], item['artist'])
     if not alb:
         print('  album introuvable sur Deezer :', item['title'], '-', item['artist']); return False
     t = pick_track(alb['id'], item.get('track') or item.get('halfstar_best_track'))
