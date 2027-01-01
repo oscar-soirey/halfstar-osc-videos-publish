@@ -1604,6 +1604,42 @@
    },
    "scheduled_for": "2026-12-31T11:00:00+01:00",
    "thumbnail": "thumbnails/L012.jpg"
+  },
+  {
+   "id": "016",
+   "date": "2027-01-01",
+   "arms": {
+    "template": "versus",
+    "genre": "pop",
+    "slot": "21:30",
+    "style": "silk",
+    "font": "site",
+    "pace": "fast",
+    "mode": "dark"
+   },
+   "why": "learn.py choose : UCB partout sauf template (exploration aléatoire)",
+   "wildcard": "duel de deux albums du même artiste (« Taylor Swift, two eras. Keep only one. ») : artiste nommé dès la 1re image pour parler à ses fans, réponse en un mot",
+   "spec": "specs/016-versus-taylor-eras.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/016-versus-taylor-eras.mp4",
+   "duration_s": 10.33,
+   "hook": [
+    "Taylor Swift,",
+    "two eras.",
+    "Keep only one."
+   ],
+   "music": "extraits Deezer : Blank Space (1989, édition de 2014), Cruel Summer",
+   "sfx": "bibliothèque assets/sfx/ CC0 (riser, pops, whoosh, chime), mixée automatiquement ; niveau moyen −19,8 dB (−16,3 dB au rendu, baissé de 3,5 dB), max −7,9 dB, pas de silence",
+   "halfstar": "aucun des 2 albums parmi les œuvres notées du catalogue Halfstar",
+   "captions": {
+    "instagram": "Taylor Swift, two eras. You can only keep one. A: 1989 (2014) B: Lover (2019) One word in the comments: 1989 or Lover? 👇 ... #taylorswift #1989 #lover #albumreview #musicdiscovery",
+    "tiktok": "Taylor Swift, two eras, keep only one: 1989 or Lover? One word 👇 #taylorswift #swifties #1989 #lover #musictok",
+    "youtube": "idem Instagram + https://halfstar-app.com (titre : Taylor Swift: 1989 or Lover? Keep Only One #shorts)"
+   },
+   "buffer_ids": {
+    "instagram": "6b37509fbb0f54f22d4aa471",
+    "tiktok": "6b37509fbb0f54f22d4aa472"
+   },
+   "scheduled_for": "2027-01-01T21:30:00+01:00"
   }
  ],
  "dims_long": {
