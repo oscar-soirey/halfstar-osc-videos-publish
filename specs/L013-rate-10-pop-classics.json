@@ -1,0 +1,116 @@
+{
+ "kind": "long",
+ "template": "rate_along",
+ "title_lines": [
+  "Rate 10 pop classics.",
+  "Your total out of 50?"
+ ],
+ "theme": "POP CLASSICS",
+ "timer": 10,
+ "style": "orb",
+ "font": "site",
+ "mode": "dark",
+ "halfway_note": "Halfway: what’s your total out of 25?",
+ "outro_note": "Post your total out of 50 in the comments.",
+ "thumb_lines": [
+  "YOUR SCORE",
+  "OUT OF 50"
+ ],
+ "thumb_covers": [
+  5,
+  2,
+  1
+ ],
+ "items": [
+  {
+   "title": "Ray of Light",
+   "artist": "Madonna",
+   "year": "1998",
+   "track": "Ray of Light",
+   "audio": "music/91299-778704.mp3",
+   "deezer_album_id": "91299",
+   "cover": "covers/91299.jpg"
+  },
+  {
+   "title": "Born to Die",
+   "artist": "Lana Del Rey",
+   "year": "2012",
+   "track": "Summertime Sadness",
+   "audio": "music/1503218-16149860.mp3",
+   "deezer_album_id": "1503218",
+   "cover": "covers/1503218.jpg"
+  },
+  {
+   "title": "Arrival",
+   "artist": "ABBA",
+   "year": "1976",
+   "track": "Dancing Queen",
+   "audio": "music/126502-1184103.mp3",
+   "deezer_album_id": "126502",
+   "cover": "covers/126502.jpg"
+  },
+  {
+   "title": "Good Girl Gone Bad",
+   "artist": "Rihanna",
+   "year": "2007",
+   "track": "Umbrella",
+   "audio": "music/78393422-584133162.mp3",
+   "deezer_album_id": "78393422",
+   "cover": "covers/78393422.jpg"
+  },
+  {
+   "title": "Pet Sounds",
+   "artist": "The Beach Boys",
+   "year": "1966",
+   "track": "Wouldn't It Be Nice",
+   "audio": "music/436186197-2263082627.mp3",
+   "deezer_album_id": "436186197",
+   "cover": "covers/436186197.jpg"
+  },
+  {
+   "title": "Short n' Sweet",
+   "artist": "Sabrina Carpenter",
+   "year": "2024",
+   "track": "Espresso",
+   "audio": "music/631839161-2954912571.mp3",
+   "deezer_album_id": "631839161",
+   "cover": "covers/631839161.jpg"
+  },
+  {
+   "title": "Faith",
+   "artist": "George Michael",
+   "year": "1987",
+   "track": "Faith (Remastered)",
+   "audio": "music/751664-8146779.mp3",
+   "deezer_album_id": "751664",
+   "cover": "covers/751664.jpg"
+  },
+  {
+   "title": "Pure Heroine",
+   "artist": "Lorde",
+   "year": "2013",
+   "track": "Royals",
+   "audio": "music/6909237-70403437.mp3",
+   "deezer_album_id": "6909237",
+   "cover": "covers/6909237.jpg"
+  },
+  {
+   "title": "Tapestry",
+   "artist": "Carole King",
+   "year": "1971",
+   "track": "It's Too Late",
+   "audio": "music/12487266-119819702.mp3",
+   "deezer_album_id": "12487266",
+   "cover": "covers/12487266.jpg"
+  },
+  {
+   "title": "Emotion",
+   "artist": "Carly Rae Jepsen",
+   "year": "2015",
+   "track": "Run Away With Me",
+   "audio": "music/10975314-105367336.mp3",
+   "deezer_album_id": "10975314",
+   "cover": "covers/10975314.jpg"
+  }
+ ]
+}
