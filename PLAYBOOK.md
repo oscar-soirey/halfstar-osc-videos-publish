@@ -99,7 +99,7 @@ Garde le fond assez sombre pour que le texte blanc reste lisible (vérifie toujo
     à l'heure prévue : le 24/12, 008 (12:30) a été refusé 15 h après 007 (23/12 21:30), alors que 24 h pile passaient (hypothèse : limite
     sur 24 h glissantes). Sinon, envoie le Short par Windsor `youtube_upload_video` avec `publish_at`. Contrôle au cycle suivant qu'aucun
     post n'est en `error`.
-  - **Vu le 30/12 à 9h02, le 31/12 à 8h06 et 9h02, et le 01/01 à 9h02** : Buffer refuse la publication automatique YouTube sur le plan gratuit (« not available on the Free plan right now »).
+  - **Vu le 30/12 à 9h02, le 31/12 à 8h06 et 9h02, le 01/01 et le 02/01 à 9h02** : Buffer refuse la publication automatique YouTube sur le plan gratuit (« not available on the Free plan right now »).
     Réessaie à chaque cycle. Si le refus persiste, il ne reste que l'envoi Windsor du jour : le garder pour la vidéo longue quand il y en a une,
     laisser alors le Short YouTube en brouillon dans Buffer et le signaler ; sans vidéo longue ce jour-là, envoyer le Short par Windsor.
 - Windsor.ai (lecture des stats) : Instagram compte `17841449609746349`, TikTok compte `_000HSaxLBPr27pFr8-mCVLjzaG751aqiraA`,
