@@ -2,6 +2,36 @@
 
 Entrées les plus récentes en haut. Chaque cycle ajoute : mesures, récompenses, résumé du bandit, hypothèses, choix du jour.
 
+## 2027-01-02 (samedi, période des fêtes : Short 017 + vidéo longue L014)
+
+**Percée du Short 016** (duel Taylor Swift « 1989 or Lover », publié le 01/01 à 21:30), lecture provisoire à +11 h 30, **Instagram seul** :
+640 vues, 507 comptes atteints, 32 j'aime, **4 commentaires** (les premiers depuis longtemps), 3 enregistrements, 1 partage, 5,4 s de visionnage
+moyen (52 %). Les autres Shorts plafonnaient à ~130 vues. Récompense à calculer au prochain cycle (48 h le 03/01 à 21:30).
+Hypothèses à départager : (a) artiste à très grand fandom nommé dès la 1re image, (b) deux albums du même artiste, (c) réponse en un mot.
+
+**Mesures** : aucune récompense calculée ce cycle. 014 (38 h) et 015 (12 h) : trop tôt. Lecture provisoire Instagram : 014 à 67 vues (4,3 s), 015 à 14 vues (1,4 s).
+**TikTok via Buffer : toujours 0 vue** (013 à 016). YouTube : L005 à L009 (plus de 72 h) toujours sans ligne Windsor.
+Les Shorts YouTube continuent à gagner des vues après la mesure : 010 à 61, 011 à 43 avec **1 commentaire**, 009 à 21.
+
+**Short 017** : `learn.py choose` → `rate_this` / pop / 21:30 / `mesh` / `site` / `fast` / `dark` (UCB partout, style en exploration aléatoire).
+HIT ME HARD AND SOFT (Billie Eilish, 2024), extrait BIRDS OF A FEATHER ; absent des œuvres notées sur Halfstar. 12,5 s.
+- **Wildcard** : accroche adressée à une communauté de fans (« Billie Eilish fans, this one is yours. »), sans duel : teste l'hypothèse (a).
+- **Effets sonores** CC0 (riser, pops, whoosh, chime) : −14,8 dB au rendu → baissé de 5 dB : **−19,8 dB moyen**, max −8,4 dB, pas de silence.
+- Programmé aujourd'hui 21:30 sur Instagram (reel) et TikTok (statut scheduled) ; YouTube en **brouillon** : Buffer refuse encore (9h02).
+
+**Vidéo longue L014** : `choose --long` → genre / 10 / Sun 11:00 / `orb` / `site` / timer 10 s / `dark` (thème en exploration aléatoire ; genre retenu : indie).
+« 10 Indie Classics, Keep Only One: Rate Them All (0.5 to 5 Stars) » : AM, In the Aeroplane Over the Sea, Hot Fuss, Punisher,
+Crooked Rain Crooked Rain, xx, Fever to Tell, Illinois, Teen Dream, Fleet Foxes. 10/10 extraits Deezer, aucun album noté sur Halfstar.
+2 min 47, **−19,0 dB moyen**, max −5,4 dB, pas de silence, effets CC0 (riser, whoosh, pops, impact, tic-tac, chime).
+- **Wildcard** : n'en garder qu'un sur 10 (titre, mi-parcours, fin, miniature « KEEP / ONLY ONE »), ressort de 016.
+- Piège : « xx » (The xx) renvoie sur Deezer « XX » de Fally Ipupa (2026) ; `album_id` 355921 donne le bon.
+- Envoyée via Windsor à 9h02 (id `3AKboDW6teM`, privée, publication à 11:00 aujourd'hui). Miniature `thumbnails/L014.jpg` à appliquer au prochain cycle.
+
+**Miniatures** : L013 appliquée à 9h02 (`3Yj8hFKMnes`), du premier coup.
+
+**Ce qu'on retient** : un seul post, mais l'écart est net (5 fois la portée habituelle). Si 017 reste vers 130 vues, le duel compte plus que le fandom :
+reproduire alors « un artiste, deux albums » avec un autre grand fandom. Quatre Shorts (014 à 017) attendent en brouillon pour YouTube.
+
 ## 2027-01-01 (vendredi, période des fêtes : Short 016 + vidéo longue L013)
 
 **Mesure du Short 013** (top3 rock « One has to go », publié le 29/12 à 19:00, mesuré à +61 h) : récompense **0,354** (Instagram seul).
