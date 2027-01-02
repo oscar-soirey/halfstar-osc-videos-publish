@@ -1,0 +1,25 @@
+{
+ "template": "rate_this",
+ "hook": [
+  "Billie Eilish fans,",
+  "this one",
+  "is yours."
+ ],
+ "label": "RATE THIS ALBUM",
+ "title": "HIT ME HARD AND SOFT",
+ "artist": "Billie Eilish",
+ "year": "2024",
+ "track": "BIRDS OF A FEATHER",
+ "cta1": "Your score?",
+ "cta2": [
+  "One number",
+  "in the comments."
+ ],
+ "style": "mesh",
+ "font": "site",
+ "pace": "fast",
+ "mode": "dark",
+ "audio": "music/586786102-2801558052.mp3",
+ "deezer_album_id": "586786102",
+ "cover": "covers/586786102.jpg"
+}
