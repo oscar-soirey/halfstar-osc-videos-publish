@@ -1717,6 +1717,36 @@
     "tiktok": "6b38a17b57624d7ef72f230d"
    },
    "scheduled_for": "2027-01-02T21:30:00+01:00"
+  },
+  {
+   "id": "L014",
+   "kind": "long",
+   "date": "2027-01-02",
+   "arms": {
+    "theme": "genre",
+    "count": "10",
+    "slot": "Sun 11:00",
+    "style": "orb",
+    "font": "site",
+    "timer": "10",
+    "mode": "dark"
+   },
+   "why": "learn.py choose --long : theme en exploration aléatoire, UCB pour le reste ; période des fêtes : programmée le jour même à 11:00 (heure du créneau) ; genre retenu : indie",
+   "wildcard": "« keep only one » : en garder un seul sur 10 (titre, écran titre, mi-parcours, fin et miniature « KEEP / ONLY ONE »), ressort repris du Short 016",
+   "spec": "specs/L014-rate-10-indie-classics.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/L014-rate-10-indie-classics.mp4",
+   "duration_s": 166.8,
+   "title": "10 Indie Classics, Keep Only One: Rate Them All (0.5 to 5 Stars)",
+   "music": "extraits Deezer de chaque album (fetch_music.py), 10/10",
+   "sfx": "bibliothèque assets/sfx/ CC0 (riser, whoosh, pops, impact, tic-tac, chime), mixée automatiquement ; niveau moyen −19,0 dB (−17,5 dB au rendu, baissé de 1,5 dB), max −5,4 dB, pas de silence",
+   "halfstar": "aucun des 10 albums parmi les œuvres notées du catalogue Halfstar",
+   "publish_via": "Windsor youtube_upload_video (privée avec publish_at)",
+   "buffer_ids": {},
+   "platform_ids": {
+    "youtube": "3AKboDW6teM"
+   },
+   "scheduled_for": "2027-01-02T11:00:00+01:00",
+   "thumbnail": "thumbnails/L014.jpg"
   }
  ],
  "dims_long": {
