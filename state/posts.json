@@ -1650,7 +1650,11 @@
     "youtube": "6b375d9f392b2fb2d393e2b1"
    },
    "scheduled_for": "2027-01-01T21:30:00+01:00",
-   "youtube_status": "NON PROGRAMMÉ : Buffer refuse la publication automatique YouTube sur le plan gratuit ; envoi Windsor du jour réservé à L013. Brouillon dans Buffer"
+   "youtube_status": "NON PROGRAMMÉ : Buffer refuse la publication automatique YouTube sur le plan gratuit ; envoi Windsor du jour réservé à L013. Brouillon dans Buffer",
+   "platform_ids": {
+    "instagram": "17960820051037853",
+    "tiktok": "7725939488840617255"
+   }
   },
   {
    "id": "L013",
@@ -1680,7 +1684,8 @@
     "youtube": "3Yj8hFKMnes"
    },
    "scheduled_for": "2027-01-01T11:00:00+01:00",
-   "thumbnail": "thumbnails/L013.jpg"
+   "thumbnail": "thumbnails/L013.jpg",
+   "thumbnail_applied": "2027-01-02T08:02:00Z"
   },
   {
    "id": "017",
@@ -1714,9 +1719,11 @@
    },
    "buffer_ids": {
     "instagram": "6b38a17a6f411e80c7e84e85",
-    "tiktok": "6b38a17b57624d7ef72f230d"
+    "tiktok": "6b38a17b57624d7ef72f230d",
+    "youtube": "6b38af225871fb99d5de8d9a"
    },
-   "scheduled_for": "2027-01-02T21:30:00+01:00"
+   "scheduled_for": "2027-01-02T21:30:00+01:00",
+   "youtube_status": "NON PROGRAMMÉ : Buffer refuse la publication automatique YouTube sur le plan gratuit ; envoi Windsor du jour pris par L014. Brouillon dans Buffer"
   },
   {
    "id": "L014",
