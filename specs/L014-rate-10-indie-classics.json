@@ -1,0 +1,117 @@
+{
+ "kind": "long",
+ "template": "rate_along",
+ "title_lines": [
+  "Rate 10 indie classics.",
+  "Then keep only one."
+ ],
+ "theme": "INDIE CLASSICS",
+ "timer": 10,
+ "style": "orb",
+ "font": "site",
+ "mode": "dark",
+ "halfway_note": "If you could keep only one so far?",
+ "outro_note": "You can keep only one. Name it in the comments.",
+ "thumb_lines": [
+  "KEEP",
+  "ONLY ONE"
+ ],
+ "thumb_covers": [
+  2,
+  0,
+  1
+ ],
+ "items": [
+  {
+   "title": "AM",
+   "artist": "Arctic Monkeys",
+   "year": "2013",
+   "track": "Do I Wanna Know?",
+   "audio": "music/6899610-70322130.mp3",
+   "deezer_album_id": "6899610",
+   "cover": "covers/6899610.jpg"
+  },
+  {
+   "title": "In the Aeroplane Over the Sea",
+   "artist": "Neutral Milk Hotel",
+   "year": "1998",
+   "track": "In the Aeroplane Over the Sea",
+   "audio": "music/819546971-3550982121.mp3",
+   "deezer_album_id": "819546971",
+   "cover": "covers/819546971.jpg"
+  },
+  {
+   "title": "Hot Fuss",
+   "artist": "The Killers",
+   "year": "2004",
+   "track": "Mr. Brightside",
+   "audio": "music/164869492-1041329372.mp3",
+   "deezer_album_id": "164869492",
+   "cover": "covers/164869492.jpg"
+  },
+  {
+   "title": "Punisher",
+   "artist": "Phoebe Bridgers",
+   "year": "2020",
+   "track": "Kyoto",
+   "audio": "music/139385112-918599442.mp3",
+   "deezer_album_id": "139385112",
+   "cover": "covers/139385112.jpg"
+  },
+  {
+   "title": "Crooked Rain, Crooked Rain",
+   "artist": "Pavement",
+   "year": "1994",
+   "track": "Cut Your Hair",
+   "audio": "music/10965566-105281812.mp3",
+   "deezer_album_id": "10965566",
+   "cover": "covers/10965566.jpg"
+  },
+  {
+   "title": "xx",
+   "artist": "The xx",
+   "year": "2009",
+   "track": "Intro",
+   "album_id": "355921",
+   "audio": "music/355921-3787855.mp3",
+   "deezer_album_id": "355921",
+   "cover": "covers/355921.jpg"
+  },
+  {
+   "title": "Fever to Tell",
+   "artist": "Yeah Yeah Yeahs",
+   "year": "2003",
+   "track": "Maps",
+   "audio": "music/49844632-417368992.mp3",
+   "deezer_album_id": "49844632",
+   "cover": "covers/49844632.jpg"
+  },
+  {
+   "title": "Illinois",
+   "artist": "Sufjan Stevens",
+   "year": "2005",
+   "track": "Chicago",
+   "audio": "music/6158892-62743219.mp3",
+   "deezer_album_id": "6158892",
+   "cover": "covers/6158892.jpg"
+  },
+  {
+   "title": "Teen Dream",
+   "artist": "Beach House",
+   "year": "2010",
+   "track": "Zebra",
+   "audio": "music/185282872-1137161772.mp3",
+   "deezer_album_id": "185282872",
+   "cover": "covers/185282872.jpg"
+  },
+  {
+   "title": "Fleet Foxes",
+   "artist": "Fleet Foxes",
+   "year": "2008",
+   "track": "White Winter Hymnal",
+   "audio": "music/7490189-75624084.mp3",
+   "deezer_album_id": "7490189",
+   "cover": "covers/7490189.jpg"
+  }
+ ]
+}
