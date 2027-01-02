@@ -1681,6 +1681,42 @@
    },
    "scheduled_for": "2027-01-01T11:00:00+01:00",
    "thumbnail": "thumbnails/L013.jpg"
+  },
+  {
+   "id": "017",
+   "date": "2027-01-02",
+   "arms": {
+    "template": "rate_this",
+    "genre": "pop",
+    "slot": "21:30",
+    "style": "mesh",
+    "font": "site",
+    "pace": "fast",
+    "mode": "dark"
+   },
+   "why": "learn.py choose : UCB partout sauf style (exploration aléatoire)",
+   "wildcard": "accroche adressée à une communauté de fans, artiste nommée dès la 1re image (« Billie Eilish fans, this one is yours. ») : teste si la percée de 016 vient du fandom plutôt que du duel",
+   "spec": "specs/017-rate-this-hit-me-hard.json",
+   "video_url": "https://raw.githubusercontent.com/oscar-soirey/halfstar-osc-videos-publish/main/videos/017-rate-this-hit-me-hard.mp4",
+   "duration_s": 12.5,
+   "hook": [
+    "Billie Eilish fans,",
+    "this one",
+    "is yours."
+   ],
+   "music": "extrait Deezer : BIRDS OF A FEATHER",
+   "sfx": "bibliothèque assets/sfx/ CC0 (riser, pops, whoosh, chime), mixée automatiquement ; niveau moyen −19,8 dB (−14,8 dB au rendu, baissé de 5 dB), max −8,4 dB, pas de silence",
+   "halfstar": "album absent des œuvres notées du catalogue Halfstar",
+   "captions": {
+    "instagram": "Billie Eilish fans, this one is yours. HIT ME HARD AND SOFT (2024): what's your score, from 0.5 to 5? One number in the comments 👇 ... #billieeilish #hitmehardandsoft #birdsofafeather #albumreview #musicdiscovery",
+    "tiktok": "Billie Eilish fans, this one is yours: HIT ME HARD AND SOFT, your score? One number 👇 #billieeilish #hitmehardandsoft #birdsofafeather #albumreview #musictok",
+    "youtube": "idem Instagram + https://halfstar-app.com"
+   },
+   "buffer_ids": {
+    "instagram": "6b38a17a6f411e80c7e84e85",
+    "tiktok": "6b38a17b57624d7ef72f230d"
+   },
+   "scheduled_for": "2027-01-02T21:30:00+01:00"
   }
  ],
  "dims_long": {
